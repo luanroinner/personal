@@ -86,6 +86,28 @@ textarea{width:100%;height:260px;background:var(--bg);color:var(--txt);border:1p
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:24px 0}
 .play{background:none;border:1px solid var(--line);color:var(--txt);width:28px;height:28px;border-radius:50%;font-size:11px}
 .play.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:20px;background:#22262d;color:#cfd5dc;margin:1px 3px 1px 0;white-space:nowrap}
+.chip.top{background:#2a3318;color:var(--acc)}
+.mood{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:11px;color:var(--mut);align-items:center;min-width:150px}
+.mood i{display:block;height:5px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.mood i b{position:absolute;inset:0 auto 0 0;background:var(--acc2)}
+.aistat{font-size:13px;color:var(--mut);margin-top:10px;min-height:20px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:14px;color:var(--txt)}
+.res{display:grid;gap:8px}
+.ri{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pct{font-family:var(--mono);font-weight:700;font-size:18px;text-align:center}
+.pct small{display:block;font-size:10px;color:var(--mut);font-weight:400}
+.ri .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri .meta{font-size:12px;color:var(--mut);margin-top:2px}
+.yt{aspect-ratio:16/9;width:100%;border:0;border-radius:12px;background:#000}
+.srch{display:flex;gap:10px}
+.srch input{flex:1}
+.vlist{display:grid;gap:6px;margin-top:12px}
+.vlist button{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:10px 12px;border-radius:10px;font-size:14px}
+.vlist button:hover{border-color:var(--mut)}
+.st{font-size:12px;color:var(--mut)}
+.st.err{color:var(--bad)}
+input[type=range]{accent-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -94,6 +116,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
   <nav id="nav">
     <a href="#analisar" data-v="analisar">Analisar</a>
     <a href="#playlist" data-v="playlist">Playlist <span id="navCount" class="mono" style="color:var(--acc)"></span></a>
+    <a href="#sets" data-v="sets">Sets do YouTube</a>
+    <a href="#parecidas" data-v="parecidas">Parecidas</a>
     <a href="#camelot" data-v="camelot">Roda Camelot</a>
     <a href="#baixar" data-v="baixar">Como baixar</a>
   </nav>
@@ -114,6 +138,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
       <b>Solte os arquivos de áudio aqui</b>
       <span>ou clique para escolher. Nome no formato "Artista - Título" é lido automaticamente.</span>
     </label>
+    <label class="chk"><input type="checkbox" id="useAI" checked> Analisar estilo e clima com IA (na primeira vez baixa cerca de 60 MB de modelos)</label>
+    <div class="aistat" id="aiStat"></div>
     <div class="queue" id="queue"></div>
     <div class="card" style="margin-top:20px">
       <div style="font-weight:700;margin-bottom:10px">Adicionar faixa manualmente</div>
@@ -142,11 +168,50 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
     </div>
     <div class="card tw" style="padding:6px 10px">
       <table>
-        <thead><tr><th></th><th>#</th><th>Artista</th><th>Título</th><th>BPM</th><th>Tom</th><th>Transição</th><th>Onde obter</th><th></th></tr></thead>
+        <thead><tr><th></th><th>#</th><th>Artista</th><th>Título</th><th>BPM</th><th>Tom</th><th>Estilo</th><th>Transição</th><th>Onde obter</th><th></th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
       <div class="empty" id="empty">Nenhuma faixa ainda. Comece em <a href="#analisar">Analisar</a>.</div>
     </div>
+  </section>
+
+  <!-- SETS -->
+  <section class="view" id="v-sets">
+    <h2>Sets do YouTube</h2>
+    <p class="sub">Cole o link de um set ou pesquise um DJ. O Crate lê a tracklist da descrição ou dos comentários, procura cada faixa no Deezer e analisa a prévia de 30 segundos para descobrir BPM, tom e estilo.</p>
+    <form class="srch" id="ytForm"><input class="btn" id="ytIn" placeholder="Link do YouTube ou busca (ex.: Solomun boiler room)"><button class="btn pri">Abrir</button></form>
+    <div class="vlist" id="ytList"></div>
+    <div id="ytSet" style="display:none;margin-top:20px">
+      <div class="grid2">
+        <div><iframe class="yt" id="ytFrame" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+        <div class="card">
+          <div id="ytTitle" style="font-weight:700;font-size:18px"></div>
+          <div id="ytInfo" class="st" style="margin:4px 0 14px"></div>
+          <div class="row"><button class="btn pri" id="ytAll">Analisar todas</button><button class="btn" id="ytAdd">Adicionar analisadas à playlist</button></div>
+          <div class="st" id="ytProg" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <div class="card tw" style="padding:6px 10px;margin-top:16px">
+        <table><thead><tr><th>#</th><th>Faixa</th><th>BPM</th><th>Tom</th><th>Estilo</th><th>Status</th><th></th></tr></thead><tbody id="ytBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARECIDAS -->
+  <section class="view" id="v-parecidas">
+    <h2>Faixas parecidas</h2>
+    <p class="sub">Escolha uma faixa da sua playlist e veja quais combinam com ela, juntando o som (estilo e clima, pela IA) com a mixabilidade (tom e BPM).</p>
+    <div class="card" style="margin-bottom:16px">
+      <div class="row">
+        <select class="btn" id="simRef" style="flex:1;min-width:220px"></select>
+        <button class="btn pri" id="simSet">Montar set a partir desta</button>
+      </div>
+      <div class="row" style="margin-top:14px;font-size:14px">
+        <span>Mixabilidade</span><input type="range" id="simW" min="0" max="100" value="60" style="flex:1"><span>Som</span>
+      </div>
+      <div id="simRefInfo" style="margin-top:14px"></div>
+    </div>
+    <div class="res" id="simRes"></div>
   </section>
 
   <!-- CAMELOT -->
@@ -222,7 +287,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:
   </section>
 </div>
 
-<footer><div class="wrap">Crate · a análise de BPM e tom é uma estimativa feita no navegador. Confira no ouvido antes do set.</div></footer>
+<footer><div class="wrap">Crate · BPM, tom e estilo são estimativas feitas no navegador. Confira no ouvido antes do set. IA: <a href="https://mtg.github.io/essentia.js/" target="_blank" rel="noopener">Essentia.js</a> (AGPL) e modelos do MTG/UPF (CC BY-NC-SA 4.0, uso não comercial). Dados e prévias: Deezer. Tracklists: YouTube.</div></footer>
 
 <div class="modal" id="modal"><div class="card">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b id="mTitle">Exportar</b><button class="btn sm" id="mClose">Fechar</button></div>
@@ -274,10 +339,11 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 // ---------- routing ----------
 function route(){
   const v=(location.hash||'#analisar').slice(1);
-  const ok=['analisar','playlist','camelot','baixar'].includes(v)?v:'analisar';
+  const ok=['analisar','playlist','sets','parecidas','camelot','baixar'].includes(v)?v:'analisar';
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
   if(ok==='camelot')drawWheel();
+  if(ok==='parecidas')renderSim();
 }
 addEventListener('hashchange',route);
 
@@ -290,7 +356,7 @@ function fft(re,im){const n=re.length;
       re[i+k]=ur+vr;im[i+k]=ui+vi;re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;
       const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t;}}}}
 
-async function analyze(file,onProg){
+async function analyze(file,onProg,useAI){
   const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();
   const buf=await ctx.decodeAudioData(await file.arrayBuffer());ctx.close&&ctx.close();
   onProg(30);
@@ -337,8 +403,15 @@ async function analyze(file,onProg){
   for(let t=0;t<12;t++){const rot=p=>p.map((_,i)=>p[(i-t+12)%12]);
     const rM=corr(chroma,rot(PM)),rm=corr(chroma,rot(Pm));
     if(rM>bk.r)bk={r:rM,key:MAJ[t]+'B'};if(rm>bk.r)bk={r:rm,key:MIN[t]+'A'};}
+  let ai=null;
+  if(useAI){
+    const off16=new OfflineAudioContext(1,Math.ceil(segLen*16000),16000);
+    const s16=off16.createBufferSource();s16.buffer=sb;s16.connect(off16.destination);s16.start();
+    const x16=(await off16.startRendering()).getChannelData(0);
+    ai=await aiAnalyze(x16,p=>onProg(80+p*0.2));
+  }
   onProg(100);
-  return{bpm,key:bk.key,duration:Math.round(dur)};
+  return{bpm,key:bk.key,duration:Math.round(dur),ai};
 }
 
 function nameFromFile(f){
@@ -353,11 +426,14 @@ async function handleFiles(files){
     el.innerHTML=`<span class="n">${esc(f.name)}</span><div class="prog"><i></i></div><span class="st">analisando…</span>`;
     q.prepend(el);const bar=el.querySelector('.prog i'),st=el.querySelector('.st');
     try{
-      const r=await analyze(f,p=>bar.style.width=p+'%');
+      const useAI=document.getElementById('useAI').checked;
+      if(useAI){st.textContent='preparando IA…';try{await initAI(m=>{document.getElementById('aiStat').textContent=m;st.textContent=m;});}catch(e){document.getElementById('aiStat').textContent='IA indisponível: '+e.message+'. Seguindo só com BPM e tom.';}}
+      st.textContent='analisando…';
+      const r=await analyze(f,p=>bar.style.width=p+'%',useAI&&AI.ready);
       const nm=nameFromFile(f);const id=uid();
       audioURLs[id]=URL.createObjectURL(f);
-      tracks.push({id,...nm,bpm:r.bpm,key:r.key,file:f.name,duration:r.duration});save();render();
-      st.innerHTML=`<span class="key" style="background:${keyColor(r.key)}">${r.key}</span> <b style="color:var(--txt)">${r.bpm}</b> BPM`;
+      tracks.push({id,...nm,bpm:r.bpm,key:r.key,file:f.name,duration:r.duration,ai:r.ai});save();render();
+      st.innerHTML=`<span class="key" style="background:${keyColor(r.key)}">${r.key}</span> <b style="color:var(--txt)">${r.bpm}</b> BPM ${r.ai?styleChips(r.ai,1):''}`;
     }catch(e){console.error(e);st.textContent='formato não suportado neste navegador';st.style.color='var(--bad)';bar.style.background='var(--bad)';bar.style.width='100%';}
   }
 }
@@ -390,9 +466,10 @@ function render(){
       <td><input data-f="title" value="${esc(t.title)}"></td>
       <td class="mono" style="width:80px"><input data-f="bpm" value="${esc(t.bpm)}"></td>
       <td style="width:70px"><span class="key" style="background:${keyColor(t.key)}" title="${esc(camName[t.key]||'')}"><input data-f="key" value="${esc(t.key)}" style="width:38px;padding:0;color:#111;font-weight:700;text-align:center;border:none;background:transparent"></span></td>
+      <td>${t.ai?styleChips(t.ai,1):'<span class="st">—</span>'}</td>
       <td>${tr}</td>
       <td class="links"><a href="https://www.beatport.com/search?q=${q}" target="_blank" rel="noopener">Beatport</a><a href="https://bandcamp.com/search?q=${q}" target="_blank" rel="noopener">Bandcamp</a><a href="https://www.traxsource.com/search?term=${q}" target="_blank" rel="noopener">Traxsource</a></td>
-      <td style="white-space:nowrap"><button class="btn sm" data-mv="-1">↑</button> <button class="btn sm" data-mv="1">↓</button> <button class="btn sm" data-del>✕</button></td>
+      <td style="white-space:nowrap"><button class="btn sm" data-mv="-1">↑</button> <button class="btn sm" data-mv="1">↓</button> ${t.ai?`<button class="btn sm" data-sim title="Ver parecidas">≈</button> `:''}<button class="btn sm" data-del>✕</button></td>
     </tr>`;}).join('');
   const bpms=tracks.map(t=>+t.bpm).filter(Boolean);
   let good=0;for(let i=1;i<tracks.length;i++){const c=compat(tracks[i-1].key,tracks[i].key);if(c&&c.s>=2)good++;}
@@ -410,6 +487,7 @@ document.getElementById('tbody').addEventListener('click',e=>{
   const tr=e.target.closest('tr');if(!tr)return;const i=tracks.findIndex(x=>x.id===tr.dataset.id);
   if(e.target.dataset.mv){const j=i+ +e.target.dataset.mv;if(j<0||j>=tracks.length)return;[tracks[i],tracks[j]]=[tracks[j],tracks[i]];save();render();}
   else if('del'in e.target.dataset){tracks.splice(i,1);save();render();}
+  else if('sim'in e.target.dataset){simRefId=tracks[i].id;location.hash='parecidas';}
   else if(e.target.dataset.play){const id=e.target.dataset.play;
     if(playing===id){player.pause();playing=null;render();return;}
     player.src=audioURLs[id];player.currentTime=0;player.play().then(()=>{playing=id;render();}).catch(()=>toast('Não foi possível tocar'));}
@@ -467,6 +545,153 @@ function drawWheel(){
   document.getElementById('inPl').innerHTML=tracks.length?(m.length?`<b style="color:var(--txt)">Da sua playlist, combinam com ${sel}:</b><br>`+m.slice(0,8).map(t=>`${esc(fmtT(t))} <span class="mono">(${t.key})</span>`).join('<br>'):'Nenhuma faixa da playlist combina diretamente com este tom.')+'<br><span style="font-size:12px">● = tons presentes na sua playlist</span>':'';
 }
 document.getElementById('wheel').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){sel=k;drawWheel();}});
+
+// ---------- IA (Essentia.js + modelos MTG) ----------
+const LABELS='Blues---Boogie Woogie|Blues---Chicago Blues|Blues---Country Blues|Blues---Delta Blues|Blues---Electric Blues|Blues---Harmonica Blues|Blues---Jump Blues|Blues---Louisiana Blues|Blues---Modern Electric Blues|Blues---Piano Blues|Blues---Rhythm & Blues|Blues---Texas Blues|Children\'s---Educational|Children\'s---Nursery Rhymes|Children\'s---Story|Classical---Baroque|Classical---Choral|Classical---Classical|Classical---Contemporary|Classical---Impressionist|Classical---Medieval|Classical---Modern|Classical---Neo-Classical|Classical---Neo-Romantic|Classical---Opera|Classical---Post-Modern|Classical---Renaissance|Classical---Romantic|Electronic---Abstract|Electronic---Acid|Electronic---Acid House|Electronic---Acid Jazz|Electronic---Ambient|Electronic---Bassline|Electronic---Beatdown|Electronic---Berlin-School|Electronic---Big Beat|Electronic---Bleep|Electronic---Breakbeat|Electronic---Breakcore|Electronic---Breaks|Electronic---Broken Beat|Electronic---Chillwave|Electronic---Chiptune|Electronic---Dance-pop|Electronic---Dark Ambient|Electronic---Darkwave|Electronic---Deep House|Electronic---Deep Techno|Electronic---Disco|Electronic---Disco Polo|Electronic---Donk|Electronic---Downtempo|Electronic---Drone|Electronic---Drum n Bass|Electronic---Dub|Electronic---Dub Techno|Electronic---Dubstep|Electronic---Dungeon Synth|Electronic---EBM|Electronic---Electro|Electronic---Electro House|Electronic---Electroclash|Electronic---Euro House|Electronic---Euro-Disco|Electronic---Eurobeat|Electronic---Eurodance|Electronic---Experimental|Electronic---Freestyle|Electronic---Future Jazz|Electronic---Gabber|Electronic---Garage House|Electronic---Ghetto|Electronic---Ghetto House|Electronic---Glitch|Electronic---Goa Trance|Electronic---Grime|Electronic---Halftime|Electronic---Hands Up|Electronic---Happy Hardcore|Electronic---Hard House|Electronic---Hard Techno|Electronic---Hard Trance|Electronic---Hardcore|Electronic---Hardstyle|Electronic---Hi NRG|Electronic---Hip Hop|Electronic---Hip-House|Electronic---House|Electronic---IDM|Electronic---Illbient|Electronic---Industrial|Electronic---Italo House|Electronic---Italo-Disco|Electronic---Italodance|Electronic---Jazzdance|Electronic---Juke|Electronic---Jumpstyle|Electronic---Jungle|Electronic---Latin|Electronic---Leftfield|Electronic---Makina|Electronic---Minimal|Electronic---Minimal Techno|Electronic---Modern Classical|Electronic---Musique Concrète|Electronic---Neo Trance|Electronic---Neofolk|Electronic---New Age|Electronic---New Beat|Electronic---New Wave|Electronic---Noise|Electronic---Nu-Disco|Electronic---Power Electronics|Electronic---Progressive Breaks|Electronic---Progressive House|Electronic---Progressive Trance|Electronic---Psy-Trance|Electronic---Rhythmic Noise|Electronic---Schranz|Electronic---Sound Collage|Electronic---Speed Garage|Electronic---Speedcore|Electronic---Synth-pop|Electronic---Synthwave|Electronic---Tech House|Electronic---Tech Trance|Electronic---Techno|Electronic---Trance|Electronic---Tribal|Electronic---Tribal House|Electronic---Trip Hop|Electronic---Tropical House|Electronic---UK Garage|Electronic---Vaporwave|Folk, World, & Country---African|Folk, World, & Country---Bluegrass|Folk, World, & Country---Cajun|Folk, World, & Country---Canzone Napoletana|Folk, World, & Country---Celtic|Folk, World, & Country---Country|Folk, World, & Country---Fado|Folk, World, & Country---Flamenco|Folk, World, & Country---Folk|Folk, World, & Country---Gamelan|Folk, World, & Country---Gospel|Folk, World, & Country---Hawaiian|Folk, World, & Country---Highlife|Folk, World, & Country---Hillbilly|Folk, World, & Country---Hindustani|Folk, World, & Country---Honky Tonk|Folk, World, & Country---Indian Classical|Folk, World, & Country---Klezmer|Folk, World, & Country---Laïkó|Folk, World, & Country---Nordic|Folk, World, & Country---Pacific|Folk, World, & Country---Polka|Folk, World, & Country---Raï|Folk, World, & Country---Romani|Folk, World, & Country---Soukous|Folk, World, & Country---Séga|Folk, World, & Country---Volksmusik|Folk, World, & Country---Zouk|Folk, World, & Country---Éntekhno|Funk / Soul---Afrobeat|Funk / Soul---Bayou Funk|Funk / Soul---Boogie|Funk / Soul---Contemporary R&B|Funk / Soul---Disco|Funk / Soul---Free Funk|Funk / Soul---Funk|Funk / Soul---Gospel|Funk / Soul---Neo Soul|Funk / Soul---New Jack Swing|Funk / Soul---P.Funk|Funk / Soul---Psychedelic|Funk / Soul---Rhythm & Blues|Funk / Soul---Soul|Funk / Soul---Swingbeat|Funk / Soul---UK Street Soul|Hip Hop---Bass Music|Hip Hop---Boom Bap|Hip Hop---Bounce|Hip Hop---Britcore|Hip Hop---Cloud Rap|Hip Hop---Conscious|Hip Hop---Crunk|Hip Hop---Cut-up/DJ|Hip Hop---DJ Battle Tool|Hip Hop---Electro|Hip Hop---G-Funk|Hip Hop---Gangsta|Hip Hop---Grime|Hip Hop---Hardcore Hip-Hop|Hip Hop---Horrorcore|Hip Hop---Instrumental|Hip Hop---Jazzy Hip-Hop|Hip Hop---Miami Bass|Hip Hop---Pop Rap|Hip Hop---Ragga HipHop|Hip Hop---RnB/Swing|Hip Hop---Screw|Hip Hop---Thug Rap|Hip Hop---Trap|Hip Hop---Trip Hop|Hip Hop---Turntablism|Jazz---Afro-Cuban Jazz|Jazz---Afrobeat|Jazz---Avant-garde Jazz|Jazz---Big Band|Jazz---Bop|Jazz---Bossa Nova|Jazz---Contemporary Jazz|Jazz---Cool Jazz|Jazz---Dixieland|Jazz---Easy Listening|Jazz---Free Improvisation|Jazz---Free Jazz|Jazz---Fusion|Jazz---Gypsy Jazz|Jazz---Hard Bop|Jazz---Jazz-Funk|Jazz---Jazz-Rock|Jazz---Latin Jazz|Jazz---Modal|Jazz---Post Bop|Jazz---Ragtime|Jazz---Smooth Jazz|Jazz---Soul-Jazz|Jazz---Space-Age|Jazz---Swing|Latin---Afro-Cuban|Latin---Baião|Latin---Batucada|Latin---Beguine|Latin---Bolero|Latin---Boogaloo|Latin---Bossanova|Latin---Cha-Cha|Latin---Charanga|Latin---Compas|Latin---Cubano|Latin---Cumbia|Latin---Descarga|Latin---Forró|Latin---Guaguancó|Latin---Guajira|Latin---Guaracha|Latin---MPB|Latin---Mambo|Latin---Mariachi|Latin---Merengue|Latin---Nueva Cancion|Latin---Pachanga|Latin---Porro|Latin---Ranchera|Latin---Reggaeton|Latin---Rumba|Latin---Salsa|Latin---Samba|Latin---Son|Latin---Son Montuno|Latin---Tango|Latin---Tejano|Latin---Vallenato|Non-Music---Comedy|Non-Music---Dialogue|Non-Music---Education|Non-Music---Field Recording|Non-Music---Interview|Non-Music---Monolog|Non-Music---Poetry|Non-Music---Political|Non-Music---Promotional|Non-Music---Radioplay|Non-Music---Religious|Non-Music---Speech|Non-Music---Spoken Word|Pop---Ballad|Pop---Bollywood|Pop---Bubblegum|Pop---Chanson|Pop---City Pop|Pop---Europop|Pop---Indie Pop|Pop---J-pop|Pop---K-pop|Pop---Kayōkyoku|Pop---Light Music|Pop---Music Hall|Pop---Novelty|Pop---Parody|Pop---Schlager|Pop---Vocal|Reggae---Calypso|Reggae---Dancehall|Reggae---Dub|Reggae---Dub Poetry|Reggae---Lovers Rock|Reggae---Ragga|Reggae---Reggae|Reggae---Reggae-Pop|Reggae---Rocksteady|Reggae---Roots Reggae|Reggae---Ska|Reggae---Soca|Rock---AOR|Rock---Acid Rock|Rock---Acoustic|Rock---Alternative Rock|Rock---Arena Rock|Rock---Art Rock|Rock---Atmospheric Black Metal|Rock---Avantgarde|Rock---Beat|Rock---Black Metal|Rock---Blues Rock|Rock---Brit Pop|Rock---Classic Rock|Rock---Coldwave|Rock---Country Rock|Rock---Crust|Rock---Death Metal|Rock---Deathcore|Rock---Deathrock|Rock---Doo Wop|Rock---Doom Metal|Rock---Dream Pop|Rock---Emo|Rock---Ethereal|Rock---Experimental|Rock---Folk Metal|Rock---Folk Rock|Rock---Funeral Doom Metal|Rock---Funk Metal|Rock---Garage Rock|Rock---Glam|Rock---Goregrind|Rock---Goth Rock|Rock---Gothic Metal|Rock---Grindcore|Rock---Grunge|Rock---Hard Rock|Rock---Hardcore|Rock---Heavy Metal|Rock---Indie Rock|Rock---Industrial|Rock---Krautrock|Rock---Lo-Fi|Rock---Lounge|Rock---Math Rock|Rock---Melodic Death Metal|Rock---Melodic Hardcore|Rock---Metalcore|Rock---Mod|Rock---Neofolk|Rock---New Wave|Rock---No Wave|Rock---Noise|Rock---Noisecore|Rock---Nu Metal|Rock---Oi|Rock---Parody|Rock---Pop Punk|Rock---Pop Rock|Rock---Pornogrind|Rock---Post Rock|Rock---Post-Hardcore|Rock---Post-Metal|Rock---Post-Punk|Rock---Power Metal|Rock---Power Pop|Rock---Power Violence|Rock---Prog Rock|Rock---Progressive Metal|Rock---Psychedelic Rock|Rock---Psychobilly|Rock---Pub Rock|Rock---Punk|Rock---Rock & Roll|Rock---Rockabilly|Rock---Shoegaze|Rock---Ska|Rock---Sludge Metal|Rock---Soft Rock|Rock---Southern Rock|Rock---Space Rock|Rock---Speed Metal|Rock---Stoner Rock|Rock---Surf|Rock---Symphonic Rock|Rock---Technical Death Metal|Rock---Thrash|Rock---Twist|Rock---Viking Metal|Rock---Yé-Yé|Stage & Screen---Musical|Stage & Screen---Score|Stage & Screen---Soundtrack|Stage & Screen---Theme'.split('|');
+const EJS='https://cdn.jsdelivr.net/npm/essentia.js@0.1.3/dist/';
+const MODEL_BASES=['./models/','https://raw.githubusercontent.com/luanroinner/crate/main/models/'];
+const MOODS=[['danceability','Dança',0],['mood_aggressive','Energia',0],['mood_happy','Alegria',0],['mood_relaxed','Relax',1],['mood_sad','Melancolia',1]];
+const AI={ready:false,loading:null,ex:null,models:{}};
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('não carregou '+src.split('/').pop()));document.head.appendChild(s);});}
+async function pickBase(){for(const b of MODEL_BASES){try{const r=await fetch(b+'discogs-effnet/model.json',{method:'HEAD'});if(r.ok)return b;}catch(e){}}throw new Error('modelos fora do ar');}
+function initAI(status){
+  if(AI.ready)return Promise.resolve();
+  if(AI.loading)return AI.loading;
+  AI.loading=(async()=>{
+    status('Carregando a IA…');
+    if(!window.tf)await loadScript('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js');
+    if(!window.EssentiaWASM)await loadScript(EJS+'essentia-wasm.web.js');
+    if(!window.EssentiaModel)await loadScript(EJS+'essentia.js-model.umd.js');
+    const wasm=await EssentiaWASM({locateFile:p=>EJS+p});
+    AI.ex=new EssentiaModel.EssentiaTFInputExtractor(wasm,'musicnn');
+    const base=await pickBase();
+    const list=[['discogs','discogs-effnet'],...MOODS.map(m=>[m[0],m[0]+'-musicnn-msd-2'])];
+    for(let i=0;i<list.length;i++){
+      status(`Baixando modelos de IA ${i+1}/${list.length} (só na primeira vez)…`);
+      const m=new EssentiaModel.TensorflowMusiCNN(tf,base+list[i][1]+'/model.json');await m.initialize();AI.models[list[i][0]]=m;
+    }
+    AI.ready=true;status('IA pronta.');
+  })().catch(e=>{AI.loading=null;throw e;});
+  return AI.loading;
+}
+async function aiAnalyze(x16,onProg){
+  const f=AI.ex.computeFrameWise(x16,256);onProg(15);await new Promise(r=>setTimeout(r));
+  const d=await AI.models.discogs.predict({...f,patchSize:128},true);
+  const act=new Array(400).fill(0);d.forEach(row=>row.forEach((v,i)=>act[i]+=v/d.length));
+  const sum=act.reduce((a,b)=>a+b,0)||1;const emb=act.map(v=>+(v/sum).toFixed(5));
+  const top=act.map((v,i)=>[i,v]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([i,v])=>[i,+v.toFixed(3)]);
+  const mood=[];
+  for(let k=0;k<MOODS.length;k++){const [name,,idx]=MOODS[k];
+    const p=await AI.models[name].predict(f,true);mood.push(+(p.reduce((a,r)=>a+r[idx],0)/p.length).toFixed(3));onProg(30+70*(k+1)/MOODS.length);}
+  return{emb,top,mood};
+}
+const styleName=i=>(LABELS[i]||'').split('---').pop();
+const genreName=i=>(LABELS[i]||'').split('---')[0];
+function styleChips(ai,n){return ai.top.slice(0,n||3).map((s,j)=>`<span class="chip ${j?'':'top'}" title="${esc(genreName(s[0]))} · ${Math.round(s[1]*100)}%">${esc(styleName(s[0]))}</span>`).join('');}
+function moodBars(ai){return `<div class="mood">${MOODS.map((m,i)=>`<span>${m[1]}</span><i><b style="width:${Math.round(ai.mood[i]*100)}%"></b></i>`).join('')}</div>`;}
+
+// ---------- semelhança ----------
+function soundSim(a,b){let bc=0;for(let i=0;i<400;i++)bc+=Math.sqrt((a.emb[i]||0)*(b.emb[i]||0));
+  const md=a.mood.reduce((s,v,i)=>s+Math.abs(v-b.mood[i]),0)/a.mood.length;return 0.8*bc+0.2*(1-md);}
+function bpmSim(a,b){if(!a||!b)return .5;const d=Math.min(Math.abs(a-b),Math.abs(a-2*b),Math.abs(2*a-b));return Math.exp(-d/5);}
+function mixSim(A,B){const c=compat(A.key,B.key);return 0.5*(c?c.s/3:.5)+0.5*bpmSim(+A.bpm,+B.bpm);}
+function totalSim(A,B,w){return w*soundSim(A.ai,B.ai)+(1-w)*mixSim(A,B);}
+let simRefId=null;
+function renderSim(){
+  const pool=tracks.filter(t=>t.ai&&t.ai.emb);const sel=document.getElementById('simRef');
+  if(!pool.length){sel.innerHTML='<option>Nenhuma faixa analisada com IA ainda</option>';document.getElementById('simRes').innerHTML='<div class="empty">Analise faixas com a IA ligada (em Analisar ou em Sets do YouTube) para comparar.</div>';document.getElementById('simRefInfo').innerHTML='';return;}
+  if(!pool.find(t=>t.id===simRefId))simRefId=pool[0].id;
+  sel.innerHTML=pool.map(t=>`<option value="${t.id}" ${t.id===simRefId?'selected':''}>${esc(fmtT(t))} · ${t.key||'?'} · ${t.bpm||'?'} BPM</option>`).join('');
+  const ref=pool.find(t=>t.id===simRefId),w=document.getElementById('simW').value/100;
+  document.getElementById('simRefInfo').innerHTML=`<div class="row" style="align-items:flex-start;gap:24px"><div>${styleChips(ref.ai)}<div class="links" style="margin-top:8px">${discoverLinks(ref)}</div></div>${moodBars(ref.ai)}</div>`;
+  const res=pool.filter(t=>t.id!==ref.id).map(t=>({t,s:totalSim(ref,t,w),snd:soundSim(ref.ai,t.ai)})).sort((a,b)=>b.s-a.s);
+  document.getElementById('simRes').innerHTML=res.length?res.map(({t,s,snd})=>{const c=compat(ref.key,t.key);const cls=c?(c.s>=2?'t-ok':c.s===1?'t-mid':'t-bad'):'';
+    return `<div class="ri"><div class="pct">${Math.round(s*100)}%<small>som ${Math.round(snd*100)}%</small></div>
+    <div><div class="nm">${esc(fmtT(t))}</div><div class="meta">${styleChips(t.ai,2)} <span class="key" style="background:${keyColor(t.key)};font-size:11px;padding:1px 5px;min-width:0">${t.key||'?'}</span> ${t.bpm||'?'} BPM ${c?`<span class="trans ${cls}">${c.t}</span>`:''}</div></div>
+    <div class="links">${discoverLinks(t,true)}</div></div>`;}).join(''):'<div class="empty">Só existe esta faixa analisada. Analise mais para comparar.</div>';
+}
+function discoverLinks(t,short){const q=encodeURIComponent(fmtT(t));const st=t.ai?styleName(t.ai.top[0][0]):'';
+  let h=`<a href="https://www.beatport.com/search?q=${q}" target="_blank" rel="noopener">Beatport</a>`;
+  if(!short&&st)h+=`<a href="https://www.beatport.com/search?q=${encodeURIComponent(st)}" target="_blank" rel="noopener">Mais ${esc(st)} na Beatport</a><a href="https://bandcamp.com/tag/${encodeURIComponent(st.toLowerCase().replace(/\s+/g,'-'))}" target="_blank" rel="noopener">${esc(st)} no Bandcamp</a><a href="https://digdeeper.fm/" target="_blank" rel="noopener">DigDeeper</a>`;
+  return h;}
+document.getElementById('simRef').onchange=e=>{simRefId=e.target.value;renderSim();};
+document.getElementById('simW').oninput=()=>renderSim();
+document.getElementById('simSet').onclick=()=>{
+  const pool=tracks.filter(t=>t.ai&&t.ai.emb);if(pool.length<3)return toast('Analise pelo menos 3 faixas com IA');
+  const w=document.getElementById('simW').value/100;let rest=pool.filter(t=>t.id!==simRefId);const out=[pool.find(t=>t.id===simRefId)];
+  while(rest.length){const last=out[out.length-1];let bi=0,bs=-1;rest.forEach((t,i)=>{const s=totalSim(last,t,w);if(s>bs){bs=s;bi=i;}});out.push(rest.splice(bi,1)[0]);}
+  tracks=[...out,...tracks.filter(t=>!(t.ai&&t.ai.emb))];save();render();toast('Set montado na Playlist');location.hash='playlist';};
+
+// ---------- sets do YouTube ----------
+let yt={tracks:[]};
+function ytId(s){s=s.trim();const m=s.match(/(?:youtu\.be\/|[?&]v=|\/(?:live|shorts|embed)\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(s)?s:null);}
+function parseTracklist(text){
+  const out=[],seen=new Set();
+  for(let line of String(text).split(/\r?\n/)){
+    let l=line.replace(/^[\s>*•·\-–—]*/,'').trim();
+    l=l.replace(/^\d{1,3}[.)]\s+/,'');
+    const tm=l.match(/^\[?\(?((?:\d{1,2}:)?\d{1,2}:\d{2})\)?\]?\s*[-–—.:|]?\s*/);let time='';
+    if(tm){time=tm[1];l=l.slice(tm[0].length);}
+    l=l.replace(/^\d{1,3}[.)]\s+/,'').replace(/\s*\[[^\]]*\]\s*$/,'').trim();
+    const m=l.match(/^(.{2,80}?)\s+[-–—]\s+(.{2,120})$/);
+    if(!m||/https?:|www\.|follow|subscribe|instagram|facebook|soundcloud\.com|tracklist/i.test(l))continue;
+    const artist=m[1].trim(),title=m[2].replace(/\s*(?:\|.*)$/,'').trim();
+    const k=(artist+'|'+title).toLowerCase();if(seen.has(k)||/^id$/i.test(title))continue;seen.add(k);
+    out.push({time,artist,title});
+  }
+  return out;
+}
+async function api(path){const r=await fetch(path);const j=await r.json().catch(()=>({error:'resposta inválida'}));if(!r.ok||j.error)throw new Error(j.error||('erro '+r.status));return j;}
+document.getElementById('ytForm').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('ytIn').value;if(!v.trim())return;
+  const id=ytId(v),list=document.getElementById('ytList');
+  if(id){list.innerHTML='';return openSet(id);}
+  list.innerHTML='<div class="st">Buscando…</div>';
+  try{const j=await api('/api/yt?q='+encodeURIComponent(v));
+    list.innerHTML=j.items.map(i=>`<button data-id="${i.id}">${esc(i.title)} <span class="st">· ${esc(i.channel)}</span></button>`).join('')||'<div class="st">Nada encontrado.</div>';
+  }catch(err){list.innerHTML=`<div class="st err">${esc(err.message)}</div>`;}};
+document.getElementById('ytList').onclick=e=>{const b=e.target.closest('button');if(b){document.getElementById('ytList').innerHTML='';openSet(b.dataset.id);}};
+async function openSet(id){
+  const box=document.getElementById('ytSet');box.style.display='block';
+  document.getElementById('ytFrame').src='https://www.youtube-nocookie.com/embed/'+id;
+  document.getElementById('ytTitle').textContent='Carregando…';document.getElementById('ytInfo').textContent='';document.getElementById('ytBody').innerHTML='';
+  try{const j=await api('/api/yt?id='+id);
+    let best=parseTracklist(j.description),src='descrição';
+    j.comments.forEach(c=>{const p=parseTracklist(c);if(p.length>best.length){best=p;src='comentários';}});
+    yt={id,tracks:best.map(t=>({...t,st:'',key:'',bpm:'',ai:null}))};
+    document.getElementById('ytTitle').textContent=j.title;
+    document.getElementById('ytInfo').textContent=best.length?`${j.channel} · ${best.length} faixas encontradas na ${src}`:`${j.channel} · não achei tracklist na descrição nem nos comentários`;
+    renderYt();
+  }catch(err){document.getElementById('ytTitle').textContent='Não consegui abrir';document.getElementById('ytInfo').textContent=err.message;}
+}
+function renderYt(){
+  document.getElementById('ytBody').innerHTML=yt.tracks.map((t,i)=>`<tr>
+    <td class="mono st">${t.time||i+1}</td><td><b>${esc(t.artist)}</b> - ${esc(t.title)}</td>
+    <td class="mono">${t.bpm||''}</td><td>${t.key?`<span class="key" style="background:${keyColor(t.key)}">${t.key}</span>`:''}</td>
+    <td>${t.ai?styleChips(t.ai,2):''}</td><td class="st ${t.err?'err':''}">${esc(t.st)}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-an="${i}">Analisar</button> <a class="btn sm" style="text-decoration:none" href="https://www.beatport.com/search?q=${encodeURIComponent(t.artist+' '+t.title)}" target="_blank" rel="noopener">Beatport</a></td></tr>`).join('');
+}
+async function analyzeYt(i){
+  const t=yt.tracks[i];t.err=false;
+  try{
+    if(document.getElementById('useAI').checked&&!AI.ready){t.st='preparando IA…';renderYt();try{await initAI(m=>{t.st=m;renderYt();});}catch(e){t.st='IA indisponível';}}
+    t.st='procurando no Deezer…';renderYt();
+    const d=await api('/api/deezer?q='+encodeURIComponent(t.artist+' '+t.title));t.deezer=d;
+    if(!d.preview)throw new Error('sem prévia no Deezer');
+    t.st='analisando prévia…';renderYt();
+    const blob=await (await fetch('/api/preview?u='+encodeURIComponent(d.preview))).blob();
+    const r=await analyze(blob,()=>{},AI.ready);
+    t.key=r.key;t.bpm=d.bpm?Math.round(d.bpm*10)/10:r.bpm;t.ai=r.ai;t.st='pronta';
+  }catch(e){t.st=e.message;t.err=true;}
+  renderYt();
+}
+document.getElementById('ytBody').onclick=e=>{const b=e.target.closest('[data-an]');if(b)analyzeYt(+b.dataset.an);};
+document.getElementById('ytAll').onclick=async e=>{e.target.disabled=true;const p=document.getElementById('ytProg');
+  for(let i=0;i<yt.tracks.length;i++){if(yt.tracks[i].st==='pronta')continue;p.textContent=`Analisando ${i+1} de ${yt.tracks.length}…`;await analyzeYt(i);}
+  p.textContent='Pronto.';e.target.disabled=false;};
+document.getElementById('ytAdd').onclick=()=>{const ok=yt.tracks.filter(t=>t.st==='pronta');if(!ok.length)return toast('Analise alguma faixa primeiro');
+  ok.forEach(t=>{if(!tracks.find(x=>x.artist===t.artist&&x.title===t.title))tracks.push({id:uid(),artist:t.artist,title:t.title,bpm:t.bpm,key:t.key,ai:t.ai,src:'youtube'});});
+  save();render();toast(`${ok.length} faixas na playlist`);};
+
 
 render();route();
 </script>
