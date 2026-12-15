@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Bruno Ferreira</title>
+<meta name="description" content="Artigos e notícias de Bruno Ferreira sobre educomunicação, educação midiática e cultura digital na escola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sub.css">
+<style>
+.b-hero{background:#0B1526;color:#EEF2F8;padding:96px 0 120px}
+.b-hero h1{margin:20px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:-.035em}
+.b-hero h1 b{color:#FFC83D;font-weight:700}
+.b-hero p{margin:28px 0 0;max-width:36em;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#C9D4E5}
+/* destaques */
+.feat{display:grid;grid-template-columns:1.45fr 1fr;gap:32px;margin-top:-64px}
+.feat .side{display:grid;gap:32px;align-content:start}
+.pc{display:block;color:#0B1526;text-decoration:none;background:#FFFFFF;border-radius:20px}
+.pc .im{aspect-ratio:16/9;background:#E3E8F0;overflow:hidden;border-radius:16px}
+.pc .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.pc:hover .im img{transform:scale(1.03)}
+.pc:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pc .m{margin-top:18px;font-size:13px;color:#4A5D7D;display:flex;gap:10px;align-items:center}
+.pc .m .cat{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#0B1526}
+.pc .t{margin-top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.feat .big{padding:0}
+.feat .big .im{border-radius:20px;box-shadow:0 24px 48px -24px rgba(11,21,38,.45)}
+.feat .big .t{font-size:clamp(24px,2.4vw,34px);line-height:1.15;letter-spacing:-.02em}
+.feat .side .pc{display:grid;grid-template-columns:44% 1fr;gap:20px;align-items:start}
+.feat .side .pc .m{margin-top:2px}
+.feat .side .pc .t{font-size:18px}
+/* arquivo */
+.arq{padding-top:120px;padding-bottom:120px}
+.arq-h{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:2px solid #0B1526}
+.arq-h h2{margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,40px);letter-spacing:-.02em}
+.arq-h .k{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A5D7D}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.srch{position:relative}
+.srch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#4A5D7D;pointer-events:none}
+.srch input{width:260px;max-width:100%;min-height:46px;box-sizing:border-box;padding:0 16px 0 44px;border:1.5px solid #C9D4E5;border-radius:999px;font:inherit;font-size:15px;color:#0B1526;background:#FFFFFF}
+.srch input:hover{border-color:#8FA1BD}.srch input:focus{border-color:#0B1526;outline:none;box-shadow:0 0 0 3px rgba(31,71,224,.25)}
+.chip{min-height:46px;padding:0 18px;border:1.5px solid #C9D4E5;border-radius:999px;background:#FFFFFF;color:#0B1526;font:inherit;font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s ease,background .15s ease}
+.chip:hover{border-color:#0B1526}
+.chip[aria-pressed="true"]{background:#0B1526;border-color:#0B1526;color:#FFFFFF}
+.chip.tag{background:#FFF4D6;border-color:#FFC83D}
+[hidden]{display:none !important}
+.count{margin:20px 0 0;font-size:14px;color:#4A5D7D}
+.yr{display:grid;grid-template-columns:200px 1fr;gap:32px;padding-top:40px}
+.yr h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:-.04em;color:#C9D4E5;position:sticky;top:104px;align-self:start}
+.yr ol{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #E3E8F0;color:#0B1526;text-decoration:none}
+.row .d{font-size:14px;color:#4A5D7D;font-variant-numeric:tabular-nums}
+.row .t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em}
+.row .g{display:block;margin-top:8px;font-size:14px;color:#4A5D7D}
+.row .c{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4A5D7D;display:flex;align-items:center;gap:12px}
+.row .c svg{color:#0B1526;transition:transform .2s ease}
+.row:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.row:hover .c svg{transform:translateX(4px)}
+.row .c.nt{color:#7A5A00}
+.vazio{padding:56px 0;font-size:17px;color:#4A5D7D}
+@media (max-width:900px){
+  .b-hero{padding:64px 0 96px}
+  .feat{grid-template-columns:1fr;margin-top:-56px;gap:40px}
+  .feat .side{gap:28px}
+  .arq{padding-top:88px;padding-bottom:88px}
+  .ctl{width:100%}.srch{flex:1 1 100%}.srch input{width:100%}
+  .yr{grid-template-columns:1fr;gap:0;padding-top:32px}
+  .yr h3{position:static;font-size:40px;margin-bottom:8px}
+  .row{grid-template-columns:1fr;gap:6px;padding:20px 0}
+  .row .c{order:-1}
+  .row .d{order:-1;margin-bottom:-28px;text-align:right}
+}
+@media (max-width:520px){.feat .side .pc{grid-template-columns:1fr;gap:0}.feat .side .pc .m{margin-top:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-h dk">
+<div class="in">
+<a class="logo" href="../" aria-label="Bruno Ferreira, página inicial">bruno<span style="color: #FFC83D">.</span>educom</a>
+<nav class="nav" aria-label="Principal">
+<a href="../#sobre">Sobre</a>
+<a href="../#trajetoria">Formação</a>
+<a href="../#servicos">Serviços</a>
+<a href="../#publicacoes">Publicações</a>
+<a href="./" aria-current="page">Blog</a>
+<a class="cta-h" href="#contato">Contato</a>
+</nav>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav"><span id="burger-label">Menu</span><span class="bars" aria-hidden="true"><span></span><span></span></span></button>
+</div>
+</header>
+<div class="mnav dk" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+<nav aria-label="Principal no celular">
+<ol>
+<li><a href="../#sobre"><span>01</span>Sobre</a></li>
+<li><a href="../#trajetoria"><span>02</span>Formação</a></li>
+<li><a href="../#servicos"><span>03</span>Serviços</a></li>
+<li><a href="../#publicacoes"><span>04</span>Publicações</a></li>
+<li><a href="./" aria-current="page"><span>05</span>Blog</a></li>
+</ol>
+</nav>
+<div class="foot">
+<a class="btn-p" href="#contato">Entrar em contato</a>
+<p><a class="ln" href="mailto:contato@brunoeducom.com.br">E-mail</a><a class="ln" href="http://instagram.com/bruno.educom">Instagram</a><a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a></p>
+</div>
+</div>
+
+<main id="conteudo">
+<section class="b-hero dk">
+<div class="wrap">
+<p class="kick">Blog</p>
+<h1>Artigos <b>&amp;</b> notícias</h1>
+<p>Reflexões sobre educomunicação, educação midiática e cultura digital — da pesquisa à sala de aula.</p>
+</div>
+</section>
+
+<section class="wrap" aria-label="Mais recentes" id="destaques">
+<div class="feat" id="feat"></div>
+</section>
+
+<section class="wrap arq" aria-labelledby="arq-t">
+<div class="arq-h">
+<div>
+<p class="k">Arquivo</p>
+<h2 id="arq-t">Todos os textos</h2>
+</div>
+<div class="ctl">
+<div class="srch">
+<label class="sr" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar no blog</label>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input id="q" type="search" placeholder="Buscar por tema ou título" autocomplete="off">
+</div>
+<div class="ctl" role="group" aria-label="Filtrar por tipo">
+<button class="chip" type="button" data-cat="" aria-pressed="true">Todos</button>
+<button class="chip" type="button" data-cat="Artigos" aria-pressed="false">Artigos</button>
+<button class="chip" type="button" data-cat="Notícias" aria-pressed="false">Notícias</button>
+</div>
+<button class="chip tag" id="tagchip" type="button" hidden></button>
+</div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="lista"></div>
+</section>
+</main>
+
+<footer class="site-f dk" id="contato">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="kick">Contato</p>
+<h2>Vamos levar a educação midiática para a sua escola?</h2>
+</div>
+<div class="acts">
+<a class="btn-y" href="mailto:contato@brunoeducom.com.br">contato@brunoeducom.com.br</a>
+<a class="ln" href="http://instagram.com/bruno.educom">Instagram</a>
+<a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a>
+</div>
+</div>
+<div class="bot"><span>Bruno Ferreira · Educomunicação e Educação Midiática</span><span>© 2026 Bruno Educom</span></div>
+</div>
+</footer>
+
+<script src="posts.js"></script>
+<script src="../assets/sub.js"></script>
+<script>
+(function () {
+  var esc = Blog.esc, posts = POSTS.slice();
+  var feat = document.getElementById('feat'), lista = document.getElementById('lista'), count = document.getElementById('count');
+  var q = document.getElementById('q'), chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cat]')), tagchip = document.getElementById('tagchip');
+  var params = new URLSearchParams(location.search), state = { cat: '', q: '', tag: params.get('tag') || '' };
+  var SETA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+  function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function tipo(c) { return c === 'Notícias' ? 'Notícia' : 'Artigo'; }
+
+  function card(p, cls) {
+    return '<a class="pc ' + (cls || '') + '" href="' + Blog.link(p.s) + '">' +
+      '<div class="im"><img src="' + esc(p.i) + '" alt="" loading="lazy"></div>' +
+      '<div><div class="m"><span class="cat">' + tipo(p.c) + '</span><span aria-hidden="true">·</span><time datetime="' + p.d + '">' + Blog.data(p.d) + '</time></div>' +
+      '<div class="t">' + esc(p.t) + '</div></div></a>';
+  }
+  function row(p) {
+    return '<li><a class="row" href="' + Blog.link(p.s) + '">' +
+      '<time class="d" datetime="' + p.d + '">' + Blog.data(p.d).replace(/ \d{4}$/, '') + '</time>' +
+      '<span><span class="t">' + esc(p.t) + '</span><span class="g">' + esc(p.g.slice(0, 3).join(' · ')) + '</span></span>' +
+      '<span class="c' + (p.c === 'Notícias' ? ' nt' : '') + '">' + tipo(p.c) + SETA + '</span></a></li>';
+  }
+  function render() {
+    feat.innerHTML = card(posts[0], 'big') + '<div class="side">' + posts.slice(1, 3).map(function (p) { return card(p); }).join('') + '</div>';
+    var filtrando = state.cat || state.q || state.tag, nq = norm(state.q);
+    var lst = posts.filter(function (p, i) {
+      if (!filtrando && i < 3) return false;
+      if (state.cat && p.c !== state.cat) return false;
+      if (state.tag && !p.g.some(function (g) { return norm(g) === norm(state.tag); })) return false;
+      if (nq && norm(p.t + ' ' + p.g.join(' ')).indexOf(nq) < 0) return false;
+      return true;
+    });
+    var anos = [];
+    lst.forEach(function (p) { var y = p.d.slice(0, 4), g = anos[anos.length - 1]; if (!g || g.y !== y) anos.push(g = { y: y, ps: [] }); g.ps.push(p); });
+    lista.innerHTML = lst.length ? anos.map(function (g) { return '<div class="yr"><h3>' + g.y + '</h3><ol>' + g.ps.map(row).join('') + '</ol></div>'; }).join('')
+      : '<p class="vazio">Nenhum texto encontrado. Tente outra palavra ou <button class="chip" type="button" id="limpa">limpe os filtros</button></p>';
+    count.textContent = filtrando ? (lst.length + (lst.length === 1 ? ' texto encontrado' : ' textos encontrados'))
+      : posts.length + ' textos publicados desde ' + posts[posts.length - 1].d.slice(0, 4) + '.';
+    tagchip.hidden = !state.tag;
+    if (state.tag) tagchip.innerHTML = 'Tema: ' + esc(state.tag) + ' <span aria-hidden="true">×</span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(remover)</span>';
+    var l = document.getElementById('limpa'); if (l) l.addEventListener('click', limpar);
+  }
+  function limpar() { state = { cat: '', q: '', tag: '' }; q.value = ''; chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.cat === '' ? 'true' : 'false'); }); history.replaceState(null, '', location.pathname); render(); }
+  chips.forEach(function (c) { c.addEventListener('click', function () { state.cat = c.dataset.cat; chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); }); render(); }); });
+  q.addEventListener('input', function () { state.q = q.value.trim(); render(); });
+  tagchip.addEventListener('click', function () { state.tag = ''; history.replaceState(null, '', location.pathname); render(); });
+  render();
+  Blog.refresh(function (novos) { posts = novos; render(); });
+})();
+</script>
+</body>
+</html>

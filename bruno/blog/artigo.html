@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artigo — Bruno Ferreira</title>
+<meta name="description" content="Artigo de Bruno Ferreira sobre educomunicação e educação midiática.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sub.css">
+<style>
+/* barra de leitura */
+[hidden]{display:none !important}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#FFC83D;transform:scaleX(0);transform-origin:left}
+/* cabeça do artigo */
+.a-hero{background:#0B1526;color:#EEF2F8;padding:72px 0 176px}
+.a-hero .in{max-width:920px;margin:0 auto;padding:0 40px}
+.crumb{display:flex;gap:10px;align-items:center;margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8FA1BD}
+.crumb a{color:#FFC83D;text-decoration:none}.crumb a:hover{text-decoration:underline}
+.a-hero h1{margin:24px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,60px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:36px;font-size:15px;color:#C9D4E5}
+.meta .au{display:flex;align-items:center;gap:12px;color:#EEF2F8;font-weight:600;text-decoration:none}
+.meta .au img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #FFC83D}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:#4A5D7D}
+/* capa */
+.cover{max-width:1080px;margin:-128px auto 0;padding:0 40px}
+.cover .im{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#1A2740;box-shadow:0 32px 64px -32px rgba(11,21,38,.55)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover}
+.cover figcaption{margin-top:12px;font-size:13px;color:#4A5D7D;text-align:right}
+/* corpo */
+.body{max-width:1080px;margin:0 auto;padding:72px 40px 0;display:grid;grid-template-columns:72px minmax(0,680px);justify-content:center;gap:48px}
+.share{position:sticky;top:112px;align-self:start;display:flex;flex-direction:column;align-items:center;gap:12px}
+.share p{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A5D7D}
+.sh{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #C9D4E5;border-radius:50%;background:#FFFFFF;color:#0B1526;cursor:pointer;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.sh:hover{border-color:#0B1526;color:#0B1526}
+.sh.ok{background:#FFC83D;border-color:#FFC83D}
+.prose{font-size:19px;line-height:1.75;color:#1C2A42}
+.prose > :first-child{margin-top:0}
+.prose p{margin:0 0 1.3em}
+.prose > p:first-of-type::first-letter{float:left;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:4.1em;line-height:.82;margin:.08em .12em 0 0;color:#0B1526}
+.prose h2,.prose h3,.prose h4{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0B1526;letter-spacing:-.02em;line-height:1.2}
+.prose h2{font-size:30px;margin:2em 0 .6em}.prose h3{font-size:24px;margin:1.8em 0 .5em}.prose h4{font-size:20px;margin:1.6em 0 .5em}
+.prose a{color:#1F47E0;text-decoration-thickness:1px}.prose a:hover{color:#0E2A99;text-decoration-thickness:2px}
+.prose strong{color:#0B1526}
+.prose blockquote{margin:2em 0;padding:4px 0 4px 32px;position:relative;font-family:'Space Grotesk',sans-serif;font-size:24px;line-height:1.45;color:#0B1526}
+.prose blockquote::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:2px;background:#FFC83D}
+.prose blockquote p{margin:0 0 .6em}
+.prose ul,.prose ol{margin:0 0 1.3em;padding-left:1.3em}.prose li{margin:.4em 0}.prose li::marker{color:#4A5D7D}
+.prose img{max-width:100%;height:auto;border-radius:16px;display:block}
+.prose figure{margin:2em 0}.prose figcaption{margin-top:10px;font-size:14px;color:#4A5D7D}
+.prose .video{position:relative;aspect-ratio:16/9;margin:2em 0;border-radius:16px;overflow:hidden;background:#0B1526}
+.prose .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.prose hr{border:0;border-top:1px solid #E3E8F0;margin:2.4em 0}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;margin:1.6em 0}.prose td,.prose th{border-bottom:1px solid #E3E8F0;padding:10px 8px;text-align:left}
+/* carregando */
+.sk{display:block;height:18px;margin:0 0 16px;border-radius:6px;background:linear-gradient(90deg,#EEF2F8 0%,#F7F9FC 50%,#EEF2F8 100%);background-size:200% 100%;animation:sk 1.4s ease-in-out infinite}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.aviso{padding:28px 32px;border-radius:20px;background:#F4F6FA;font-size:17px;line-height:1.6}
+.aviso a{font-weight:600}
+/* fim do artigo */
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:48px 0 0;padding:32px 0 0;border-top:1px solid #E3E8F0;list-style:none}
+.tags li a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#F4F6FA;color:#0B1526;font-size:14px;font-weight:500;text-decoration:none;transition:background .15s ease}
+.tags li a:hover{background:#FFE7A6}
+.autor{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:center;margin-top:48px;padding:32px;border-radius:24px;background:#0B1526;color:#EEF2F8}
+.autor img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.autor .k{margin:0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFC83D}
+.autor h2{margin:6px 0 0;font-family:'Space Grotesk',sans-serif;font-size:24px;letter-spacing:-.01em}
+.autor p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#C9D4E5}
+.autor a{color:#FFC83D;font-weight:600}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.pn a{display:block;padding:24px;border:1.5px solid #E3E8F0;border-radius:20px;color:#0B1526;text-decoration:none;transition:border-color .15s ease}
+.pn a:hover{border-color:#0B1526}.pn a:hover .t{text-decoration:underline;text-underline-offset:3px}
+.pn .k{font-size:13px;color:#4A5D7D;display:flex;gap:8px;align-items:center}
+.pn .t{display:block;margin-top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;line-height:1.35}
+.pn .nx{text-align:right}.pn .nx .k{justify-content:flex-end}
+/* leia também */
+.rel{background:#F4F6FA;margin-top:120px;padding:96px 0 112px}
+.rel-h{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between}
+.rel-h .k{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A5D7D}
+.rel-h h2{margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,40px);letter-spacing:-.02em}
+.rel-h a{font-weight:600;padding:12px 0}
+.rel-g{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.pc{display:block;color:#0B1526;text-decoration:none}
+.pc .im{aspect-ratio:16/9;background:#E3E8F0;overflow:hidden;border-radius:16px}
+.pc .im img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.pc:hover .im img{transform:scale(1.03)}
+.pc:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pc .m{margin-top:18px;font-size:13px;color:#4A5D7D}
+.pc .t{margin-top:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1.3}
+@media (max-width:900px){
+  .a-hero{padding:48px 0 120px}.a-hero .in{padding:0 20px}
+  .cover{margin-top:-88px;padding:0 20px}.cover .im{border-radius:16px}.cover figcaption{text-align:left}
+  .body{grid-template-columns:1fr;gap:0;padding:48px 20px 0}
+  .share{position:static;flex-direction:row;justify-content:flex-start;order:2;margin-top:40px}
+  .share p{margin:0 8px 0 0}
+  .prose{font-size:18px}
+  .meta span.dot:nth-of-type(2){display:none}.meta #leitura{flex-basis:100%}
+  .prose blockquote{font-size:21px;padding-left:24px}
+  .autor{grid-template-columns:1fr;padding:28px 24px}.autor img{width:72px;height:72px}
+  .pn{grid-template-columns:1fr}
+  .rel{margin-top:88px;padding:72px 0 88px}
+  .rel-g{grid-template-columns:1fr;gap:40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-h dk">
+<div class="in">
+<a class="logo" href="../" aria-label="Bruno Ferreira, página inicial">bruno<span style="color: #FFC83D">.</span>educom</a>
+<nav class="nav" aria-label="Principal">
+<a href="../#sobre">Sobre</a>
+<a href="../#trajetoria">Formação</a>
+<a href="../#servicos">Serviços</a>
+<a href="../#publicacoes">Publicações</a>
+<a href="./" aria-current="page">Blog</a>
+<a class="cta-h" href="#contato">Contato</a>
+</nav>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav"><span id="burger-label">Menu</span><span class="bars" aria-hidden="true"><span></span><span></span></span></button>
+</div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+<div class="mnav dk" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+<nav aria-label="Principal no celular">
+<ol>
+<li><a href="../#sobre"><span>01</span>Sobre</a></li>
+<li><a href="../#trajetoria"><span>02</span>Formação</a></li>
+<li><a href="../#servicos"><span>03</span>Serviços</a></li>
+<li><a href="../#publicacoes"><span>04</span>Publicações</a></li>
+<li><a href="./" aria-current="page"><span>05</span>Blog</a></li>
+</ol>
+</nav>
+<div class="foot">
+<a class="btn-p" href="#contato">Entrar em contato</a>
+<p><a class="ln" href="mailto:contato@brunoeducom.com.br">E-mail</a><a class="ln" href="http://instagram.com/bruno.educom">Instagram</a><a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a></p>
+</div>
+</div>
+
+<main id="conteudo">
+<article>
+<header class="a-hero dk">
+<div class="in">
+<p class="crumb"><a href="./">Blog</a><span aria-hidden="true">/</span><span id="cat">Artigo</span></p>
+<h1 id="titulo"><span class="sk" style="height: 52px; max-width: 90%; background: #1A2740; animation: none"></span><span class="sk" style="height: 52px; max-width: 60%; background: #1A2740; animation: none"></span></h1>
+<div class="meta">
+<a class="au" href="../#sobre"><img src="../img/retrato.jpeg" alt="">Bruno Ferreira</a>
+<span class="dot" aria-hidden="true"></span>
+<time id="data"></time>
+<span class="dot" aria-hidden="true"></span>
+<span id="leitura"></span>
+</div>
+</div>
+</header>
+<figure class="cover">
+<div class="im"><img id="capa" alt="" hidden></div>
+<figcaption id="credito" hidden></figcaption>
+</figure>
+<div class="body">
+<aside class="share" aria-label="Compartilhar">
+<p>Compartilhe</p>
+<a class="sh" id="sh-li" href="#" target="_blank" rel="noopener" aria-label="Compartilhar no LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"></path></svg></a>
+<a class="sh" id="sh-wa" href="#" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"></path><path d="M9 8.5c0 3.5 2.7 6.3 6.3 6.5l1.2-1.6-2-1-1 .9a4.6 4.6 0 0 1-2.4-2.4l.9-1-1-2z" fill="currentColor" stroke="none"></path></svg></a>
+<button class="sh" id="sh-cp" type="button" aria-label="Copiar link do artigo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg></button>
+<span id="sh-st" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+</aside>
+<div>
+<div class="prose" id="texto" aria-busy="true">
+<span class="sk" style="width: 96%"></span><span class="sk"></span><span class="sk" style="width: 88%"></span><span class="sk" style="width: 92%"></span><span class="sk" style="width: 60%; margin-bottom: 40px"></span>
+<span class="sk"></span><span class="sk" style="width: 94%"></span><span class="sk" style="width: 80%"></span>
+</div>
+<ul class="tags" id="tags" aria-label="Temas do artigo" hidden></ul>
+<section class="autor" aria-label="Sobre o autor">
+<img src="../img/retrato.jpeg" alt="Bruno Ferreira">
+<div>
+<p class="k">Quem escreve</p>
+<h2>Bruno Ferreira</h2>
+<p>Jornalista, professor e pesquisador. Doutorando em Educação na FEUSP e coordenador pedagógico do EducaMídia, do Instituto Palavra Aberta. <a href="../#sobre">Conheça a trajetória</a></p>
+</div>
+</section>
+<nav class="pn" id="pn" aria-label="Outros artigos"></nav>
+</div>
+</div>
+</article>
+
+<section class="rel" aria-labelledby="rel-t">
+<div class="wrap">
+<div class="rel-h">
+<div><p class="k">Continue lendo</p><h2 id="rel-t">Leia também</h2></div>
+<a href="./">Ver todos os textos →</a>
+</div>
+<div class="rel-g" id="rel"></div>
+</div>
+</section>
+</main>
+
+<footer class="site-f dk" id="contato">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="kick">Contato</p>
+<h2>Vamos levar a educação midiática para a sua escola?</h2>
+</div>
+<div class="acts">
+<a class="btn-y" href="mailto:contato@brunoeducom.com.br">contato@brunoeducom.com.br</a>
+<a class="ln" href="http://instagram.com/bruno.educom">Instagram</a>
+<a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a>
+</div>
+</div>
+<div class="bot"><span>Bruno Ferreira · Educomunicação e Educação Midiática</span><span>© 2026 Bruno Educom</span></div>
+</div>
+</footer>
+
+<script src="posts.js"></script>
+<script src="../assets/sub.js"></script>
+<script>
+(function () {
+  var esc = Blog.esc, slug = new URLSearchParams(location.search).get('s');
+  if (!slug) { location.replace('./'); return; }
+  var $ = function (id) { return document.getElementById(id); };
+  var lista = POSTS.slice(), base = null;
+  function find(s) { for (var i = 0; i < lista.length; i++) if (lista[i].s === s) return i; return -1; }
+  function tipo(c) { return c === 'Notícias' ? 'Notícia' : 'Artigo'; }
+  var original = 'https://brunoeducom.com.br/' + encodeURIComponent(slug) + '/';
+
+  // cabeçalho do artigo (com o que já se sabe da lista, antes de o texto chegar)
+  function cabeca(p) {
+    document.title = p.t + ' — Bruno Ferreira';
+    $('titulo').textContent = p.t;
+    $('cat').textContent = tipo(p.c);
+    $('data').textContent = Blog.data(p.d); $('data').setAttribute('datetime', p.d);
+    var capa = $('capa'); if (p.big || p.i) { capa.src = p.big || p.i; capa.alt = p.alt || ''; capa.hidden = false; }
+    var tg = $('tags'); tg.hidden = !p.g.length;
+    tg.innerHTML = p.g.map(function (g) { return '<li><a href="./?tag=' + encodeURIComponent(g) + '">' + esc(g) + '</a></li>'; }).join('');
+    var u = location.href;
+    $('sh-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u);
+    $('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(p.t + ' ' + u);
+  }
+  function card(p) {
+    return '<a class="pc" href="' + Blog.link(p.s) + '"><div class="im"><img src="' + esc(p.i) + '" alt="" loading="lazy"></div>' +
+      '<div class="m">' + tipo(p.c) + ' · <time datetime="' + p.d + '">' + Blog.data(p.d) + '</time></div><div class="t">' + esc(p.t) + '</div></a>';
+  }
+  function norm(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function arredores(p) {
+    var i = find(p.s), novo = i > 0 ? lista[i - 1] : null, velho = i >= 0 && i < lista.length - 1 ? lista[i + 1] : null;
+    var SE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>';
+    var SD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+    $('pn').innerHTML = (velho ? '<a href="' + Blog.link(velho.s) + '"><span class="k">' + SE + 'Anterior</span><span class="t">' + esc(velho.t) + '</span></a>' : '<span></span>') +
+      (novo ? '<a class="nx" href="' + Blog.link(novo.s) + '"><span class="k">Próximo' + SD + '</span><span class="t">' + esc(novo.t) + '</span></a>' : '');
+    var tags = p.g.map(norm);
+    var rel = lista.filter(function (o) { return o.s !== p.s; }).map(function (o, k) {
+      return { o: o, n: o.g.filter(function (g) { return tags.indexOf(norm(g)) >= 0; }).length, k: k };
+    }).sort(function (a, b) { return b.n - a.n || a.k - b.k; }).slice(0, 3);
+    $('rel').innerHTML = rel.map(function (r) { return card(r.o); }).join('');
+  }
+
+  // o texto vem do WordPress; só passam tags e atributos de texto (nada de scripts, estilos ou eventos)
+  var OK = { P: 1, A: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, BR: 1, H2: 1, H3: 1, H4: 1, H5: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, FIGURE: 1, FIGCAPTION: 1, IMG: 1, HR: 1, SUB: 1, SUP: 1, CITE: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TD: 1, TH: 1, SPAN: 1, DIV: 1, IFRAME: 1 };
+  var ATR = { href: 1, src: 1, alt: 1, title: 1, width: 1, height: 1, colspan: 1, rowspan: 1 };
+  function limpa(html) {
+    var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html'), raiz = doc.body.firstChild;
+    (function walk(el) {
+      Array.prototype.slice.call(el.children).forEach(function (c) {
+        if (!OK[c.tagName]) { if (/^(SCRIPT|STYLE|FORM|INPUT|BUTTON|OBJECT|EMBED|SVG|NOSCRIPT)$/.test(c.tagName)) c.remove(); else { walk(c); c.replaceWith.apply(c, Array.prototype.slice.call(c.childNodes)); } return; }
+        Array.prototype.slice.call(c.attributes).forEach(function (a) { if (!ATR[a.name]) c.removeAttribute(a.name); });
+        if (c.tagName === 'IFRAME') {
+          if (!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|player\.vimeo\.com)\//.test(c.getAttribute('src') || '')) { c.remove(); return; }
+          c.setAttribute('loading', 'lazy'); c.setAttribute('allowfullscreen', ''); c.setAttribute('title', c.getAttribute('title') || 'Vídeo');
+          var v = doc.createElement('div'); v.className = 'video'; c.replaceWith(v); v.appendChild(c); return;
+        }
+        if (c.tagName === 'A') {
+          var h = c.getAttribute('href') || '', m = h.match(/^https?:\/\/(www\.)?brunoeducom\.com\.br\/([a-z0-9-]+)\/?$/);
+          if (/^\s*javascript:/i.test(h)) c.removeAttribute('href');
+          else if (m && find(m[2]) >= 0) c.setAttribute('href', Blog.link(m[2]));
+          else if (/^https?:/.test(h)) { c.setAttribute('target', '_blank'); c.setAttribute('rel', 'noopener'); }
+        }
+        if (c.tagName === 'IMG') { c.setAttribute('loading', 'lazy'); if (!c.hasAttribute('alt')) c.setAttribute('alt', ''); }
+        walk(c);
+      });
+    })(raiz);
+    // parágrafos vazios e o crédito da imagem de destaque (vira legenda da capa)
+    Array.prototype.slice.call(raiz.querySelectorAll('p')).forEach(function (p) {
+      var t = p.textContent.replace(/ /g, ' ').trim();
+      if (!t && !p.querySelector('img,iframe')) { p.remove(); return; }
+      if (/^(imagem|foto|cr[eé]dito)[^:]{0,24}:/i.test(t) && t.length < 140) { $('credito').textContent = t; $('credito').hidden = false; p.remove(); }
+    });
+    return raiz.innerHTML;
+  }
+  function falha() {
+    $('texto').setAttribute('aria-busy', 'false');
+    $('texto').innerHTML = '<p class="aviso">Não foi possível carregar o texto agora. <a href="' + original + '">Leia este artigo no site original</a>.</p>';
+  }
+
+  var i0 = find(slug);
+  if (i0 >= 0) { base = lista[i0]; cabeca(base); arredores(base); }
+  fetch(Blog.API + 'posts?slug=' + encodeURIComponent(slug) + '&_embed=wp:featuredmedia,wp:term&_fields=date,slug,title,content,excerpt,_links,_embedded')
+    .then(function (r) { if (!r.ok) throw r; return r.json(); })
+    .then(function (j) {
+      if (!j || !j.length) { if (!base) { $('titulo').textContent = 'Artigo não encontrado'; } falha(); return; }
+      var p = Blog.fromWP(j[0]);
+      if (find(p.s) < 0) lista.unshift(p);
+      cabeca(p); if (!base) arredores(p);
+      $('texto').innerHTML = limpa(p.html || '');
+      $('texto').setAttribute('aria-busy', 'false');
+      var palavras = $('texto').textContent.trim().split(/\s+/).length;
+      $('leitura').textContent = Math.max(1, Math.round(palavras / 200)) + ' min de leitura';
+      if (p.ex) { var md = document.querySelector('meta[name="description"]'); md.setAttribute('content', p.ex.slice(0, 160)); }
+    })
+    .catch(falha);
+  Blog.refresh(function (novos) { lista = novos; var p = lista[find(slug)]; if (p) arredores(p); });
+
+  // compartilhar: copiar link
+  $('sh-cp').addEventListener('click', function () {
+    var b = this, ok = function () { b.classList.add('ok'); $('sh-st').textContent = 'Link copiado'; setTimeout(function () { b.classList.remove('ok'); $('sh-st').textContent = ''; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(ok, function () {});
+  });
+  // barra de leitura
+  var prog = $('prog'), art = document.querySelector('article');
+  function lendo() {
+    var r = art.getBoundingClientRect(), tot = r.height - window.innerHeight;
+    prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, tot > 0 ? -r.top / tot : 0)) + ')';
+  }
+  window.addEventListener('scroll', lendo, { passive: true }); window.addEventListener('resize', lendo); lendo();
+})();
+</script>
+</body>
+</html>
