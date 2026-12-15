@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajetória e currículo — Bruno Ferreira</title>
+<meta name="description" content="Trajetória e currículo de Bruno Ferreira: jornalista, professor e pesquisador em educomunicação e educação midiática.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sub.css">
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:136px}
+/* topo */
+.t-hero{background:#0B1526;color:#EEF2F8;padding:88px 0 96px}
+.t-hero .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
+.t-hero h1{margin:20px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(42px,5.2vw,76px);line-height:1;letter-spacing:-.035em}
+.t-hero h1 b{color:#FFC83D;font-weight:700}
+.t-hero .lead{margin:28px 0 0;max-width:34em;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:#C9D4E5}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px 0 0;padding:0;list-style:none}
+.now li{padding:18px 18px 20px;border:1.5px solid #22314B;border-radius:18px}
+.now b{display:block;font-family:'Space Grotesk',sans-serif;font-size:17px;line-height:1.25;color:#FFFFFF}
+.now span{display:block;margin-top:6px;font-size:13px;color:#8FA1BD}
+.foto{position:relative;margin:0;justify-self:end;width:min(100%,420px)}
+.foto .ph{aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1A2740}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto::before{content:"";position:absolute;inset:-14px;border:1.5px dashed #FFC83D;border-radius:38px;pointer-events:none}
+/* subnavegação */
+.subnav{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #E3E8F0}
+.subnav ol{display:flex;gap:4px;margin:0 auto;padding:10px 40px;max-width:1240px;box-sizing:border-box;list-style:none;overflow-x:auto;scrollbar-width:none}
+.subnav ol::-webkit-scrollbar{display:none}
+.subnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:#33425C;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.subnav a span{font-size:12px;color:#8FA1BD}
+.subnav a:hover{background:#F4F6FA;color:#0B1526}
+.subnav a[aria-current="true"]{background:#0B1526;color:#FFFFFF}.subnav a[aria-current="true"] span{color:#FFC83D}
+/* cabeçalho de seção */
+.sec{padding-top:112px}
+.sh{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:2px solid #0B1526}
+.sh .k{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A5D7D}
+.sh h2{margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,44px);letter-spacing:-.025em;line-height:1.05}
+.sh p{margin:0;max-width:28em;font-size:15px;line-height:1.6;color:#4A5D7D}
+/* linha do tempo */
+.tl{list-style:none;margin:56px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:180px;top:8px;bottom:8px;width:2px;background:#E3E8F0}
+.tl > li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0;padding:0 0 56px;position:relative}
+.tl .y{padding-right:40px;text-align:right;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;color:#0B1526;line-height:1.2}
+.tl .y small{display:block;margin-top:4px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#4A5D7D;letter-spacing:0}
+.tl .b{padding-left:40px;position:relative;max-width:720px}
+.tl .b::before{content:"";position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;border:3px solid #0B1526;box-sizing:border-box}
+.tl li.on .b::before{background:#FFC83D;border-color:#FFC83D;box-shadow:0 0 0 6px #FFF1C7}
+.tl h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.tl p{margin:12px 0 0;font-size:17px;line-height:1.7;color:#33425C}
+.tl .tag{display:inline-flex;margin:14px 8px 0 0;padding:6px 12px;border-radius:999px;background:#F4F6FA;font-size:13px;font-weight:500;color:#33425C}
+.tl figure{margin:24px 0 0;max-width:560px}
+.tl figure .ph{aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:#E3E8F0}
+.tl figure img{display:block;width:100%;height:100%;object-fit:cover}
+.tl figcaption{margin-top:10px;font-size:13px;color:#4A5D7D}
+/* currículo em colunas */
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin:0;padding:0;list-style:none}
+.cv li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:28px 0;border-bottom:1px solid #E3E8F0}
+.cv .when{font-size:14px;font-weight:600;color:#4A5D7D;font-variant-numeric:tabular-nums;padding-top:3px}
+.cv .when.now{color:#7A5A00}
+.cv h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1.3}
+.cv p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#33425C}
+/* formação */
+.edu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:48px 0 0;padding:0;list-style:none}
+.edu li{display:flex;flex-direction:column;padding:24px;border-radius:22px;background:#F4F6FA;min-height:220px;box-sizing:border-box}
+.edu li:first-child{background:#0B1526;color:#EEF2F8}
+.edu .lv{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A5D7D}
+.edu li:first-child .lv{color:#FFC83D}
+.edu h3{margin:14px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1.25}
+.edu .in{margin:auto 0 0;padding-top:16px;font-size:14px;line-height:1.5;color:#4A5D7D}
+.edu li:first-child .in{color:#C9D4E5}
+/* publicações */
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid #E3E8F0}
+.pubs .yr{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#8FA1BD}
+.pubs h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1.35}
+.pubs p{margin:6px 0 0;font-size:14px;line-height:1.55;color:#4A5D7D}
+.pubs .role{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:#FFF1C7;color:#3A2C00;font-size:12px;font-weight:600}
+.pubs a.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #C9D4E5;border-radius:999px;color:#0B1526;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .15s ease}
+.pubs a.go:hover{border-color:#0B1526}
+@media (max-width:1100px){.edu{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  section[id]{scroll-margin-top:128px}
+  .t-hero{padding:48px 0 64px}
+  .t-hero .grid{grid-template-columns:1fr;gap:40px}
+  .foto{justify-self:center;width:min(70vw,300px);order:-1}
+  .now{grid-template-columns:1fr;gap:10px;margin-top:32px}
+  .now li{padding:14px 16px}
+  .subnav{top:72px}.subnav ol{padding:8px 20px}
+  .sec{padding-top:80px}
+  .tl{margin-top:40px}
+  .tl::before{left:7px}
+  .tl > li{grid-template-columns:1fr;padding:0 0 44px 36px}
+  .tl .y{text-align:left;padding:0 0 8px;font-size:18px}
+  .tl .y small{display:inline;margin-left:8px}
+  .tl .b{padding-left:0}
+  .tl .b::before{left:-36px;top:-28px}
+  .tl h3{font-size:21px}.tl p{font-size:16px}
+  .cv{grid-template-columns:1fr}
+  .cv li{grid-template-columns:1fr;gap:6px;padding:22px 0}
+  .edu{grid-template-columns:1fr;gap:12px;margin-top:32px}
+  .edu li{min-height:0}
+  .pubs li{grid-template-columns:1fr;gap:6px}
+  .pubs a.go{justify-self:start;margin-top:8px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-h dk">
+<div class="in">
+<a class="logo" href="../" aria-label="Bruno Ferreira, página inicial">bruno<span style="color: #FFC83D">.</span>educom</a>
+<nav class="nav" aria-label="Principal">
+<a href="../#sobre">Sobre</a>
+<a href="./" aria-current="page">Formação</a>
+<a href="../#servicos">Serviços</a>
+<a href="../e-books/">Publicações</a>
+<a href="../blog/">Blog</a>
+<a class="cta-h" href="#contato">Contato</a>
+</nav>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav"><span id="burger-label">Menu</span><span class="bars" aria-hidden="true"><span></span><span></span></span></button>
+</div>
+</header>
+<div class="mnav dk" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+<nav aria-label="Principal no celular">
+<ol>
+<li><a href="../#sobre"><span>01</span>Sobre</a></li>
+<li><a href="./" aria-current="page"><span>02</span>Formação</a></li>
+<li><a href="../#servicos"><span>03</span>Serviços</a></li>
+<li><a href="../e-books/"><span>04</span>Publicações</a></li>
+<li><a href="../blog/"><span>05</span>Blog</a></li>
+</ol>
+</nav>
+<div class="foot">
+<a class="btn-p" href="#contato">Entrar em contato</a>
+<p><a class="ln" href="mailto:contato@brunoeducom.com.br">E-mail</a><a class="ln" href="http://instagram.com/bruno.educom">Instagram</a><a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a></p>
+</div>
+</div>
+
+<main id="conteudo">
+<section class="t-hero dk" aria-labelledby="t-titulo">
+<div class="wrap grid">
+<div>
+<p class="kick">Trajetória e currículo</p>
+<h1 id="t-titulo">Da escola pública à <b>educação midiática</b></h1>
+<p class="lead">Jornalista, professor e pesquisador. Desde 2011 trabalho na fronteira entre comunicação e educação: de uma revista feita por jovens a currículos e formações de professores em redes públicas de ensino.</p>
+<ul class="now" aria-label="Hoje">
+<li><b>Doutorando em Educação</b><span>FEUSP</span></li>
+<li><b>Coordenador pedagógico</b><span>EducaMídia · Instituto Palavra Aberta</span></li>
+<li><b>Docente de pós-graduação</b><span>Parceria Sebrae-DF</span></li>
+</ul>
+</div>
+<figure class="foto"><div class="ph"><img src="../img/retrato.jpeg" alt="Retrato de Bruno Ferreira"></div></figure>
+</div>
+</section>
+
+<nav class="subnav" aria-label="Seções desta página">
+<ol>
+<li><a href="#linha"><span>01</span>Linha do tempo</a></li>
+<li><a href="#experiencia"><span>02</span>Experiência</a></li>
+<li><a href="#consultorias"><span>03</span>Consultorias</a></li>
+<li><a href="#formacao"><span>04</span>Formação</a></li>
+<li><a href="#publicacoes"><span>05</span>Publicações</a></li>
+</ol>
+</nav>
+
+<section class="wrap sec" id="linha" aria-labelledby="linha-t">
+<div class="sh">
+<div><p class="k">01 — Linha do tempo</p><h2 id="linha-t">Como cheguei até aqui</h2></div>
+<p>Da primeira revista feita na escola ao trabalho com redes de ensino de todo o país.</p>
+</div>
+<ol class="tl">
+<li>
+<div class="y">2003</div>
+<div class="b">
+<h3>A vocação aparece na escola</h3>
+<p>Ainda no Ensino Médio da E.E. Rui Bloem, escola pública de São Paulo, participei do curso de comunicação “Idade Mídia”, no Colégio Bandeirantes, com o jornalista e educador Alexandre Le Voci Sayad. A revista que a turma produziu ao longo do ano decidiu a profissão: jornalismo a serviço da educação.</p>
+</div>
+</li>
+<li>
+<div class="y">2006–2009</div>
+<div class="b">
+<h3>Graduação em Jornalismo</h3>
+<p>Comunicação Social com habilitação em Jornalismo na Universidade Metodista de São Paulo, com bolsa integral do ProUni.</p>
+<span class="tag">Metodista</span><span class="tag">ProUni</span>
+</div>
+</li>
+<li>
+<div class="y">2011–2016</div>
+<div class="b">
+<h3>Editor na Viração Educomunicação</h3>
+<p>Primeiro emprego após a graduação: editor da Revista Viração e da Agência Jovem de Notícias, com conteúdos produzidos por núcleos de adolescentes e jovens em 21 estados e no Distrito Federal.</p>
+<figure><div class="ph"><img src="https://brunoeducom.com.br/wp-content/uploads/2024/08/Trajetoria_1-1024x683.webp" alt="Bruno lê um livro em um campus universitário" loading="lazy"></div></figure>
+</div>
+</li>
+<li>
+<div class="y">2013–2014</div>
+<div class="b">
+<h3>Especialização em Educomunicação</h3>
+<p>Na ECA-USP, a especialização deu base teórica à minha prática. O trabalho de conclusão analisou a cobertura jornalística feita por adolescentes na III Conferência Global sobre Trabalho Infantil, em Brasília.</p>
+<span class="tag">ECA-USP</span>
+</div>
+</li>
+<li>
+<div class="y">2014–2020</div>
+<div class="b">
+<h3>Professor no Senac São Paulo</h3>
+<p>Docente de cursos técnicos e livres nas áreas de Comunicação e Desenvolvimento Social. No mesmo período, fiz o mestrado e integrei a diretoria da ABPEducom.</p>
+</div>
+</li>
+<li>
+<div class="y">2017–2019</div>
+<div class="b">
+<h3>Mestrado em Ciências da Comunicação</h3>
+<p>Na ECA-USP, a dissertação “Jornalista-educomunicador(a): sentidos de uma nova identidade profissional” mapeou as competências de jornalistas que atuam na educação, a partir de entrevistas e da observação do trabalho.</p>
+<span class="tag">ECA-USP</span>
+</div>
+</li>
+<li>
+<div class="y">2018–2023</div>
+<div class="b">
+<h3>Formador de professores na SME-SP</h3>
+<p>No Núcleo de Educomunicação da Secretaria Municipal de Educação de São Paulo, cursos para docentes da Educação Infantil e do Ensino Fundamental sobre jornal escolar, leitura crítica da mídia, blogs e mídias sociais.</p>
+<figure><div class="ph"><img src="https://brunoeducom.com.br/wp-content/uploads/2024/08/018_15a_aula_cursinho_121122-1024x683.webp" alt="Bruno conduz uma aula diante de uma turma" loading="lazy"></div></figure>
+</div>
+</li>
+<li>
+<div class="y">2019–2021</div>
+<div class="b">
+<h3>Formação pedagógica</h3>
+<p>Licenciatura para a Educação Profissional de Nível Médio no Instituto Federal de São Paulo (IFSP), que consolidou minha atuação como professor e formador.</p>
+<span class="tag">IFSP</span>
+</div>
+</li>
+<li>
+<div class="y">2020</div>
+<div class="b">
+<h3>Primeira consultoria para a UNESCO</h3>
+<p>Criação de uma metodologia de Alfabetização Midiática e Informacional para o projeto “Estudante Mediador dos ODS”, da SME-SP, durante o ensino remoto.</p>
+</div>
+</li>
+<li class="on">
+<div class="y">Desde 2021</div>
+<div class="b">
+<h3>Coordenador pedagógico do EducaMídia</h3>
+<p>No programa de educação midiática do Instituto Palavra Aberta, apoio secretarias de educação em três frentes: formação continuada de professores, currículos de educação digital e midiática e materiais de orientação pedagógica.</p>
+<figure><div class="ph"><img src="https://brunoeducom.com.br/wp-content/uploads/2024/08/021_15a_aula_cursinho_121122-1024x683.webp" alt="Formação de professores em um auditório" loading="lazy"></div></figure>
+</div>
+</li>
+<li class="on">
+<div class="y">2024</div>
+<div class="b">
+<h3>Segunda consultoria para a UNESCO</h3>
+<p>Um dos três consultores das Orientações Pedagógicas em Educomunicação da Secretaria Municipal de Educação de São Paulo.</p>
+</div>
+</li>
+<li class="on">
+<div class="y">Hoje</div>
+<div class="b">
+<h3>Doutorado em Educação</h3>
+<p>Doutorando na Faculdade de Educação da USP. Sigo também como docente da pós-graduação em parceria com o Sebrae-DF e consultor em educomunicação e educação midiática.</p>
+<span class="tag">FEUSP</span>
+</div>
+</li>
+</ol>
+</section>
+
+<section class="wrap sec" id="experiencia" aria-labelledby="exp-t">
+<div class="sh">
+<div><p class="k">02 — Experiência</p><h2 id="exp-t">Experiência profissional</h2></div>
+</div>
+<ul class="cv">
+<li><span class="when now">Desde 2021</span><div><h3>Instituto Palavra Aberta · EducaMídia</h3><p>Coordenador pedagógico. Apoia redes de ensino na criação de currículos e estratégias de formação de professores em educação midiática.</p></div></li>
+<li><span class="when now">Desde 2022</span><div><h3>Instituto Educacional Essência do Saber</h3><p>Docente da disciplina “Redes Sociais na Educação”, na pós-graduação em Proficiência em Tecnologias Digitais para uma Educação Empreendedora, em parceria com o Sebrae-DF.</p></div></li>
+<li><span class="when">2018–2023</span><div><h3>Secretaria Municipal de Educação de São Paulo</h3><p>Formador de professores em educomunicação, com foco em leitura crítica da mídia, blogs e mídias sociais na educação.</p></div></li>
+<li><span class="when">2014–2020</span><div><h3>Senac São Paulo</h3><p>Docente de Educação Profissional nas áreas de Comunicação e Desenvolvimento Social.</p></div></li>
+<li><span class="when">2011–2016</span><div><h3>Viração Educomunicação</h3><p>Analista de comunicação e editor de produtos midiáticos educomunicativos.</p></div></li>
+</ul>
+<h3 style="margin: 64px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; letter-spacing: -.01em">Atividades voluntárias</h3>
+<ul class="cv" style="margin-top: 8px">
+<li><span class="when">2020–2024</span><div><h3>Viração Educomunicação</h3><p>Vice-presidente da diretoria institucional e, depois, conselheiro.</p></div></li>
+<li><span class="when">2016–2019</span><div><h3>ABPEducom</h3><p>Diretor de Assuntos Profissionais e Formação Continuada da Associação Brasileira de Pesquisadores e Profissionais em Educomunicação.</p></div></li>
+</ul>
+</section>
+
+<section class="wrap sec" id="consultorias" aria-labelledby="con-t">
+<div class="sh">
+<div><p class="k">03 — Consultorias</p><h2 id="con-t">Consultorias realizadas</h2></div>
+<p>Para organismos internacionais, universidades e organizações da sociedade civil.</p>
+</div>
+<ul class="cv">
+<li><span class="when">2024</span><div><h3>UNESCO Brasil</h3><p>Orientações Pedagógicas em Educomunicação para a Secretaria Municipal de Educação de São Paulo, como um dos três consultores.</p></div></li>
+<li><span class="when">2022–2023</span><div><h3>LabCrie · UFMS</h3><p>Formador do módulo de educomunicação em curso para gestores de tecnologia e inovação de secretarias estaduais de educação.</p></div></li>
+<li><span class="when">2021</span><div><h3>ZeitGeist · UNESCO Paris</h3><p>Orientações a educadores para aplicar o currículo “Think Critically, Click Wisely” em contextos formais e não formais.</p></div></li>
+<li><span class="when">2021</span><div><h3>Instituto GRPCOM · Ler e Pensar</h3><p>Formador e autor do curso de formação de professores em educomunicação e Alfabetização Midiática e Informacional.</p></div></li>
+<li><span class="when">2021</span><div><h3>Sincroniza Educação</h3><p>Conteúdos sobre ensino híbrido e educação digital para professores e gestores de redes públicas.</p></div></li>
+<li><span class="when">2020</span><div><h3>UNESCO Brasil</h3><p>Metodologia de Alfabetização Midiática e Informacional para o projeto “Estudante Mediador dos ODS”, da SME-SP.</p></div></li>
+</ul>
+</section>
+
+<section class="wrap sec" id="formacao" aria-labelledby="for-t">
+<div class="sh">
+<div><p class="k">04 — Formação</p><h2 id="for-t">Formação acadêmica</h2></div>
+</div>
+<ol class="edu">
+<li><p class="lv">Doutorado · em curso</p><h3>Educação</h3><p class="in">Faculdade de Educação da USP (FEUSP)</p></li>
+<li><p class="lv">Licenciatura · 2019–2021</p><h3>Formação Pedagógica para a Educação Profissional</h3><p class="in">Instituto Federal de São Paulo (IFSP)</p></li>
+<li><p class="lv">Mestrado · 2017–2019</p><h3>Ciências da Comunicação</h3><p class="in">ECA-USP</p></li>
+<li><p class="lv">Especialização · 2013–2014</p><h3>Educomunicação</h3><p class="in">ECA-USP</p></li>
+<li><p class="lv">Graduação · 2006–2009</p><h3>Jornalismo</h3><p class="in">Universidade Metodista de São Paulo</p></li>
+</ol>
+</section>
+
+<section class="wrap sec" id="publicacoes" aria-labelledby="pub-t" style="padding-bottom: 120px">
+<div class="sh">
+<div><p class="k">05 — Publicações</p><h2 id="pub-t">Livros e artigos</h2></div>
+<p>Como autor, coautor ou organizador. Os e-books do site estão na <a href="../e-books/">página de e-books</a>.</p>
+</div>
+<ul class="pubs">
+<li><span class="yr">2025</span><div><h3>Cultura digital no currículo do Ensino Médio: desafios e percepções na implementação</h3><p><span class="role">Coautor</span>Com M. C. Garbin. Revista da FAEEBA – Educação e Contemporaneidade, v. 34, n. 78.</p></div><a class="go" href="https://www.revistas.uneb.br/faeeba/issue/view/965" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2025</span><div><h3>Formação docente em educação midiática: desafios, conquistas e oportunidades</h3><p><span class="role">Organizador</span>Com M. Ochs. Instituto Palavra Aberta.</p></div><a class="go" href="https://educamidia.org.br/biblioteca/formacao-docente-em-educacao-midiatica" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2023</span><div><h3>5 contribuições da educação midiática aos direitos da criança na internet</h3><p><span class="role">Coautor</span>Com Daniela Machado. Instituto Palavra Aberta / EducaMídia.</p></div><a class="go" href="https://educamidia.org.br/recurso/e-book-direitos-das-criancas-na-internet" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2023</span><div><h3>5 contribuições da educação midiática aos direitos humanos</h3><p><span class="role">Coautor</span>Com Daniela Machado. Instituto Palavra Aberta / EducaMídia.</p></div><a class="go" href="https://educamidia.org.br/recurso/e-book-educacao-midiatica-e-direitos-humanos" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2022</span><div><h3>Jornalismo e educação: competências necessárias à prática educomunicativa</h3><p><span class="role">Autor</span>Editora Appris.</p></div><a class="go" href="https://editoraappris.com.br/produto/jornalismo-e-educao/" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2022</span><div><h3>5 contribuições da educação midiática à liberdade de expressão</h3><p><span class="role">Autor</span>Instituto Palavra Aberta / EducaMídia.</p></div><a class="go" href="https://educamidia.org.br/recurso/e-book-educacao-midiatica-e-liberdade-de-expressao" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2021</span><div><h3>5 contribuições da educação midiática à democracia</h3><p><span class="role">Autor</span>Instituto Palavra Aberta / EducaMídia.</p></div><a class="go" href="https://educamidia.org.br/recurso/e-book-educacao-midiatica-e-democracia" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2020</span><div><h3>Corações e mentes: pensando de forma autônoma dentro e fora da internet</h3><p><span class="role">Atividades pedagógicas</span>De Bernardo Sorj e Alice Noujaim; atividades em parceria com Maura Marzocchi. Instituto Palavra Aberta e Fundação FHC.</p></div><a class="go" href="https://coracoesementes.org.br/download/Coracoes_e_Mentes_completo.pdf" target="_blank" rel="noopener">Acessar</a></li>
+<li><span class="yr">2019</span><div><h3>Práticas educomunicativas</h3><p><span class="role">Organizador</span>Com Evelin Haslinger e Jurema Brasil Xavier. ABPEducom.</p></div><a class="go" href="https://abpeducom.org.br/publicacoes/index.php/portal/catalog/book/24" target="_blank" rel="noopener">Acessar</a></li>
+</ul>
+</section>
+
+</main>
+
+<footer class="site-f dk" id="contato">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="kick">Contato</p>
+<h2>Vamos levar a educação midiática para a sua escola?</h2>
+</div>
+<div class="acts">
+<a class="btn-y" href="mailto:contato@brunoeducom.com.br">contato@brunoeducom.com.br</a>
+<a class="ln" href="http://instagram.com/bruno.educom">Instagram</a>
+<a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a>
+</div>
+</div>
+<div class="bot"><span>Bruno Ferreira · Educomunicação e Educação Midiática</span><span>© 2026 Bruno Educom</span></div>
+</div>
+</footer>
+<script src="../assets/sub.js"></script>
+<script>
+// subnavegação: marca a seção visível
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.subnav a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 160, cur = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach(function (a, i) {
+      if (i === cur) { if (a.getAttribute('aria-current') !== 'true') { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+</body>
+</html>
