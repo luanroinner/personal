@@ -58,8 +58,9 @@ section[id]{scroll-margin-top:72px}
 .mnav .foot .btn-p{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#FFC83D;color:#0B1526;font-weight:600;text-decoration:none}
 .mnav .foot p{margin:0;display:flex;gap:24px;font-size:15px}
 body.lock{overflow:hidden}
-@media (max-width: 900px){.nav{display:none}.burger{display:inline-flex}.site-h .in{padding:0 20px}}
-@media (min-width: 901px){.mnav{display:none}}
+@media (max-width: 1023px){.nav{display:none}.burger{display:inline-flex}}
+@media (max-width: 900px){.site-h .in{padding:0 20px}}
+@media (min-width: 1024px){.mnav{display:none}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 <style>
@@ -131,6 +132,7 @@ body.lock{overflow:hidden}
 <a href="trajetoria/">Trajetória e Currículo</a>
 <a href="#servicos">Serviços</a>
 <a href="#publicacoes">Publicações</a>
+<a href="e-books/">E-books</a>
 <a href="#blog">Blog</a>
 <a class="cta-h" href="#contato">Contato</a>
 </nav>
@@ -144,7 +146,8 @@ body.lock{overflow:hidden}
 <li><a href="trajetoria/"><span>02</span>Trajetória e Currículo</a></li>
 <li><a href="#servicos"><span>03</span>Serviços</a></li>
 <li><a href="#publicacoes"><span>04</span>Publicações</a></li>
-<li><a href="#blog"><span>05</span>Blog</a></li>
+<li><a href="e-books/"><span>05</span>E-books</a></li>
+<li><a href="#blog"><span>06</span>Blog</a></li>
 </ol>
 </nav>
 <div class="foot">
@@ -584,7 +587,7 @@ startHero(document.getElementById('hero'));
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   burger.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false, true); });
-  window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setOpen(false, false); });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) setOpen(false, false); });
 
   // seção ativa no menu
   var ids = ['sobre', 'trajetoria', 'servicos', 'publicacoes', 'blog', 'contato'];
