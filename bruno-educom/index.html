@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruno Ferreira — Educomunicação e Educação Midiática</title>
+<meta name="description" content="Bruno Ferreira, jornalista, professor e pesquisador. Educomunicação e educação midiática para professores(as) e gestores(as) educacionais.">
+<meta property="og:title" content="Bruno Ferreira — Educomunicação e Educação Midiática">
+<meta property="og:image" content="img/retrato.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1526}
+a{color:#1F47E0;text-underline-offset:3px}a:hover{color:#0E2A99}
+a:focus-visible,button:focus-visible{outline:2px solid #1F47E0;outline-offset:3px}
+.dk a:focus-visible,.dk button:focus-visible{outline-color:#FFC83D}
+.nav a{color:#C9D4E5;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}.nav a:hover{color:#FFFFFF;border-bottom-color:#FFC83D}
+.btn{transition:background .15s ease,color .15s ease,border-color .15s ease}
+.btn-p:hover{background:#FFFFFF !important}.btn-g:hover{border-color:#FFFFFF !important}
+.card{transition:transform .2s ease,border-color .2s ease}.card:hover{transform:translateY(-3px);border-color:#0B1526 !important}.dcard:hover{border-color:#FFC83D !important}
+.eb img{transition:transform .3s ease}.eb:hover img{transform:scale(1.03)}.eb:hover .t,.post:hover .t{text-decoration:underline;text-decoration-thickness:2px}
+.post img{transition:transform .4s ease}.post:hover img{transform:scale(1.03)}
+.tl{transition:background .15s ease,border-color .15s ease}.tl:hover{border-color:#0B1526 !important}.tl[aria-pressed="true"]:hover{border-color:#FFC83D !important}
+.step{transition:border-color .15s ease,color .15s ease}.step:hover:not(:disabled){border-color:#FFC83D !important;color:#FFC83D !important}.step:disabled{opacity:.35;cursor:not-allowed}
+.ln{color:#EEF2F8;text-decoration:none;border-bottom:1px solid #4A5D7D}.ln:hover{color:#FFC83D;border-bottom-color:#FFC83D}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1526; background: #FFFFFF; min-width: 0">
+
+<section class="dk" id="hero" style="position: relative; overflow: hidden; background: #0B1526; color: #EEF2F8; cursor: crosshair">
+<canvas id="net" aria-hidden="true" style="position: absolute; inset: 0; display: block"></canvas>
+<header style="position: relative; max-width: 1240px; margin: 0 auto; padding: 16px 40px; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; border-bottom: 1px solid #22314B">
+<a href="https://brunoeducom.com.br/" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #EEF2F8; text-decoration: none; padding: 12px 0">bruno<span style="color: #FFC83D">.</span>educom</a>
+<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<a href="#sobre">Sobre</a>
+<a href="#servicos">Serviços</a>
+<a href="#publicacoes">Publicações</a>
+<a href="#blog">Blog</a>
+<a href="#contato" style="color: #FFC83D">Contato</a>
+</nav>
+</header>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 40px 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end">
+<div style="flex: 999 1 520px; min-width: 0; pointer-events: none">
+<p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #FFC83D">Jornalista · Professor · Pesquisador</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 8vw, 112px); line-height: .92; letter-spacing: -.035em">Bruno<br>Ferreira</h1>
+<p style="margin: 32px 0 0; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; color: #C9D4E5; max-width: 30em">Educomunicação e educação midiática: reflexões e materiais para o aprofundamento de professores(as) e gestores(as) educacionais.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; pointer-events: auto">
+<a class="btn btn-p" href="#servicos" style="border-radius: 999px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #FFC83D; color: #0B1526; font-weight: 600; text-decoration: none">Conhecer os serviços</a>
+<a class="btn btn-g" href="#publicacoes" style="border-radius: 999px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1.5px solid #4A5D7D; color: #EEF2F8; font-weight: 600; text-decoration: none">Baixar e-books</a>
+</div>
+<p style="margin: 56px 0 0; display: flex; gap: 10px; align-items: center; font-size: 14px; color: #8FA1BD">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 16 2.5-6.5L20 11z"></path></svg>
+Mova o cursor: as ideias se conectam. Clique para lançar uma pergunta.</p>
+</div>
+<figure style="flex: 1 1 300px; max-width: 400px; margin: 0; pointer-events: none">
+<div style="aspect-ratio: 4 / 5; background: #1A2740; overflow: hidden; border-radius: 24px">
+<img src="img/retrato.jpeg" alt="Retrato de Bruno Ferreira, de blazer azul-marinho, sentado" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</div>
+<figcaption style="margin-top: 12px; font-size: 13px; color: #8FA1BD">Doutorando em Educação na FEUSP</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="sobre" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 104px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 260px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4A5D7D">01 — Sobre</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.025em; max-width: 16em">Comunicação que ensina. Educação que comunica.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px 40px; margin-top: 40px">
+<p style="flex: 1 1 300px; margin: 0; font-size: 17px; line-height: 1.7; color: #2C3A52">Sou jornalista, professor e pesquisador. Doutorando em Educação na Faculdade de Educação da USP (FEUSP), mestre em Ciências da Comunicação pela ECA-USP e especialista em Educomunicação pela mesma instituição.</p>
+<p style="flex: 1 1 300px; margin: 0; font-size: 17px; line-height: 1.7; color: #2C3A52">Meu intuito é apoiar profissionais de educação a compreender e praticar educomunicação e educação midiática, tornando as práticas educativas mais dialógicas, horizontais e inclusivas.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px">
+<div style="flex: 1 1 180px; padding: 24px; border-radius: 16px; background: #F5F6F8; border: 1px solid #DCE2EB"><div style="font-size: 13px; color: #4A5D7D">A origem</div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin-top: 8px">Jornalismo</div></div>
+<div style="flex: 1 1 180px; padding: 24px; border-radius: 16px; background: #F5F6F8; border: 1px solid #DCE2EB"><div style="font-size: 13px; color: #4A5D7D">O método</div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin-top: 8px">Educomunicação</div></div>
+<div style="flex: 1 1 180px; padding: 24px; border-radius: 16px; background: #FFC83D; border: 1px solid #FFC83D"><div style="font-size: 13px; color: #3A2C00">O destino</div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin-top: 8px">A escola</div></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 0 40px 120px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 260px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4A5D7D">02 — Atuação</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0 0 32px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 40px); letter-spacing: -.02em">Onde atuo</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card dcard" style="flex: 1 1 300px; padding: 32px; border-radius: 20px; background: #0B1526; color: #EEF2F8; border: 1.5px solid #0B1526"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #FFC83D">Agora</p><h3 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25">Coordenador pedagógico do EducaMídia</h3><p style="margin: 8px 0 0; color: #C9D4E5; line-height: 1.55">Programa de educação midiática do Instituto Palavra Aberta</p></div>
+<div class="card dcard" style="flex: 1 1 300px; padding: 32px; border-radius: 20px; background: #0B1526; color: #EEF2F8; border: 1.5px solid #0B1526"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #FFC83D">Agora</p><h3 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25">Docente de pós-graduação no Sebrae-DF</h3><p style="margin: 8px 0 0; color: #C9D4E5; line-height: 1.55">Proficiência em Tecnologias Digitais para uma Educação Empreendedora</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px">
+<div class="card" style="flex: 1 1 200px; padding: 24px; border-radius: 20px; background: #F5F6F8; border: 1.5px solid #DCE2EB"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Antes</p><h3 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.3">Formador de professores</h3><p style="margin: 6px 0 0; font-size: 15px; color: #2C3A52; line-height: 1.5">Núcleo de Educomunicação, SME São Paulo</p></div>
+<div class="card" style="flex: 1 1 200px; padding: 24px; border-radius: 20px; background: #F5F6F8; border: 1.5px solid #DCE2EB"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Antes</p><h3 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.3">Professor no Senac São Paulo</h3><p style="margin: 6px 0 0; font-size: 15px; color: #2C3A52; line-height: 1.5">Comunicação e Desenvolvimento Social</p></div>
+<div class="card" style="flex: 1 1 200px; padding: 24px; border-radius: 20px; background: #F5F6F8; border: 1.5px solid #DCE2EB"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Antes</p><h3 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.3">Consultor da UNESCO</h3><p style="margin: 6px 0 0; font-size: 15px; color: #2C3A52; line-height: 1.5">Alfabetização Midiática e Informacional</p></div>
+</div>
+</div>
+</section>
+
+<section id="trajetoria" style="background: #F5F6F8; color: #0B1526; border-top: 1px solid #DCE2EB; border-bottom: 1px solid #DCE2EB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 260px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4A5D7D">03 — Formação</p>
+<h2 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 40px); letter-spacing: -.02em; line-height: 1.1">Trajetória</h2>
+<p style="margin: 16px 0 0; color: #4A5D7D; line-height: 1.6">Escolha uma etapa ou navegue pelas setas.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 40px">
+<div role="group" aria-label="Etapas da formação" style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
+<button class="tl" data-i="0" aria-pressed="true" style="display: flex; gap: 16px; align-items: baseline; width: 100%; min-height: 56px; padding: 16px 20px; border-radius: 14px; text-align: left; cursor: pointer; font: inherit; color: #0B1526; background: #FFC83D; border: 1.5px solid #FFC83D">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; min-width: 24px; color: #3A2C00">01</span>
+<span style="font-weight: 600; font-size: 16px">Graduação</span>
+</button>
+<button class="tl" data-i="1" aria-pressed="false" style="display: flex; gap: 16px; align-items: baseline; width: 100%; min-height: 56px; padding: 16px 20px; border-radius: 14px; text-align: left; cursor: pointer; font: inherit; color: #0B1526; background: #FFFFFF; border: 1.5px solid #DCE2EB">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; min-width: 24px; color: #4A5D7D">02</span>
+<span style="font-weight: 600; font-size: 16px">Especialização</span>
+</button>
+<button class="tl" data-i="2" aria-pressed="false" style="display: flex; gap: 16px; align-items: baseline; width: 100%; min-height: 56px; padding: 16px 20px; border-radius: 14px; text-align: left; cursor: pointer; font: inherit; color: #0B1526; background: #FFFFFF; border: 1.5px solid #DCE2EB">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; min-width: 24px; color: #4A5D7D">03</span>
+<span style="font-weight: 600; font-size: 16px">Mestrado</span>
+</button>
+<button class="tl" data-i="3" aria-pressed="false" style="display: flex; gap: 16px; align-items: baseline; width: 100%; min-height: 56px; padding: 16px 20px; border-radius: 14px; text-align: left; cursor: pointer; font: inherit; color: #0B1526; background: #FFFFFF; border: 1.5px solid #DCE2EB">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; min-width: 24px; color: #4A5D7D">04</span>
+<span style="font-weight: 600; font-size: 16px">Formação pedagógica</span>
+</button>
+<button class="tl" data-i="4" aria-pressed="false" style="display: flex; gap: 16px; align-items: baseline; width: 100%; min-height: 56px; padding: 16px 20px; border-radius: 14px; text-align: left; cursor: pointer; font: inherit; color: #0B1526; background: #FFFFFF; border: 1.5px solid #DCE2EB">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 13px; min-width: 24px; color: #4A5D7D">05</span>
+<span style="font-weight: 600; font-size: 16px">Doutorado</span>
+</button>
+</div>
+<div class="dk" aria-live="polite" style="flex: 1.4 1 320px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 340px; padding: 40px; border-radius: 24px; background: #0B1526; color: #EEF2F8">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #FFC83D" id="tl-tag">Graduação</p>
+<h3 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15" id="tl-title">Comunicação Social — Jornalismo</h3>
+<p style="margin: 8px 0 0; font-size: 17px; color: #C9D4E5" id="tl-place">Universidade Metodista de São Paulo</p>
+<p style="margin: 24px 0 0; font-size: 17px; line-height: 1.7; color: #C9D4E5; max-width: 34em" id="tl-text">O ponto de partida: apurar, escutar e contar histórias. A base jornalística que hoje orienta o trabalho com educação midiática.</p>
+</div>
+<div style="display: flex; gap: 12px; align-items: center">
+<button class="step" id="tl-prev" disabled aria-label="Etapa anterior" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; color: #EEF2F8; border: 1.5px solid #4A5D7D; border-radius: 999px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button class="step" id="tl-next" aria-label="Próxima etapa" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: transparent; color: #EEF2F8; border: 1.5px solid #4A5D7D; border-radius: 999px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg></button>
+<span style="margin-left: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 14px; color: #8FA1BD" id="tl-count">01 / 05</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="servicos" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 260px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4A5D7D">04 — Serviços</p>
+<h2 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 40px); letter-spacing: -.02em; line-height: 1.1">Palestras e workshops</h2>
+<p style="margin: 16px 0 0; color: #4A5D7D; line-height: 1.6">Para redes de ensino, escolas e organizações.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 280px; min-width: 0; padding: 32px; border-radius: 24px; background: #F5F6F8">
+<h3 style="margin: 0; padding-bottom: 16px; border-bottom: 1px solid #0B1526; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Palestras</h3>
+<ol style="margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5">
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Educação para a comunicação no século 21: abordagens teórico-práticas</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Educomunicação, educação midiática e metodologias ativas</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Mídias sociais e educação: plataformas digitais, aprendizagem e senso crítico</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Celular na escola: possibilidades para o uso equilibrado</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Jornalismo e educação: inter-relação transformadora</li>
+</ol>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 32px; border-radius: 24px; background: #F5F6F8">
+<h3 style="margin: 0; padding-bottom: 16px; border-bottom: 1px solid #0B1526; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Workshops</h3>
+<ol style="margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.5">
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Criação de conteúdos na escola: da intenção à execução</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Leitura crítica da mídia: da infância à vida adulta</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Letramento informacional todo dia: busca, seleção e verificação de informações</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Mapeando oportunidades para a educação midiática e educomunicação na rede</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #DCE2EB">Planejando estratégias de educação midiática e educomunicação</li>
+</ol>
+</div>
+<a href="#contato" style="flex: 1 1 100%; font-weight: 600">Solicitar uma proposta →</a>
+</div>
+</section>
+
+<section id="publicacoes" style="background: #F5F6F8; border-top: 1px solid #DCE2EB">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 120px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4A5D7D">05 — Publicações</p>
+<h2 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 40px); letter-spacing: -.02em">E-books gratuitos</h2>
+</div>
+<a href="https://brunoeducom.com.br/e-books/" style="font-weight: 600; padding: 12px 0">Ver página de e-books →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 32px; margin-top: 56px">
+<a class="eb" href="https://brunoeducom.com.br/e-books/" style="flex: 1 1 180px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 727 / 1200; background: #E3E8F0; border-radius: 16px; overflow: hidden"><img src="img/ebook-planejamento.png" alt="Capa do e-book Planejamento e avaliação de projetos de educomunicação" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><div class="t" style="margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Planejamento e avaliação em educomunicação</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.55; color: #4A5D7D">Como avaliar projetos de intervenção e planejá-los a partir do resultado desejado.</div></a>
+<a class="eb" href="https://brunoeducom.com.br/e-books/" style="flex: 1 1 180px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 727 / 1200; background: #E3E8F0; border-radius: 16px; overflow: hidden"><img src="img/ebook-desinformacao.png" alt="Capa do e-book Desinformação e fake news na educação" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><div class="t" style="margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Desinformação e fake news na educação</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.55; color: #4A5D7D">Educar estudantes para interrogar e verificar informações.</div></a>
+<a class="eb" href="https://brunoeducom.com.br/e-books/" style="flex: 1 1 180px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 727 / 1200; background: #E3E8F0; border-radius: 16px; overflow: hidden"><img src="img/ebook-jornalismo.png" alt="Capa do e-book Jornalismo na educação" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><div class="t" style="margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Jornalismo na educação</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.55; color: #4A5D7D">Procedimentos do jornalismo para práticas baseadas em investigação e narrativa.</div></a>
+<a class="eb" href="https://brunoeducom.com.br/e-books/" style="flex: 1 1 180px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 727 / 1200; background: #E3E8F0; border-radius: 16px; overflow: hidden"><img src="img/ebook-educacao-midias.png" alt="Capa do e-book Educação para a comunicação e para as mídias" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><div class="t" style="margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Educação para a comunicação e para as mídias</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.55; color: #4A5D7D">Educomunicação e Alfabetização Midiática e Informacional na prática.</div></a>
+<a class="eb" href="https://brunoeducom.com.br/e-books/" style="flex: 1 1 180px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 727 / 1200; background: #E3E8F0; border-radius: 16px; overflow: hidden"><img src="img/ebook-cidadania.png" alt="Capa do e-book Comunicação, educação e cidadania" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: contain"></div><div class="t" style="margin-top: 20px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Comunicação, educação e cidadania</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.55; color: #4A5D7D">A comunicação como direito de toda a sociedade, inclusive de crianças e jovens.</div></a>
+</div>
+<h3 style="margin: 96px 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Livros</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="card" style="flex: 1 1 420px; display: flex; gap: 28px; padding: 28px; border-radius: 24px; border: 1.5px solid #DCE2EB; background: #FFFFFF; align-items: center">
+<div style="flex: 0 0 120px; height: 172px; border-radius: 8px; background: #1F47E0; color: #FFFFFF; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Space Grotesk', sans-serif"><span style="font-weight: 700; font-size: 16px; line-height: 1.1">Jornalismo e educação</span><span style="font-size: 11px">Bruno Ferreira</span></div>
+<div style="min-width: 0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Autor · Editora Appris</p><h4 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Jornalismo e educação: competências necessárias à prática educomunicativa</h4></div>
+</div>
+<div class="card" style="flex: 1 1 420px; display: flex; gap: 28px; padding: 28px; border-radius: 24px; border: 1.5px solid #DCE2EB; background: #FFFFFF; align-items: center">
+<div style="flex: 0 0 120px; height: 172px; border-radius: 8px; background: #FFC83D; color: #0B1526; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Space Grotesk', sans-serif"><span style="font-weight: 700; font-size: 14px; line-height: 1.1">Formação docente em educação midiática</span><span style="font-size: 11px">Palavra Aberta · 2025</span></div>
+<div style="min-width: 0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Organizador · Palavra Aberta, 2025</p><h4 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Formação docente em educação midiática: desafios, oportunidades e conquistas</h4></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="blog" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #4A5D7D">06 — Blog</p>
+<h2 style="margin: 16px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 40px); letter-spacing: -.02em">Artigos recentes</h2>
+</div>
+<a href="https://brunoeducom.com.br/blog/" style="font-weight: 600; padding: 12px 0">Ver todos os artigos →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 32px; margin-top: 56px">
+<a class="post" href="https://brunoeducom.com.br/escolas-ampliam-acoes-de-educacao-digital-e-midiatica-mas-frequencia-ainda-e-baixa/" style="flex: 1 1 300px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 16 / 9; background: #E3E8F0; overflow: hidden; border-radius: 16px"><img src="img/blog-1.png" alt="Estudantes em sala de aula diante de uma tela" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div style="margin-top: 20px; font-size: 13px; color: #4A5D7D">Artigo · 10/08/2026</div><div class="t" style="margin-top: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.3">Escolas ampliam ações de educação digital e midiática, mas frequência ainda é baixa</div></a>
+<a class="post" href="https://brunoeducom.com.br/educacao-digital-e-midiatica-como-forma-de-resistencia-a-plataformizacao-da-educacao/" style="flex: 1 1 300px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 16 / 9; background: #E3E8F0; overflow: hidden; border-radius: 16px"><img src="img/blog-2.png" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div style="margin-top: 20px; font-size: 13px; color: #4A5D7D">Artigo · 08/07/2026</div><div class="t" style="margin-top: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.3">Educação digital e midiática como forma de resistir à plataformização da educação</div></a>
+<a class="post" href="https://brunoeducom.com.br/alem-da-inclusao-a-falta-de-educacao-midiatica-torna-os-idosos-vulneraveis-na-internet/" style="flex: 1 1 300px; min-width: 0; color: #0B1526; text-decoration: none"><div style="aspect-ratio: 16 / 9; background: #E3E8F0; overflow: hidden; border-radius: 16px"><img src="img/blog-3.png" alt="" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div style="margin-top: 20px; font-size: 13px; color: #4A5D7D">Artigo · 12/06/2026</div><div class="t" style="margin-top: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.3">Além da inclusão: a falta de educação midiática torna os idosos vulneráveis na internet</div></a>
+</div>
+</section>
+
+<section class="dk" id="contato" style="background: #0B1526; color: #EEF2F8">
+<div style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 48px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8FA1BD">07 — Contato</p>
+<h2 style="margin: 24px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -.035em; max-width: 13em">Vamos levar a educação midiática para a sua escola?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; margin-top: 64px; align-items: flex-end">
+<a class="btn btn-p" href="mailto:contato@brunoeducom.com.br" style="border-radius: 999px; display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; background: #FFC83D; color: #0B1526; font-weight: 600; font-size: 17px; text-decoration: none">contato@brunoeducom.com.br</a>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 16px">
+<a class="ln" href="http://instagram.com/bruno.educom">Instagram @bruno.educom</a>
+<a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a>
+<a class="ln" href="https://web.facebook.com/bruno.nefelibata?locale=pt_BR">Facebook</a>
+</div>
+</div>
+<div style="margin-top: 120px; padding-top: 24px; border-top: 1px solid #22314B; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #8FA1BD">
+<span>Bruno Ferreira · Educomunicação e Educação Midiática</span>
+<span>© 2026 Bruno Educom</span>
+</div>
+</div>
+</section>
+</div>
+<script>
+function startNet(cv, hero) {
+    const ctx = cv.getContext('2d');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const words = ['ideia', 'pergunta', 'mídia', 'escola', 'notícia', 'diálogo', 'autoria', 'checagem', 'rede', 'escuta', 'fonte', 'criatividade', 'cidadania', 'leitura crítica', 'professor(a)', 'estudante', 'imagem', 'algoritmo', 'contexto', 'voz'];
+    const questions = ['Quem disse?', 'Qual a fonte?', 'Quem ganha com isso?', 'O que ficou de fora?', 'Como foi feito?', 'Por que acredito nisso?', 'Para quem é?', 'E se fosse ao contrário?'];
+    let W = 0, H = 0, qi = 0;
+    const nodes = [], trail = [], ripples = [];
+    const mouse = { x: -9999, y: -9999, on: false };
+    const size = () => {
+      const r = hero.getBoundingClientRect();
+      W = r.width; H = r.height;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    const sp = reduce ? 0 : 0.25;
+    const N = Math.max(36, Math.min(80, Math.round(W * H / 15000)));
+    for (let i = 0; i < N; i++) {
+      const isWord = i < words.length;
+      nodes.push({
+        x: isWord ? Math.random() * W : Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * sp, vy: (Math.random() - 0.5) * sp,
+        word: isWord ? words[i] : null, glow: 0
+      });
+    }
+    const R = 210, LINK = 130;
+    const onMove = (e) => {
+      const r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true;
+      trail.push({ x: mouse.x, y: mouse.y, life: 1 });
+      if (trail.length > 40) trail.shift();
+    };
+    const onLeave = () => { mouse.on = false; };
+    const onDown = (e) => {
+      if (e.target.closest && e.target.closest('a,button')) return;
+      const r = hero.getBoundingClientRect();
+      ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0, life: 1, q: questions[qi++ % questions.length] });
+    };
+    hero.addEventListener('pointermove', onMove);
+    hero.addEventListener('pointerleave', onLeave);
+    hero.addEventListener('pointerdown', onDown);
+    const ro = window.ResizeObserver ? new ResizeObserver(size) : null;
+    if (ro) ro.observe(hero);
+
+    const tick = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const n of nodes) {
+        if (mouse.on) {
+          const dx = mouse.x - n.x, dy = mouse.y - n.y, d = Math.hypot(dx, dy) || 1;
+          if (d < R) {
+            const f = (1 - d / R) * 0.035;
+            if (d > 46) { n.vx += dx / d * f; n.vy += dy / d * f; } else { n.vx -= dx / d * 0.06; n.vy -= dy / d * 0.06; }
+            n.glow = Math.min(1, n.glow + 0.07);
+          } else n.glow *= 0.95;
+        } else n.glow *= 0.95;
+        for (const rp of ripples) {
+          const d = Math.hypot(n.x - rp.x, n.y - rp.y);
+          if (Math.abs(d - rp.r) < 18) { n.vx += (n.x - rp.x) / (d || 1) * 0.5; n.vy += (n.y - rp.y) / (d || 1) * 0.5; n.glow = 1; }
+        }
+        n.vx *= 0.97; n.vy *= 0.97;
+        if (!reduce) { n.vx += (Math.random() - 0.5) * 0.02; n.vy += (Math.random() - 0.5) * 0.02; }
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > W) { n.vx *= -1; n.x = Math.max(0, Math.min(W, n.x)); }
+        if (n.y < 0 || n.y > H) { n.vy *= -1; n.y = Math.max(0, Math.min(H, n.y)); }
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < LINK) {
+            const g = Math.max(a.glow, b.glow);
+            ctx.strokeStyle = g > 0.2 ? 'rgba(255,200,61,' + (0.35 * g * (1 - d / LINK)) + ')' : 'rgba(120,150,200,' + (0.14 * (1 - d / LINK)) + ')';
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      if (mouse.on) {
+        for (const n of nodes) {
+          const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+          if (d < R) {
+            ctx.strokeStyle = 'rgba(255,200,61,' + (0.55 * (1 - d / R)) + ')';
+            ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke();
+          }
+        }
+      }
+      for (let i = 0; i < trail.length; i++) {
+        const t = trail[i]; t.life -= 0.035;
+        if (t.life > 0) { ctx.fillStyle = 'rgba(255,200,61,' + (t.life * 0.5) + ')'; ctx.beginPath(); ctx.arc(t.x, t.y, 2.4 * t.life, 0, 6.283); ctx.fill(); }
+      }
+      while (trail.length && trail[0].life <= 0) trail.shift();
+      for (const n of nodes) {
+        if (n.word) {
+          const s = 13 + n.glow * 7;
+          ctx.font = '500 ' + s + 'px "Space Grotesk", sans-serif';
+          ctx.fillStyle = n.glow > 0.25 ? 'rgba(255,200,61,' + (0.35 + n.glow * 0.65) + ')' : 'rgba(170,190,220,' + (0.3 + n.glow * 0.5) + ')';
+          ctx.fillText(n.word, n.x + 6, n.y + 4);
+        }
+        ctx.fillStyle = n.glow > 0.25 ? '#FFC83D' : 'rgba(170,190,220,0.6)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, 1.8 + n.glow * 2.2, 0, 6.283); ctx.fill();
+      }
+      if (mouse.on) {
+        ctx.strokeStyle = 'rgba(255,200,61,0.9)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 14, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1;
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i]; rp.r += 5; rp.life -= 0.012;
+        if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+        ctx.strokeStyle = 'rgba(255,200,61,' + (rp.life * 0.6) + ')';
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, 6.283); ctx.stroke();
+        ctx.font = '700 ' + 22 + 'px "Space Grotesk", sans-serif';
+        ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, rp.life * 1.4) + ')';
+        const qw = ctx.measureText(rp.q).width; const qx = Math.max(16, Math.min(rp.x + 18, W - qw - 16)); ctx.fillText(rp.q, qx, Math.max(30, rp.y - 18 - (1 - rp.life) * 50));
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+
+startNet(document.getElementById('net'), document.getElementById('hero'));
+
+(function () {
+  var data = [{"tag": "Graduação", "title": "Comunicação Social — Jornalismo", "place": "Universidade Metodista de São Paulo", "text": "O ponto de partida: apurar, escutar e contar histórias. A base jornalística que hoje orienta o trabalho com educação midiática."}, {"tag": "Especialização", "title": "Educomunicação", "place": "ECA-USP", "text": "O encontro entre comunicação e educação como campo de prática: estudantes como autores e a escola como ecossistema comunicativo."}, {"tag": "Mestrado", "title": "Ciências da Comunicação", "place": "ECA-USP", "text": "Pesquisa sobre as competências do jornalismo para a prática educomunicativa, base do livro publicado pela editora Appris."}, {"tag": "Formação pedagógica", "title": "Educação Profissional de Nível Médio", "place": "Instituto Federal de São Paulo (IFSP)", "text": "Formação pedagógica para atuar na Educação Profissional de Nível Médio, feita depois do mestrado."}, {"tag": "Doutorado", "title": "Educação (em curso)", "place": "Faculdade de Educação da USP (FEUSP)", "text": "A pesquisa atual, no cruzamento entre formação docente e educação midiática."}];
+  var cur = 0, last = data.length - 1;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('button[data-i]'));
+  var $ = function (id) { return document.getElementById(id); };
+  function go(i) {
+    cur = Math.max(0, Math.min(last, i));
+    btns.forEach(function (b, j) {
+      var on = j === cur;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.style.background = on ? '#FFC83D' : '#FFFFFF';
+      b.style.borderColor = on ? '#FFC83D' : '#DCE2EB';
+      b.firstElementChild.style.color = on ? '#3A2C00' : '#4A5D7D';
+    });
+    var d = data[cur];
+    $('tl-tag').textContent = d.tag; $('tl-title').textContent = d.title;
+    $('tl-place').textContent = d.place; $('tl-text').textContent = d.text;
+    $('tl-prev').disabled = cur === 0; $('tl-next').disabled = cur === last;
+    $('tl-count').textContent = '0' + (cur + 1) + ' / 0' + data.length;
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-i')); }); });
+  $('tl-prev').addEventListener('click', function () { go(cur - 1); });
+  $('tl-next').addEventListener('click', function () { go(cur + 1); });
+})();
+</script>
+</body>
+</html>
