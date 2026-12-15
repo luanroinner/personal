@@ -103,6 +103,20 @@ body.lock{overflow:hidden}
 .site-h.top .logo,.site-h.top .nav,.site-h.top .burger{opacity:0;transform:translateY(-10px);pointer-events:none}
 .site-h.top:focus-within .logo,.site-h.top:focus-within .nav,.site-h.top:focus-within .burger{opacity:1;transform:none;pointer-events:auto}
 @media (prefers-reduced-motion: reduce){.site-h .logo,.site-h .nav,.site-h .burger{transition:none}}
+/* título digitado com cursor amarelo */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw .w{white-space:nowrap}
+.tw .c{position:relative}
+.tw.run .c{visibility:hidden}
+.tw.run .c.on{visibility:visible}
+.tw .c.cur::after,.tw .c.pre::before{content:"";visibility:visible;position:absolute;top:.08em;bottom:.02em;width:.06em;background:#FFC83D;border-radius:2px;animation:caret 1.05s steps(1) infinite}
+.tw .c.cur::after{right:-.1em}
+.tw .c.pre::before{left:-.1em}
+.tw.typing .c.cur::after,.tw.typing .c.pre::before{animation:none}
+@keyframes caret{0%{opacity:1}50%{opacity:0}}
+.hero .sub{transition:opacity .6s ease,transform .6s ease}
+.hero .sub.wait{opacity:0;transform:translateY(8px)}
+@media (prefers-reduced-motion: reduce){.tw .c.cur::after{animation:none}.hero .sub{transition:none}}
 </style>
 </head>
 <body>
@@ -142,7 +156,7 @@ body.lock{overflow:hidden}
 <div class="stage" id="stage">
 <canvas id="net" aria-hidden="true"></canvas>
 <div class="s1" id="s1"><div class="s1-in" id="s1-in">
-<h1>Olá, eu sou o Bruno</h1>
+<h1><span class="sr">Olá, eu sou o Bruno</span><span class="tw" id="tw" aria-hidden="true"><span class="w"><span class="c">O</span><span class="c">l</span><span class="c">á</span><span class="c">,</span></span> <span class="w"><span class="c">e</span><span class="c">u</span></span> <span class="w"><span class="c">s</span><span class="c">o</span><span class="c">u</span></span> <span class="w"><span class="c">o</span></span> <span class="w"><span class="c">B</span><span class="c">r</span><span class="c">u</span><span class="c">n</span><span class="c">o</span></span></span></h1>
 <p class="sub">Jornalista <b>·</b> Professor <b>·</b> Pesquisador</p>
 </div></div>
 <div class="cue" id="cue" aria-hidden="true">Role para conhecer
@@ -490,6 +504,27 @@ function startHero(hero) {
   requestAnimationFrame(tick);
 }
 startHero(document.getElementById('hero'));
+
+// título digitado: as letras aparecem uma a uma e o cursor amarelo fica piscando no fim
+(function () {
+  var tw = document.getElementById('tw'), sub = document.querySelector('.hero .sub');
+  if (!tw) return;
+  var cs = Array.prototype.slice.call(tw.querySelectorAll('.c')), i = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark() {
+    cs.forEach(function (c, k) { c.classList.toggle('on', k < i); c.classList.toggle('cur', k === i - 1); c.classList.toggle('pre', i === 0 && k === 0); });
+  }
+  if (reduce) { i = cs.length; mark(); return; }
+  tw.classList.add('run', 'typing'); if (sub) sub.classList.add('wait'); mark();
+  function next() {
+    i++; mark();
+    if (i >= cs.length) { tw.classList.remove('typing'); if (sub) setTimeout(function () { sub.classList.remove('wait'); }, 250); return; }
+    var ch = cs[i - 1].textContent, endWord = !cs[i - 1].nextElementSibling;
+    setTimeout(next, ch === ',' ? 320 : endWord ? 150 : 60 + Math.random() * 50);
+  }
+  setTimeout(function () { tw.classList.remove('typing'); }, 0);
+  setTimeout(function () { tw.classList.add('typing'); next(); }, 700);
+})();
 
 (function () {
   var data = [{"tag": "Graduação", "title": "Comunicação Social — Jornalismo", "place": "Universidade Metodista de São Paulo", "text": "O ponto de partida: apurar, escutar e contar histórias. A base jornalística que hoje orienta o trabalho com educação midiática."}, {"tag": "Especialização", "title": "Educomunicação", "place": "ECA-USP", "text": "O encontro entre comunicação e educação como campo de prática: estudantes como autores e a escola como ecossistema comunicativo."}, {"tag": "Mestrado", "title": "Ciências da Comunicação", "place": "ECA-USP", "text": "Pesquisa sobre as competências do jornalismo para a prática educomunicativa, base do livro publicado pela editora Appris."}, {"tag": "Formação pedagógica", "title": "Educação Profissional de Nível Médio", "place": "Instituto Federal de São Paulo (IFSP)", "text": "Formação pedagógica para atuar na Educação Profissional de Nível Médio, feita depois do mestrado."}, {"tag": "Doutorado", "title": "Educação (em curso)", "place": "Faculdade de Educação da USP (FEUSP)", "text": "A pesquisa atual, no cruzamento entre formação docente e educação midiática."}];
