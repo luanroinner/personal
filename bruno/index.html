@@ -62,6 +62,43 @@ body.lock{overflow:hidden}
 @media (min-width: 901px){.mnav{display:none}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
+<style>
+/* banner em duas etapas: a rolagem leva das ideias à pessoa */
+.hero{position:relative;height:240vh;background:#0B1526;color:#EEF2F8}
+.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;cursor:crosshair}
+.hero canvas{position:absolute;inset:0;display:block}
+.hero .s1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:72px 24px 0;text-align:center;pointer-events:none;z-index:2;will-change:opacity,transform}
+.hero .s1-in{display:flex;flex-direction:column;align-items:center;gap:28px}
+.hero h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(48px,7.4vw,112px);line-height:1;letter-spacing:-.035em}
+.hero .sub{margin:0;font-size:clamp(17px,1.6vw,22px);font-weight:500;letter-spacing:.02em;color:#C9D4E5}
+.hero .sub b{color:#FFC83D;font-weight:500}
+.hero .cue{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:500;color:#C9D4E5;pointer-events:none;z-index:3}
+.hero .cue svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero .s2{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;cursor:auto}
+.hero .s2-in{max-width:1240px;height:100%;margin:0 auto;padding:72px 40px 0;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:64px}
+.hero .s2 .txt{flex:1 1 520px;min-width:0;max-width:600px}
+.hero .kick{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFC83D}
+.hero h2{margin:20px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,3.8vw,56px);line-height:1.05;letter-spacing:-.025em}
+.hero .lead{margin:24px 0 0;font-size:clamp(16px,1.4vw,18px);line-height:1.65;color:#C9D4E5}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.hero .ctas a{border-radius:999px;display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font-weight:600;text-decoration:none}
+.hero figure{flex:0 0 auto;width:min(400px,32vw);margin:0}
+.hero .ph{aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1A2740}
+.hero .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.hero figcaption{margin-top:12px;font-size:13px;color:#8FA1BD}
+@media (max-width:900px){
+  .hero{height:220vh}
+  .hero .s2-in{flex-direction:column-reverse;justify-content:center;gap:24px;padding:88px 20px 24px;text-align:left}
+  .hero .s2 .txt{flex:0 0 auto}
+  .hero figure{width:min(46vw,210px);align-self:flex-start}
+  .hero figcaption{display:none}
+  .hero h2{margin-top:12px}.hero .lead{margin-top:14px}.hero .ctas{margin-top:22px;gap:12px}
+  .hero .ctas a{min-height:48px;padding:0 22px}
+}
+@media (max-width:900px) and (max-height:700px){.hero .lead{display:none}}
+@media (prefers-reduced-motion: reduce){.hero .cue svg{animation:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B1526; background: #FFFFFF; min-width: 0">
@@ -96,27 +133,30 @@ body.lock{overflow:hidden}
 <p><a class="ln" href="mailto:contato@brunoeducom.com.br">E-mail</a><a class="ln" href="http://instagram.com/bruno.educom">Instagram</a><a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a></p>
 </div>
 </div>
-<section class="dk" id="hero" style="position: relative; overflow: hidden; background: #0B1526; color: #EEF2F8; cursor: crosshair; padding-top: 72px">
-<canvas id="net" aria-hidden="true" style="position: absolute; inset: 0; display: block"></canvas>
-<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 40px 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end">
-<div style="flex: 999 1 520px; min-width: 0; pointer-events: none">
-<p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #FFC83D">Jornalista · Professor · Pesquisador</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 8vw, 112px); line-height: .92; letter-spacing: -.035em">Bruno<br>Ferreira</h1>
-<p style="margin: 32px 0 0; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.5; color: #C9D4E5; max-width: 30em">Educomunicação e educação midiática: reflexões e materiais para o aprofundamento de professores(as) e gestores(as) educacionais.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; pointer-events: auto">
-<a class="btn btn-p" href="#servicos" style="border-radius: 999px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: #FFC83D; color: #0B1526; font-weight: 600; text-decoration: none">Conhecer os serviços</a>
-<a class="btn btn-g" href="#publicacoes" style="border-radius: 999px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1.5px solid #4A5D7D; color: #EEF2F8; font-weight: 600; text-decoration: none">Baixar e-books</a>
+<section class="hero dk" id="hero" aria-label="Apresentação">
+<div class="stage" id="stage">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="s1" id="s1"><div class="s1-in" id="s1-in">
+<h1>Olá, eu sou o Bruno</h1>
+<p class="sub">Jornalista <b>·</b> professor <b>·</b> pesquisador</p>
+</div></div>
+<div class="cue" id="cue" aria-hidden="true">Role para conhecer
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
+<div class="s2" id="s2"><div class="s2-in">
+<div class="txt">
+<p class="kick">Prazer</p>
+<h2>Das ideias à sala de aula.</h2>
+<p class="lead">Jornalista e doutorando em Educação na FEUSP, coordeno a área pedagógica do EducaMídia, do Instituto Palavra Aberta, e formo professores(as) para a educomunicação e a educação midiática.</p>
+<div class="ctas">
+<a class="btn btn-p" href="#servicos" style="background: #FFC83D; color: #0B1526">Conhecer os serviços</a>
+<a class="btn btn-g" href="#publicacoes" style="border: 1.5px solid #4A5D7D; color: #EEF2F8">Baixar e-books</a>
 </div>
-<p style="margin: 56px 0 0; display: flex; gap: 10px; align-items: center; font-size: 14px; color: #8FA1BD">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 16 2.5-6.5L20 11z"></path></svg>
-Mova o cursor: as ideias se conectam. Clique para lançar uma pergunta.</p>
 </div>
-<figure style="flex: 1 1 300px; max-width: 400px; margin: 0; pointer-events: none">
-<div style="aspect-ratio: 4 / 5; background: #1A2740; overflow: hidden; border-radius: 24px">
-<img src="img/retrato.jpeg" alt="Retrato de Bruno Ferreira, de blazer azul-marinho, sentado" style="display: block; width: 100%; height: 100%; object-fit: cover">
-</div>
-<figcaption style="margin-top: 12px; font-size: 13px; color: #8FA1BD">Doutorando em Educação na FEUSP</figcaption>
+<figure id="frame">
+<div class="ph"><img src="img/retrato.jpeg" alt="Retrato de Bruno Ferreira, de blazer azul-marinho, sentado"></div>
+<figcaption>Doutorando em Educação na FEUSP</figcaption>
 </figure>
+</div></div>
 </div>
 </section>
 
@@ -299,129 +339,145 @@ Mova o cursor: as ideias se conectam. Clique para lançar uma pergunta.</p>
 </section>
 </div>
 <script>
-function startNet(cv, hero) {
-    const ctx = cv.getContext('2d');
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const words = ['ideia', 'pergunta', 'mídia', 'escola', 'notícia', 'diálogo', 'autoria', 'checagem', 'rede', 'escuta', 'fonte', 'criatividade', 'cidadania', 'leitura crítica', 'professor(a)', 'estudante', 'imagem', 'algoritmo', 'contexto', 'voz'];
-    const questions = ['Quem disse?', 'Qual a fonte?', 'Quem ganha com isso?', 'O que ficou de fora?', 'Como foi feito?', 'Por que acredito nisso?', 'Para quem é?', 'E se fosse ao contrário?'];
-    let W = 0, H = 0, qi = 0;
-    const nodes = [], trail = [], ripples = [];
-    const mouse = { x: -9999, y: -9999, on: false };
-    const size = () => {
-      const r = hero.getBoundingClientRect();
-      W = r.width; H = r.height;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    size();
-    const sp = reduce ? 0 : 0.25;
-    const N = Math.max(36, Math.min(80, Math.round(W * H / 15000)));
-    for (let i = 0; i < N; i++) {
-      const isWord = i < words.length;
-      nodes.push({
-        x: isWord ? Math.random() * W : Math.random() * W,
-        y: Math.random() * H,
-        vx: (Math.random() - 0.5) * sp, vy: (Math.random() - 0.5) * sp,
-        word: isWord ? words[i] : null, glow: 0
-      });
+function startHero(hero) {
+  var stage = document.getElementById('stage'), cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  var s1 = document.getElementById('s1'), s1in = document.getElementById('s1-in'), s2 = document.getElementById('s2');
+  var cue = document.getElementById('cue'), frame = document.getElementById('frame').querySelector('.ph');
+  var WORDS = ['notícia', 'fonte', 'checagem', 'escola', 'estudante', 'diálogo', 'pergunta', 'contexto', 'leitura crítica', 'autoria',
+    'apuração', 'dados', 'ideia', 'rede', 'mídia', 'voz', 'cidadania', 'imagem', 'método', 'reportagem', 'algoritmo', 'sala de aula', 'escuta'];
+  var QUESTIONS = ['Quem disse?', 'Qual a fonte?', 'Quem ganha com isso?', 'O que ficou de fora?', 'Como foi feito?', 'Por que acredito nisso?', 'Para quem é?'];
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, zone = null, nodes = [], ripples = [], qi = 0, mouse = { x: -1e4, y: -1e4, on: false };
+  var smooth = function (a, b, x) { var t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  var zoneK = function (x, y) { return Math.pow((x - zone.x) / zone.rx, 2) + Math.pow((y - zone.y) / zone.ry, 2); };
+  function measureZone() {
+    var r = s1in.getBoundingClientRect(), h = stage.getBoundingClientRect();
+    zone = { x: r.left - h.left + r.width / 2, y: r.top - h.top + r.height / 2, rx: r.width / 2 + Math.min(80, W * 0.06), ry: r.height / 2 + 48 };
+  }
+  function build() {
+    var n = Math.round(Math.max(44, Math.min(120, W * H / 10000))), words = W < 600 ? 12 : WORDS.length;
+    nodes = [];
+    for (var i = 0; i < n; i++) {
+      var x, y, k = 0;
+      do { x = Math.random() * W; y = 80 + Math.random() * (H - 90); k++; } while (zoneK(x, y) < 1.4 && k < 30);
+      nodes.push({ x: x, y: y, vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2, word: i < words ? WORDS[i] : null, glow: 0, t: i / n });
     }
-    const R = 210, LINK = 130;
-    const onMove = (e) => {
-      const r = hero.getBoundingClientRect();
-      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true;
-      trail.push({ x: mouse.x, y: mouse.y, life: 1 });
-      if (trail.length > 40) trail.shift();
-    };
-    const onLeave = () => { mouse.on = false; };
-    const onDown = (e) => {
-      if (e.target.closest && e.target.closest('a,button')) return;
-      const r = hero.getBoundingClientRect();
-      ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, r: 0, life: 1, q: questions[qi++ % questions.length] });
-    };
-    hero.addEventListener('pointermove', onMove);
-    hero.addEventListener('pointerleave', onLeave);
-    hero.addEventListener('pointerdown', onDown);
-    const ro = window.ResizeObserver ? new ResizeObserver(size) : null;
-    if (ro) ro.observe(hero);
-
-    const tick = () => {
-      ctx.clearRect(0, 0, W, H);
-      for (const n of nodes) {
-        if (mouse.on) {
-          const dx = mouse.x - n.x, dy = mouse.y - n.y, d = Math.hypot(dx, dy) || 1;
-          if (d < R) {
-            const f = (1 - d / R) * 0.035;
-            if (d > 46) { n.vx += dx / d * f; n.vy += dy / d * f; } else { n.vx -= dx / d * 0.06; n.vy -= dy / d * 0.06; }
-            n.glow = Math.min(1, n.glow + 0.07);
-          } else n.glow *= 0.95;
-        } else n.glow *= 0.95;
-        for (const rp of ripples) {
-          const d = Math.hypot(n.x - rp.x, n.y - rp.y);
-          if (Math.abs(d - rp.r) < 18) { n.vx += (n.x - rp.x) / (d || 1) * 0.5; n.vy += (n.y - rp.y) / (d || 1) * 0.5; n.glow = 1; }
+  }
+  function size() {
+    var r = stage.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    var changed = Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 120;
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    measureZone();
+    if (changed || !nodes.length) build();
+  }
+  size();
+  if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+  var local = function (e) { var r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  var gathered = false;
+  stage.addEventListener('pointermove', function (e) { var p = local(e); mouse.x = p.x; mouse.y = p.y; mouse.on = true; });
+  stage.addEventListener('pointerleave', function () { mouse.on = false; });
+  stage.addEventListener('pointerdown', function (e) {
+    if (gathered || e.target.closest('a,button')) return;
+    var p = local(e); if (zoneK(p.x, p.y) < 1) return;
+    ripples.push({ x: p.x, y: p.y, r: 0, life: 1, q: QUESTIONS[qi++ % QUESTIONS.length] });
+  });
+  var onFrame = function (t, f) {
+    var d = t * 2 * (f.w + f.h);
+    if (d < f.w) return { x: f.x + d, y: f.y }; d -= f.w;
+    if (d < f.h) return { x: f.x + f.w, y: f.y + d }; d -= f.h;
+    if (d < f.w) return { x: f.x + f.w - d, y: f.y + f.h }; d -= f.w;
+    return { x: f.x, y: f.y + f.h - d };
+  };
+  var R = 180, LINK = 130, pos = [], s2shown = null;
+  function tick() {
+    var hr = hero.getBoundingClientRect(), range = Math.max(1, hr.height - H);
+    var p = Math.max(0, Math.min(1, -hr.top / range));
+    if (hr.bottom < 0) { requestAnimationFrame(tick); return; } // fora da tela: não desenha
+    ctx.clearRect(0, 0, W, H);
+    var e = smooth(0.08, 0.55, p);
+    s1.style.opacity = String(1 - smooth(0.02, 0.3, p));
+    s1.style.transform = 'translateY(' + (-60 * smooth(0, 0.35, p)) + 'px)';
+    cue.style.opacity = String(1 - smooth(0, 0.12, p));
+    var a2 = smooth(0.45, 0.75, p);
+    s2.style.opacity = String(a2);
+    s2.style.transform = 'translateY(' + (30 * (1 - a2)) + 'px)';
+    if ((a2 > 0.05) !== s2shown) { s2shown = a2 > 0.05; s2.style.visibility = s2shown ? 'visible' : 'hidden'; }
+    frame.style.opacity = String(smooth(0.5, 0.8, p));
+    var fr = frame.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    var f = { x: fr.left - sr.left - 14, y: fr.top - sr.top - 14, w: fr.width + 28, h: fr.height + 28 };
+    var live = e < 0.05, i, j, n, d;
+    gathered = !live;
+    if (!live) ripples.length = 0;
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      if (live) {
+        var k = zoneK(n.x, n.y);
+        if (k < 1.35) {
+          var gx = (n.x - zone.x) / (zone.rx * zone.rx), gy = (n.y - zone.y) / (zone.ry * zone.ry), gl = Math.hypot(gx, gy) || 1;
+          n.vx += gx / gl * 0.05 * (1.35 - k); n.vy += gy / gl * 0.05 * (1.35 - k);
         }
-        n.vx *= 0.97; n.vy *= 0.97;
-        if (!reduce) { n.vx += (Math.random() - 0.5) * 0.02; n.vy += (Math.random() - 0.5) * 0.02; }
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > W) { n.vx *= -1; n.x = Math.max(0, Math.min(W, n.x)); }
-        if (n.y < 0 || n.y > H) { n.vy *= -1; n.y = Math.max(0, Math.min(H, n.y)); }
-      }
-      ctx.lineWidth = 1;
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK) {
-            const g = Math.max(a.glow, b.glow);
-            ctx.strokeStyle = g > 0.2 ? 'rgba(255,200,61,' + (0.35 * g * (1 - d / LINK)) + ')' : 'rgba(120,150,200,' + (0.14 * (1 - d / LINK)) + ')';
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
+        d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+        if (mouse.on && d < R) n.glow = Math.min(1, n.glow + 0.06 * (1.2 - d / R)); else n.glow *= 0.955;
+        for (j = 0; j < ripples.length; j++) {
+          var rp = ripples[j], dr = Math.hypot(n.x - rp.x, n.y - rp.y);
+          if (Math.abs(dr - rp.r) < 18) { n.vx += (n.x - rp.x) / (dr || 1) * 0.45; n.vy += (n.y - rp.y) / (dr || 1) * 0.45; n.glow = 1; }
         }
+      } else n.glow *= 0.95;
+      n.vx *= 0.965; n.vy *= 0.965;
+      if (!reduce) { n.vx += (Math.random() - 0.5) * 0.018; n.vy += (Math.random() - 0.5) * 0.018; }
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 8 || n.x > W - 8) { n.vx *= -1; n.x = Math.max(8, Math.min(W - 8, n.x)); }
+      if (n.y < 80 || n.y > H - 8) { n.vy *= -1; n.y = Math.max(80, Math.min(H - 8, n.y)); }
+      var tg = onFrame(n.t, f);
+      pos[i] = { x: n.x + (tg.x - n.x) * e, y: n.y + (tg.y - n.y) * e };
+    }
+    ctx.lineWidth = 1;
+    if (1 - e > 0.02) for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+      var A = pos[i], B = pos[j]; d = Math.hypot(A.x - B.x, A.y - B.y);
+      if (d < LINK) {
+        var g = Math.min(nodes[i].glow, nodes[j].glow);
+        ctx.strokeStyle = g > 0.1 ? 'rgba(255,200,61,' + (0.4 * g * (1 - d / LINK) * (1 - e)) + ')' : 'rgba(120,150,200,' + (0.1 * (1 - d / LINK) * (1 - e)) + ')';
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
       }
-      if (mouse.on) {
-        for (const n of nodes) {
-          const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
-          if (d < R) {
-            ctx.strokeStyle = 'rgba(255,200,61,' + (0.55 * (1 - d / R)) + ')';
-            ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke();
-          }
-        }
+    }
+    if (e > 0.5) {
+      ctx.strokeStyle = 'rgba(255,200,61,' + (0.7 * smooth(0.5, 1, e)) + ')'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); pos.forEach(function (q, i) { if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.stroke(); ctx.lineWidth = 1;
+    }
+    if (mouse.on && live) for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+      if (d < R) { ctx.strokeStyle = 'rgba(255,200,61,' + (0.35 * (1 - d / R)) + ')'; ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke(); }
+    }
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; var q = pos[i];
+      ctx.fillStyle = n.glow > 0.3 || e > 0.5 ? 'rgba(255,200,61,' + (0.45 + n.glow * 0.55) + ')' : 'rgba(170,190,220,' + (0.25 + n.glow * 0.6) + ')';
+      ctx.beginPath(); ctx.arc(q.x, q.y, 1.6 + n.glow * 2 + e * 0.6, 0, 6.283); ctx.fill();
+      var wa = (0.3 + n.glow * 0.7) * (1 - smooth(0.05, 0.45, e));
+      if (n.word && wa > 0.01) {
+        ctx.font = '500 ' + (13 + n.glow * 5) + 'px "Space Grotesk", sans-serif';
+        ctx.fillStyle = n.glow > 0.5 ? 'rgba(255,200,61,' + wa + ')' : 'rgba(200,214,235,' + wa + ')';
+        ctx.fillText(n.word, q.x + 7, q.y + 4);
       }
-      for (let i = 0; i < trail.length; i++) {
-        const t = trail[i]; t.life -= 0.035;
-        if (t.life > 0) { ctx.fillStyle = 'rgba(255,200,61,' + (t.life * 0.5) + ')'; ctx.beginPath(); ctx.arc(t.x, t.y, 2.4 * t.life, 0, 6.283); ctx.fill(); }
-      }
-      while (trail.length && trail[0].life <= 0) trail.shift();
-      for (const n of nodes) {
-        if (n.word) {
-          const s = 13 + n.glow * 7;
-          ctx.font = '500 ' + s + 'px "Space Grotesk", sans-serif';
-          ctx.fillStyle = n.glow > 0.25 ? 'rgba(255,200,61,' + (0.35 + n.glow * 0.65) + ')' : 'rgba(170,190,220,' + (0.3 + n.glow * 0.5) + ')';
-          ctx.fillText(n.word, n.x + 6, n.y + 4);
-        }
-        ctx.fillStyle = n.glow > 0.25 ? '#FFC83D' : 'rgba(170,190,220,0.6)';
-        ctx.beginPath(); ctx.arc(n.x, n.y, 1.8 + n.glow * 2.2, 0, 6.283); ctx.fill();
-      }
-      if (mouse.on) {
-        ctx.strokeStyle = 'rgba(255,200,61,0.9)'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 14, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1;
-      }
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i]; rp.r += 5; rp.life -= 0.012;
-        if (rp.life <= 0) { ripples.splice(i, 1); continue; }
-        ctx.strokeStyle = 'rgba(255,200,61,' + (rp.life * 0.6) + ')';
-        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, 6.283); ctx.stroke();
-        ctx.font = '700 ' + 22 + 'px "Space Grotesk", sans-serif';
-        ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, rp.life * 1.4) + ')';
-        const qw = ctx.measureText(rp.q).width; const qx = Math.max(16, Math.min(rp.x + 18, W - qw - 16)); ctx.fillText(rp.q, qx, Math.max(30, rp.y - 18 - (1 - rp.life) * 50));
-      }
-      requestAnimationFrame(tick);
-    };
+    }
+    if (mouse.on && live) { ctx.strokeStyle = 'rgba(255,200,61,0.85)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 13, 0, 6.283); ctx.stroke(); ctx.lineWidth = 1; }
+    for (i = ripples.length - 1; i >= 0; i--) {
+      var r2 = ripples[i]; r2.r += 4.5; r2.life -= 0.012;
+      if (r2.life <= 0) { ripples.splice(i, 1); continue; }
+      ctx.strokeStyle = 'rgba(255,200,61,' + (r2.life * 0.55) + ')';
+      ctx.beginPath(); ctx.arc(r2.x, r2.y, r2.r, 0, 6.283); ctx.stroke();
+      ctx.font = '700 ' + (W < 600 ? 18 : 22) + 'px "Space Grotesk", sans-serif';
+      var qw = ctx.measureText(r2.q).width;
+      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, r2.life * 1.4) + ')';
+      ctx.fillText(r2.q, Math.max(16, Math.min(r2.x + 18, W - qw - 16)), Math.max(96, r2.y - 18 - (1 - r2.life) * 50));
+    }
     requestAnimationFrame(tick);
   }
-
-
-startNet(document.getElementById('net'), document.getElementById('hero'));
+  requestAnimationFrame(tick);
+}
+startHero(document.getElementById('hero'));
 
 (function () {
   var data = [{"tag": "Graduação", "title": "Comunicação Social — Jornalismo", "place": "Universidade Metodista de São Paulo", "text": "O ponto de partida: apurar, escutar e contar histórias. A base jornalística que hoje orienta o trabalho com educação midiática."}, {"tag": "Especialização", "title": "Educomunicação", "place": "ECA-USP", "text": "O encontro entre comunicação e educação como campo de prática: estudantes como autores e a escola como ecossistema comunicativo."}, {"tag": "Mestrado", "title": "Ciências da Comunicação", "place": "ECA-USP", "text": "Pesquisa sobre as competências do jornalismo para a prática educomunicativa, base do livro publicado pela editora Appris."}, {"tag": "Formação pedagógica", "title": "Educação Profissional de Nível Médio", "place": "Instituto Federal de São Paulo (IFSP)", "text": "Formação pedagógica para atuar na Educação Profissional de Nível Médio, feita depois do mestrado."}, {"tag": "Doutorado", "title": "Educação (em curso)", "place": "Faculdade de Educação da USP (FEUSP)", "text": "A pesquisa atual, no cruzamento entre formação docente e educação midiática."}];
