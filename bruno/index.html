@@ -14,7 +14,6 @@ body{margin:0;background:#0B1526}
 a{color:#1F47E0;text-underline-offset:3px}a:hover{color:#0E2A99}
 a:focus-visible,button:focus-visible{outline:2px solid #1F47E0;outline-offset:3px}
 .dk a:focus-visible,.dk button:focus-visible{outline-color:#FFC83D}
-.nav a{color:#C9D4E5;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}.nav a:hover{color:#FFFFFF;border-bottom-color:#FFC83D}
 .btn{transition:background .15s ease,color .15s ease,border-color .15s ease}
 .btn-p:hover{background:#FFFFFF !important}.btn-g:hover{border-color:#FFFFFF !important}
 .card{transition:transform .2s ease,border-color .2s ease}.card:hover{transform:translateY(-3px);border-color:#0B1526 !important}.dcard:hover{border-color:#FFC83D !important}
@@ -25,23 +24,80 @@ a:focus-visible,button:focus-visible{outline:2px solid #1F47E0;outline-offset:3p
 .ln{color:#EEF2F8;text-decoration:none;border-bottom:1px solid #4A5D7D}.ln:hover{color:#FFC83D;border-bottom-color:#FFC83D}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
 </style>
-<style>html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:#FFC83D;color:#0B1526;padding:12px 16px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+/* cabeçalho fixo: transparente sobre o topo, sólido ao rolar */
+.site-h{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s ease,border-color .25s ease;border-bottom:1px solid transparent}
+.site-h.solid{background:rgba(11,21,38,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:#22314B}
+.site-h .in{max-width:1240px;margin:0 auto;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#EEF2F8;text-decoration:none;padding:10px 0}.logo:hover{color:#FFFFFF}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{position:relative;color:#C9D4E5;text-decoration:none;font-size:15px;font-weight:500;padding:12px 14px;transition:color .15s ease}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:#FFC83D;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.nav a:hover{color:#FFFFFF}.nav a:hover::after{transform:scaleX(.5)}
+.nav a[aria-current="true"]{color:#FFFFFF}.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.nav .cta-h{margin-left:12px;padding:10px 20px;border:1.5px solid #FFC83D;border-radius:999px;color:#FFC83D}
+.nav .cta-h::after{display:none}.nav .cta-h:hover,.nav .cta-h[aria-current="true"]{background:#FFC83D;color:#0B1526}
+.burger{display:none;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 14px;background:transparent;border:1.5px solid #4A5D7D;border-radius:999px;color:#EEF2F8;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.burger:hover{border-color:#FFC83D}
+.burger .bars{position:relative;width:32px;height:32px}
+.burger .bars span{position:absolute;left:8px;right:8px;height:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.burger .bars span:nth-child(1){top:11px}.burger .bars span:nth-child(2){top:19px}
+.burger[aria-expanded="true"] .bars span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded="true"] .bars span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+/* painel do celular */
+.mnav{position:fixed;inset:72px 0 0 0;z-index:49;background:#0B1526;padding:24px 24px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+.mnav.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+.mnav ol{list-style:none;margin:0;padding:0;border-top:1px solid #22314B}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:18px 4px;border-bottom:1px solid #22314B;color:#EEF2F8;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.01em}
+.mnav li a span{font-size:13px;font-weight:500;color:#8FA1BD;min-width:24px}
+.mnav li a:hover,.mnav li a[aria-current="true"]{color:#FFC83D}
+.mnav .foot{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.mnav .foot .btn-p{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#FFC83D;color:#0B1526;font-weight:600;text-decoration:none}
+.mnav .foot p{margin:0;display:flex;gap:24px;font-size:15px}
+body.lock{overflow:hidden}
+@media (max-width: 900px){.nav{display:none}.burger{display:inline-flex}.site-h .in{padding:0 20px}}
+@media (min-width: 901px){.mnav{display:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B1526; background: #FFFFFF; min-width: 0">
 
-<section class="dk" id="hero" style="position: relative; overflow: hidden; background: #0B1526; color: #EEF2F8; cursor: crosshair">
-<canvas id="net" aria-hidden="true" style="position: absolute; inset: 0; display: block"></canvas>
-<header style="position: relative; max-width: 1240px; margin: 0 auto; padding: 16px 40px; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: center; border-bottom: 1px solid #22314B">
-<a href="https://brunoeducom.com.br/" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #EEF2F8; text-decoration: none; padding: 12px 0">bruno<span style="color: #FFC83D">.</span>educom</a>
-<nav class="nav" aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<a class="skip" href="#sobre">Pular para o conteúdo</a>
+<header class="site-h dk" id="site-h">
+<div class="in">
+<a class="logo" href="#hero" aria-label="Bruno Ferreira, início">bruno<span style="color: #FFC83D">.</span>educom</a>
+<nav class="nav" aria-label="Principal">
 <a href="#sobre">Sobre</a>
+<a href="#trajetoria">Formação</a>
 <a href="#servicos">Serviços</a>
 <a href="#publicacoes">Publicações</a>
 <a href="#blog">Blog</a>
-<a href="#contato" style="color: #FFC83D">Contato</a>
+<a class="cta-h" href="#contato">Contato</a>
 </nav>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav"><span id="burger-label">Menu</span><span class="bars" aria-hidden="true"><span></span><span></span></span></button>
+</div>
 </header>
+<div class="mnav dk" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+<nav aria-label="Principal no celular">
+<ol>
+<li><a href="#sobre"><span>01</span>Sobre</a></li>
+<li><a href="#trajetoria"><span>02</span>Formação</a></li>
+<li><a href="#servicos"><span>03</span>Serviços</a></li>
+<li><a href="#publicacoes"><span>04</span>Publicações</a></li>
+<li><a href="#blog"><span>05</span>Blog</a></li>
+</ol>
+</nav>
+<div class="foot">
+<a class="btn-p" href="#contato">Entrar em contato</a>
+<p><a class="ln" href="mailto:contato@brunoeducom.com.br">E-mail</a><a class="ln" href="http://instagram.com/bruno.educom">Instagram</a><a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a></p>
+</div>
+</div>
+<section class="dk" id="hero" style="position: relative; overflow: hidden; background: #0B1526; color: #EEF2F8; cursor: crosshair; padding-top: 72px">
+<canvas id="net" aria-hidden="true" style="position: absolute; inset: 0; display: block"></canvas>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 40px 104px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end">
 <div style="flex: 999 1 520px; min-width: 0; pointer-events: none">
 <p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #FFC83D">Jornalista · Professor · Pesquisador</p>
@@ -196,13 +252,13 @@ Mova o cursor: as ideias se conectam. Clique para lançar uma pergunta.</p>
 </div>
 <h3 style="margin: 96px 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Livros</h3>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div class="card" style="flex: 1 1 420px; display: flex; gap: 28px; padding: 28px; border-radius: 24px; border: 1.5px solid #DCE2EB; background: #FFFFFF; align-items: center">
+<div class="card" style="flex: 1 1 340px; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px 28px; padding: 28px; border-radius: 24px; border: 1.5px solid #DCE2EB; background: #FFFFFF; align-items: center">
 <div style="flex: 0 0 120px; height: 172px; border-radius: 8px; background: #1F47E0; color: #FFFFFF; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Space Grotesk', sans-serif"><span style="font-weight: 700; font-size: 16px; line-height: 1.1">Jornalismo e educação</span><span style="font-size: 11px">Bruno Ferreira</span></div>
-<div style="min-width: 0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Autor · Editora Appris</p><h4 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Jornalismo e educação: competências necessárias à prática educomunicativa</h4></div>
+<div style="flex: 1 1 200px; min-width: 0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Autor · Editora Appris</p><h4 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Jornalismo e educação: competências necessárias à prática educomunicativa</h4></div>
 </div>
-<div class="card" style="flex: 1 1 420px; display: flex; gap: 28px; padding: 28px; border-radius: 24px; border: 1.5px solid #DCE2EB; background: #FFFFFF; align-items: center">
+<div class="card" style="flex: 1 1 340px; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px 28px; padding: 28px; border-radius: 24px; border: 1.5px solid #DCE2EB; background: #FFFFFF; align-items: center">
 <div style="flex: 0 0 120px; height: 172px; border-radius: 8px; background: #FFC83D; color: #0B1526; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Space Grotesk', sans-serif"><span style="font-weight: 700; font-size: 14px; line-height: 1.1">Formação docente em educação midiática</span><span style="font-size: 11px">Palavra Aberta · 2025</span></div>
-<div style="min-width: 0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Organizador · Palavra Aberta, 2025</p><h4 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Formação docente em educação midiática: desafios, oportunidades e conquistas</h4></div>
+<div style="flex: 1 1 200px; min-width: 0"><p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4A5D7D">Organizador · Palavra Aberta, 2025</p><h4 style="margin: 10px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; line-height: 1.3">Formação docente em educação midiática: desafios, oportunidades e conquistas</h4></div>
 </div>
 </div>
 </div>
@@ -390,6 +446,51 @@ startNet(document.getElementById('net'), document.getElementById('hero'));
   btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-i')); }); });
   $('tl-prev').addEventListener('click', function () { go(cur - 1); });
   $('tl-next').addEventListener('click', function () { go(cur + 1); });
+})();
+
+(function () {
+  var h = document.getElementById('site-h'), burger = document.getElementById('burger'),
+      label = document.getElementById('burger-label'), panel = document.getElementById('mnav');
+  var onScroll = function () { h.classList.toggle('solid', window.scrollY > 24 || panel.classList.contains('open')); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  function setOpen(open, focusBack) {
+    panel.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    label.textContent = open ? 'Fechar' : 'Menu';
+    document.body.classList.toggle('lock', open);
+    onScroll();
+    if (open) { var f = panel.querySelector('a'); if (f) f.focus(); }
+    else if (focusBack) burger.focus();
+  }
+  burger.setAttribute('aria-label', 'Abrir menu');
+  burger.addEventListener('click', function () { setOpen(!panel.classList.contains('open'), true); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false, false); });
+  panel.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setOpen(false, true); return; }
+    if (e.key !== 'Tab') return;
+    var items = [burger].concat(Array.prototype.slice.call(panel.querySelectorAll('a')));
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === panel.querySelector('a')) { e.preventDefault(); burger.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  burger.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false, true); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', function (m) { if (m.matches) setOpen(false, false); });
+
+  // seção ativa no menu
+  var ids = ['sobre', 'trajetoria', 'servicos', 'publicacoes', 'blog', 'contato'];
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a, .mnav li a'));
+  function mark(id) {
+    links.forEach(function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function spy() {
+    var y = window.scrollY + 120, cur = null;
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.offsetTop <= y) cur = id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = 'contato';
+    mark(cur);
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
 })();
 </script>
 </body>
