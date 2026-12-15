@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-books gratuitos — Bruno Ferreira</title>
+<meta name="description" content="E-books gratuitos de Bruno Ferreira sobre educomunicação, educação midiática, jornalismo e desinformação na escola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sub.css">
+<style>
+.e-hero{background:#0B1526;color:#EEF2F8;padding:96px 0 112px;overflow:hidden;position:relative}
+.e-hero .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.e-hero h1{margin:20px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,6vw,88px);line-height:1;letter-spacing:-.035em}
+.e-hero h1 b{color:#FFC83D;font-weight:700}
+.e-hero .lead{margin:28px 0 0;max-width:32em;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#C9D4E5}
+.e-hero .facts{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 0;padding:0;list-style:none}
+.e-hero .facts li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid #22314B;border-radius:999px;font-size:14px;font-weight:500;color:#C9D4E5}
+.e-hero .facts li b{color:#FFC83D;font-weight:600}
+/* leque de capas */
+.fan{position:relative;height:440px}
+.fan img{position:absolute;bottom:0;width:200px;height:auto;filter:drop-shadow(0 24px 32px rgba(0,0,0,.45));transition:transform .35s ease}
+.fan img:nth-child(1){left:2%;transform:rotate(-12deg) translateY(10px)}
+.fan img:nth-child(2){left:20%;transform:rotate(-6deg)}
+.fan img:nth-child(3){left:38%;transform:translateY(-24px);z-index:2}
+.fan img:nth-child(4){left:56%;transform:rotate(6deg)}
+.fan img:nth-child(5){left:74%;transform:rotate(12deg) translateY(10px)}
+.fan:hover img:nth-child(3){transform:translateY(-36px)}
+/* lista */
+.lst{padding-top:112px;padding-bottom:40px}
+.lst-h{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:2px solid #0B1526}
+.lst-h .k{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A5D7D}
+.lst-h h2{margin:12px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,40px);letter-spacing:-.02em}
+.lst-h p{margin:0;max-width:26em;font-size:15px;line-height:1.6;color:#4A5D7D}
+.ebs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:48px 0 0;padding:0;list-style:none}
+.eb{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;padding:28px;border:1.5px solid #DCE2EB;border-radius:28px;background:#FFFFFF;scroll-margin-top:96px;transition:border-color .2s ease}
+.eb:hover{border-color:#0B1526}
+.eb:target{border-color:#FFC83D;box-shadow:0 0 0 4px #FFF1C7}
+.eb .cv{background:#F5F6F8;border-radius:20px;padding:20px 16px 12px;display:flex;justify-content:center}
+.eb .cv img{display:block;width:100%;max-width:150px;height:auto;filter:drop-shadow(0 14px 18px rgba(11,21,38,.22));transition:transform .3s ease}
+.eb:hover .cv img{transform:translateY(-4px) rotate(-2deg)}
+.eb .n{margin:0;font-size:13px;font-weight:600;letter-spacing:.16em;color:#4A5D7D}
+.eb h3{margin:10px 0 0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.eb .d{margin:12px 0 0;font-size:16px;line-height:1.6;color:#33425C}
+.dl{display:inline-flex;align-items:center;gap:10px;margin-top:24px;min-height:48px;padding:0 22px;border-radius:999px;background:#0B1526;color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s ease,color .15s ease}
+.dl:hover{background:#FFC83D;color:#0B1526}
+.dl small{font-weight:500;font-size:13px;opacity:.75}
+.ebs li:first-child{grid-column:1 / -1}
+.ebs li:first-child .eb{grid-template-columns:300px 1fr;padding:36px 48px;background:#FFF8E5;border-color:#FFE2A0}
+.ebs li:first-child .eb .cv{background:transparent;padding:0}
+.ebs li:first-child .eb .cv img{max-width:240px}
+.ebs li:first-child h3{font-size:clamp(28px,2.8vw,40px)}
+.ebs li:first-child .d{font-size:18px;max-width:30em}
+/* livros */
+.liv{padding-top:72px;padding-bottom:120px}
+.liv h2{margin:0 0 28px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em}
+.liv .row{display:flex;flex-wrap:wrap;gap:16px}
+.lv{flex:1 1 340px;min-width:0;display:flex;flex-wrap:wrap;gap:20px 28px;padding:28px;border-radius:24px;border:1.5px solid #DCE2EB;background:#FFFFFF;align-items:center}
+.lv .cp{flex:0 0 120px;height:172px;border-radius:8px;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;font-family:'Space Grotesk',sans-serif}
+.lv .k{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A5D7D}
+.lv h3{margin:10px 0 0;font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.3}
+@media (max-width:1100px){.fan img{width:160px}.fan{height:360px}}
+@media (max-width:900px){
+  .e-hero{padding:56px 0 64px}
+  .e-hero .grid{grid-template-columns:1fr;gap:24px}
+  .fan{height:250px;margin:8px -8px 0;order:-1}
+  .fan img{width:112px}
+  .lst{padding-top:72px;padding-bottom:24px}
+  .ebs{grid-template-columns:1fr;gap:20px;margin-top:32px}
+  .eb,.ebs li:first-child .eb{grid-template-columns:112px 1fr;gap:20px;padding:20px;border-radius:22px;align-items:start}
+  .eb .cv{padding:12px 8px 6px;border-radius:14px}
+  .ebs li:first-child .eb .cv img{max-width:112px}
+  .eb h3,.ebs li:first-child h3{font-size:19px;margin-top:6px}
+  .eb .d,.ebs li:first-child .d{font-size:15px;margin-top:8px}
+  .eb .n{font-size:12px}
+    .dl{margin-top:16px;min-height:44px;padding:0 18px;font-size:14px}
+  .liv{padding-top:48px;padding-bottom:88px}
+}
+@media (max-width:420px){.eb,.ebs li:first-child .eb{grid-template-columns:1fr}.eb .cv{max-width:150px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-h dk">
+<div class="in">
+<a class="logo" href="../" aria-label="Bruno Ferreira, página inicial">bruno<span style="color: #FFC83D">.</span>educom</a>
+<nav class="nav" aria-label="Principal">
+<a href="../#sobre">Sobre</a>
+<a href="../#trajetoria">Formação</a>
+<a href="../#servicos">Serviços</a>
+<a href="./" aria-current="page">Publicações</a>
+<a href="../blog/">Blog</a>
+<a class="cta-h" href="#contato">Contato</a>
+</nav>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mnav"><span id="burger-label">Menu</span><span class="bars" aria-hidden="true"><span></span><span></span></span></button>
+</div>
+</header>
+<div class="mnav dk" id="mnav" role="dialog" aria-modal="true" aria-label="Menu">
+<nav aria-label="Principal no celular">
+<ol>
+<li><a href="../#sobre"><span>01</span>Sobre</a></li>
+<li><a href="../#trajetoria"><span>02</span>Formação</a></li>
+<li><a href="../#servicos"><span>03</span>Serviços</a></li>
+<li><a href="./" aria-current="page"><span>04</span>Publicações</a></li>
+<li><a href="../blog/"><span>05</span>Blog</a></li>
+</ol>
+</nav>
+<div class="foot">
+<a class="btn-p" href="#contato">Entrar em contato</a>
+<p><a class="ln" href="mailto:contato@brunoeducom.com.br">E-mail</a><a class="ln" href="http://instagram.com/bruno.educom">Instagram</a><a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a></p>
+</div>
+</div>
+
+<main id="conteudo">
+<section class="e-hero dk">
+<div class="wrap grid">
+<div>
+<p class="kick">Publicações</p>
+<h1>E-books <b>gratuitos</b></h1>
+<p class="lead">Materiais para professores(as) e gestores(as) que querem levar a educomunicação e a educação midiática para a escola. É só baixar, ler e compartilhar.</p>
+<ul class="facts" aria-label="Sobre os e-books">
+<li><b>5</b> e-books</li>
+<li>Em PDF</li>
+<li>Sem custo</li>
+</ul>
+</div>
+<div class="fan" aria-hidden="true">
+<img src="../img/ebook-jornalismo.png" alt="">
+<img src="../img/ebook-educacao-midias.png" alt="">
+<img src="../img/ebook-desinformacao.png" alt="">
+<img src="../img/ebook-cidadania.png" alt="">
+<img src="../img/ebook-planejamento.png" alt="">
+</div>
+</div>
+</section>
+
+<section class="wrap lst" aria-labelledby="lst-t">
+<div class="lst-h">
+<div><p class="k">Biblioteca</p><h2 id="lst-t">Escolha por onde começar</h2></div>
+<p>Cada e-book trata de um tema da prática educomunicativa e pode ser lido de forma independente.</p>
+</div>
+<ul class="ebs">
+<li><article class="eb" id="desinformacao">
+<div class="cv"><img src="../img/ebook-desinformacao.png" alt="Capa do e-book Desinformação e fake news na educação"></div>
+<div>
+<p class="n">01</p>
+<h3>Desinformação e fake news na educação</h3>
+<p class="d">Por que a desinformação precisa entrar na sala de aula e como ajudar estudantes a checar o que leem antes de acreditar e compartilhar.</p>
+<a class="dl" href="https://brunoeducom.com.br/wp-content/uploads/2024/08/e-book_desinformacao_fake_news_educacao.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Baixar e-book <small>PDF</small></a>
+</div>
+</article></li>
+<li><article class="eb" id="planejamento">
+<div class="cv"><img src="../img/ebook-planejamento.png" alt="Capa do e-book Planejamento e avaliação em educomunicação" loading="lazy"></div>
+<div>
+<p class="n">02</p>
+<h3>Planejamento e avaliação em educomunicação</h3>
+<p class="d">Como desenhar projetos de educomunicação a partir dos resultados esperados e avaliá-los ao longo do caminho.</p>
+<a class="dl" href="https://drive.google.com/file/d/13b3pmvx9RYpuCWnea4y9m-SWyulQ9O1q/view?usp=sharing" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Baixar e-book <small>PDF</small></a>
+</div>
+</article></li>
+<li><article class="eb" id="jornalismo">
+<div class="cv"><img src="../img/ebook-jornalismo.png" alt="Capa do e-book Jornalismo na educação" loading="lazy"></div>
+<div>
+<p class="n">03</p>
+<h3>Jornalismo na educação</h3>
+<p class="d">Os procedimentos do jornalismo como ponto de partida para atividades de investigação e de produção de narrativas na escola.</p>
+<a class="dl" href="https://drive.google.com/file/d/1eRIX8SBgSuafjOWZWQV34nNwW12Lz2jU/view?usp=sharing" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Baixar e-book <small>PDF</small></a>
+</div>
+</article></li>
+<li><article class="eb" id="educacao-midias">
+<div class="cv"><img src="../img/ebook-educacao-midias.png" alt="Capa do e-book Educação para a comunicação e para as mídias" loading="lazy"></div>
+<div>
+<p class="n">04</p>
+<h3>Educação para a comunicação e para as mídias</h3>
+<p class="d">Um panorama da educomunicação e da Alfabetização Midiática e Informacional para quem trabalha com mídias na escola.</p>
+<a class="dl" href="https://drive.google.com/file/d/1H7FKNodpQI_SJRDK7WPFxAqKlT5sgFuH/view?usp=sharing" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Baixar e-book <small>PDF</small></a>
+</div>
+</article></li>
+<li><article class="eb" id="cidadania">
+<div class="cv"><img src="../img/ebook-cidadania.png" alt="Capa do e-book Comunicação, educação e cidadania" loading="lazy"></div>
+<div>
+<p class="n">05</p>
+<h3>Comunicação, educação e cidadania</h3>
+<p class="d">A comunicação como direito de todos, inclusive de crianças e jovens, e o que a escola tem a ver com isso.</p>
+<a class="dl" href="https://drive.google.com/file/d/14LNUJwydD4ttg9HAPL3xnrlSYOpujHx5/view?usp=sharing" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Baixar e-book <small>PDF</small></a>
+</div>
+</article></li>
+</ul>
+</section>
+
+<section class="wrap liv" aria-labelledby="liv-t">
+<h2 id="liv-t">Livros</h2>
+<div class="row">
+<div class="lv">
+<div class="cp" style="background: #1F47E0; color: #FFFFFF"><span style="font-weight: 700; font-size: 16px; line-height: 1.1">Jornalismo e educação</span><span style="font-size: 11px">Bruno Ferreira</span></div>
+<div style="flex: 1 1 200px; min-width: 0"><p class="k">Autor · Editora Appris</p><h3>Jornalismo e educação: competências necessárias à prática educomunicativa</h3></div>
+</div>
+<div class="lv">
+<div class="cp" style="background: #FFC83D; color: #0B1526"><span style="font-weight: 700; font-size: 14px; line-height: 1.1">Formação docente em educação midiática</span><span style="font-size: 11px">Palavra Aberta</span></div>
+<div style="flex: 1 1 200px; min-width: 0"><p class="k">Organizador · Palavra Aberta, 2025</p><h3>Formação docente em educação midiática: desafios, oportunidades e conquistas</h3></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-f dk" id="contato">
+<div class="wrap">
+<div class="top">
+<div>
+<p class="kick">Contato</p>
+<h2>Vamos levar a educação midiática para a sua escola?</h2>
+</div>
+<div class="acts">
+<a class="btn-y" href="mailto:contato@brunoeducom.com.br">contato@brunoeducom.com.br</a>
+<a class="ln" href="http://instagram.com/bruno.educom">Instagram</a>
+<a class="ln" href="https://www.linkedin.com/in/bruno-ferreira-597168153/">LinkedIn</a>
+</div>
+</div>
+<div class="bot"><span>Bruno Ferreira · Educomunicação e Educação Midiática</span><span>© 2026 Bruno Educom</span></div>
+</div>
+</footer>
+<script src="../assets/sub.js"></script>
+</body>
+</html>
