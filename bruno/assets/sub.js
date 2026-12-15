@@ -22,7 +22,7 @@
     else if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); burger.focus(); }
   });
   burger.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false, true); });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) setOpen(false, false); });
+  window.matchMedia('(min-width: 1120px)').addEventListener('change', function (m) { if (m.matches) setOpen(false, false); });
 })();
 
 var Blog = (function () {

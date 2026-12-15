@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../assets/sub.css">
 <style>
 html{scroll-behavior:smooth}
-section[id]{scroll-margin-top:136px}
+section[id]{scroll-margin-top:88px}
 /* topo */
 .t-hero{background:#0B1526;color:#EEF2F8;padding:88px 0 96px}
 .t-hero .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}
@@ -25,14 +25,6 @@ section[id]{scroll-margin-top:136px}
 .foto .ph{aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#1A2740}
 .foto img{display:block;width:100%;height:100%;object-fit:cover}
 .foto::before{content:"";position:absolute;inset:-14px;border:1.5px dashed #FFC83D;border-radius:38px;pointer-events:none}
-/* subnavegação */
-.subnav{position:sticky;top:72px;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #E3E8F0}
-.subnav ol{display:flex;gap:4px;margin:0 auto;padding:10px 40px;max-width:1240px;box-sizing:border-box;list-style:none;overflow-x:auto;scrollbar-width:none}
-.subnav ol::-webkit-scrollbar{display:none}
-.subnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:#33425C;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background .15s ease,color .15s ease}
-.subnav a span{font-size:12px;color:#8FA1BD}
-.subnav a:hover{background:#F4F6FA;color:#0B1526}
-.subnav a[aria-current="true"]{background:#0B1526;color:#FFFFFF}.subnav a[aria-current="true"] span{color:#FFC83D}
 /* cabeçalho de seção */
 .sec{padding-top:112px}
 .sh{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between;padding-bottom:28px;border-bottom:2px solid #0B1526}
@@ -82,13 +74,11 @@ section[id]{scroll-margin-top:136px}
 .pubs a.go:hover{border-color:#0B1526}
 @media (max-width:1100px){.edu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
-  section[id]{scroll-margin-top:128px}
   .t-hero{padding:48px 0 64px}
   .t-hero .grid{grid-template-columns:1fr;gap:40px}
   .foto{justify-self:center;width:min(70vw,300px);order:-1}
   .now{grid-template-columns:1fr;gap:10px;margin-top:32px}
   .now li{padding:14px 16px}
-  .subnav{top:72px}.subnav ol{padding:8px 20px}
   .sec{padding-top:80px}
   .tl{margin-top:40px}
   .tl::before{left:7px}
@@ -115,6 +105,7 @@ section[id]{scroll-margin-top:136px}
 <a class="logo" href="../" aria-label="Bruno Ferreira, página inicial">bruno<span style="color: #FFC83D">.</span>educom</a>
 <nav class="nav" aria-label="Principal">
 <a href="../#sobre">Sobre</a>
+<a href="../#trajetoria">Formação</a>
 <a href="./" aria-current="page">Trajetória e Currículo</a>
 <a href="../#servicos">Serviços</a>
 <a href="../#publicacoes">Publicações</a>
@@ -129,11 +120,12 @@ section[id]{scroll-margin-top:136px}
 <nav aria-label="Principal no celular">
 <ol>
 <li><a href="../#sobre"><span>01</span>Sobre</a></li>
-<li><a href="./" aria-current="page"><span>02</span>Trajetória e Currículo</a></li>
-<li><a href="../#servicos"><span>03</span>Serviços</a></li>
-<li><a href="../#publicacoes"><span>04</span>Publicações</a></li>
-<li><a href="../e-books/"><span>05</span>E-books</a></li>
-<li><a href="../blog/"><span>06</span>Blog</a></li>
+<li><a href="../#trajetoria"><span>02</span>Formação</a></li>
+<li><a href="./" aria-current="page"><span>03</span>Trajetória e Currículo</a></li>
+<li><a href="../#servicos"><span>04</span>Serviços</a></li>
+<li><a href="../#publicacoes"><span>05</span>Publicações</a></li>
+<li><a href="../e-books/"><span>06</span>E-books</a></li>
+<li><a href="../blog/"><span>07</span>Blog</a></li>
 </ol>
 </nav>
 <div class="foot">
@@ -158,16 +150,6 @@ section[id]{scroll-margin-top:136px}
 <figure class="foto"><div class="ph"><img src="../img/retrato.jpeg" alt="Retrato de Bruno Ferreira"></div></figure>
 </div>
 </section>
-
-<nav class="subnav" aria-label="Seções desta página">
-<ol>
-<li><a href="#linha"><span>01</span>Linha do tempo</a></li>
-<li><a href="#experiencia"><span>02</span>Experiência</a></li>
-<li><a href="#consultorias"><span>03</span>Consultorias</a></li>
-<li><a href="#formacao"><span>04</span>Formação</a></li>
-<li><a href="#publicacoes"><span>05</span>Publicações</a></li>
-</ol>
-</nav>
 
 <section class="wrap sec" id="linha" aria-labelledby="linha-t">
 <div class="sh">
@@ -353,21 +335,5 @@ section[id]{scroll-margin-top:136px}
 </div>
 </footer>
 <script src="../assets/sub.js"></script>
-<script>
-// subnavegação: marca a seção visível
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('.subnav a'));
-  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
-  function spy() {
-    var y = window.scrollY + 160, cur = -1;
-    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
-    links.forEach(function (a, i) {
-      if (i === cur) { if (a.getAttribute('aria-current') !== 'true') { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
-      else a.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', spy, { passive: true }); spy();
-})();
-</script>
 </body>
 </html>

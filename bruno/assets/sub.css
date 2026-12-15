@@ -46,10 +46,10 @@ body.lock{overflow:hidden}
 .btn-y:hover{background:#FFFFFF;color:#0B1526}
 .site-f .bot{padding:24px 0 40px;border-top:1px solid #22314B;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#8FA1BD}
 
-@media (max-width:1023px){.nav{display:none}.burger{display:inline-flex}}
+@media (max-width:1119px){.nav{display:none}.burger{display:inline-flex}}
 @media (max-width:900px){
   .site-h .in,.wrap{padding:0 20px}
   .site-f .top{padding:64px 0 40px}
 }
-@media (min-width:1024px){.mnav{display:none}}
+@media (min-width:1120px){.mnav{display:none}}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
