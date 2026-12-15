@@ -388,12 +388,19 @@ function startHero(hero) {
     var p = local(e); if (zoneK(p.x, p.y) < 1) return;
     ripples.push({ x: p.x, y: p.y, r: 0, life: 1, q: QUESTIONS[qi++ % QUESTIONS.length] });
   });
+  // ponto na fração t do contorno arredondado da foto (cantos com raio f.r)
   var onFrame = function (t, f) {
-    var d = t * 2 * (f.w + f.h);
-    if (d < f.w) return { x: f.x + d, y: f.y }; d -= f.w;
-    if (d < f.h) return { x: f.x + f.w, y: f.y + d }; d -= f.h;
-    if (d < f.w) return { x: f.x + f.w - d, y: f.y + f.h }; d -= f.w;
-    return { x: f.x, y: f.y + f.h - d };
+    var r = Math.min(f.r, f.w / 2, f.h / 2), sw = f.w - 2 * r, sh = f.h - 2 * r, arc = Math.PI * r / 2;
+    var d = t * (2 * sw + 2 * sh + 4 * arc), a;
+    var corner = function (cx, cy, start) { a = start + (d / arc) * Math.PI / 2; return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r }; };
+    if (d < sw) return { x: f.x + r + d, y: f.y }; d -= sw;
+    if (d < arc) return corner(f.x + f.w - r, f.y + r, -Math.PI / 2); d -= arc;
+    if (d < sh) return { x: f.x + f.w, y: f.y + r + d }; d -= sh;
+    if (d < arc) return corner(f.x + f.w - r, f.y + f.h - r, 0); d -= arc;
+    if (d < sw) return { x: f.x + f.w - r - d, y: f.y + f.h }; d -= sw;
+    if (d < arc) return corner(f.x + r, f.y + f.h - r, Math.PI / 2); d -= arc;
+    if (d < sh) return { x: f.x, y: f.y + f.h - r - d }; d -= sh;
+    return corner(f.x + r, f.y + r, Math.PI);
   };
   var R = 180, LINK = 130, pos = [], s2shown = null;
   function tick() {
@@ -411,7 +418,7 @@ function startHero(hero) {
     if ((a2 > 0.05) !== s2shown) { s2shown = a2 > 0.05; s2.style.visibility = s2shown ? 'visible' : 'hidden'; }
     frame.style.opacity = String(smooth(0.5, 0.8, p));
     var fr = frame.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    var f = { x: fr.left - sr.left - 14, y: fr.top - sr.top - 14, w: fr.width + 28, h: fr.height + 28 };
+    var f = { x: fr.left - sr.left - 14, y: fr.top - sr.top - 14, w: fr.width + 28, h: fr.height + 28, r: (parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 24) + 14 };
     var live = e < 0.05, i, j, n, d;
     gathered = !live;
     if (!live) ripples.length = 0;
@@ -448,8 +455,9 @@ function startHero(hero) {
       }
     }
     if (e > 0.5) {
-      ctx.strokeStyle = 'rgba(255,200,61,' + (0.7 * smooth(0.5, 1, e)) + ')'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); pos.forEach(function (q, i) { if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.stroke(); ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,200,61,' + (0.7 * smooth(0.7, 1, e)) + ')'; ctx.lineWidth = 1.5;
+      // contorno contínuo com os mesmos cantos arredondados da foto
+      ctx.beginPath(); for (var k = 0; k <= 240; k++) { var q = onFrame(k / 240, f); if (k) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); } ctx.closePath(); ctx.stroke(); ctx.lineWidth = 1;
     }
     if (mouse.on && live) for (i = 0; i < nodes.length; i++) {
       n = nodes[i]; d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
