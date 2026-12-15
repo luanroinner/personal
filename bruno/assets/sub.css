@@ -11,7 +11,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1F47
 /* cabeçalho: sempre sólido nas páginas internas */
 .site-h{position:sticky;top:0;z-index:50;background:rgba(11,21,38,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #22314B}
 .site-h .in{max-width:1240px;margin:0 auto;padding:0 40px;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#EEF2F8;text-decoration:none;padding:10px 0}.logo:hover{color:#FFFFFF}
+.logo{display:block;padding:10px 0;text-decoration:none}.logo img{display:block;width:auto;height:44px}.logo:hover img{opacity:.85}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{position:relative;color:#C9D4E5;text-decoration:none;font-size:15px;font-weight:500;padding:12px 14px;transition:color .15s ease}
 .nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:#FFC83D;transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
