@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Gabriel Maia · Direito Médico e da Saúde</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2224%22%20fill%3D%22%230B3B3A%22/%3E%3Cg%20transform%3D%22translate%2850%2050%29%20scale%28.86%29%20translate%28-50%20-50%29%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%226.8%22%3E%3Cpath%20d%3D%22M18.2%2034%20L18.2%2058.5%20A7.5%207.5%200%200%201%2010.7%2066%22%20stroke%3D%22%23FAF8F4%22/%3E%3Cpath%20d%3D%22M58.72%2039.33%20A16.6%2016.6%200%201%200%2062.6%2050%20L50%2050%22%20stroke%3D%22%23BFE0DA%22/%3E%3Cpath%20d%3D%22M73.3%2066%20L73.3%2034%20L81.3%2056%20L89.3%2034%20L89.3%2066%22%20stroke%3D%22%23FAF8F4%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Advocacia em Direito Médico e da Saúde: negativas de plano de saúde, home care, cirurgias reparadoras e medicamentos de alto custo. Atendimento em todo o Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#0B3B3A; --teal-700:#0F5E5C; --teal-500:#2A8C86; --teal-200:#BFE0DA; --teal-50:#EAF4F1;
+  --cream:#FAF8F4; --sand:#F1ECE3; --ink:#1C2826; --muted:#5B6B68; --line:#DDE6E3;
+  --warm:#E07A5F; --warm-50:#FBEDE8;
+  --radius:20px; --shadow:0 10px 30px -12px rgba(11,59,58,.18);
+  --serif:'Fraunces',Georgia,serif; --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-500)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--teal-500);border-radius:2px}
+.lead{font-size:1.1rem;color:var(--muted);max-width:620px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem var(--sans);padding:15px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--teal-700);color:#fff;box-shadow:0 8px 20px -8px rgba(15,94,92,.6)}
+.btn-primary:hover{background:var(--teal-900)}
+.btn-ghost{background:#fff;color:var(--teal-700);border:1px solid var(--line)}
+.btn-wa{background:#1FAF5A;color:#fff}
+.btn-wa:hover{background:#178E49}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* NAV */
+.topbar{background:var(--teal-900);color:#CFE6E1;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar a{text-decoration:none}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:44px;height:44px;flex:none;display:block}
+.logo-txt strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1.1}
+.logo-txt span{display:block;margin-top:4px;font-size:.66rem;font-weight:500;color:var(--teal-700);letter-spacing:.2em}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:.95rem;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav ul a:hover{color:var(--teal-700)}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+.menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--teal-700);cursor:pointer}
+
+/* HERO */
+.hero{padding:72px 0 96px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.1rem);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--teal-500)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-trust{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.hero-trust div{font-size:.88rem;color:var(--muted)}
+.hero-trust strong{display:block;font-family:var(--serif);font-size:1.6rem;color:var(--teal-700);font-weight:500}
+.hero-visual{position:relative}
+.portrait{aspect-ratio:4/5;border-radius:200px 200px 28px 28px;background:linear-gradient(160deg,var(--teal-200),var(--teal-50));display:grid;place-items:center;color:var(--teal-700);font-size:.9rem;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.portrait::after{content:"";position:absolute;inset:auto -20% -30% -20%;height:60%;background:radial-gradient(closest-side,rgba(255,255,255,.6),transparent)}
+.float-card{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);font-size:.85rem;display:flex;gap:12px;align-items:center;animation:bob 6s ease-in-out infinite}
+.float-card .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--teal-50);font-size:1.1rem}
+.float-card b{display:block;font-size:.92rem}
+.fc1{left:-36px;top:18%}
+.fc2{right:-24px;bottom:14%;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:-1}
+.b1{width:420px;height:420px;background:var(--teal-200);right:-120px;top:-80px}
+.b2{width:300px;height:300px;background:var(--sand);left:-100px;bottom:-60px}
+
+/* SITUAÇÕES */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--teal-200)}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--teal-50);display:grid;place-items:center;margin-bottom:18px}
+.card .ic svg{width:26px;height:26px;stroke:var(--teal-700)}
+.card h3{font-size:1.3rem;margin-bottom:8px}
+.card p{font-size:.95rem;color:var(--muted)}
+.card .more{display:inline-block;margin-top:16px;font-weight:600;font-size:.9rem;color:var(--teal-700)}
+.card.wide{grid-column:span 2;background:var(--teal-700);color:#fff;border-color:var(--teal-700)}
+.card.wide p{color:#CFE6E1}
+.card.wide .ic{background:rgba(255,255,255,.12)}
+.card.wide .ic svg{stroke:#fff}
+.card.wide .more{color:#fff}
+
+/* WIZARD */
+.guide{background:var(--teal-50)}
+.guide .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.wizard{background:#fff;border-radius:28px;padding:36px;box-shadow:var(--shadow);min-height:440px;position:relative}
+.progress{height:6px;background:var(--teal-50);border-radius:6px;overflow:hidden;margin-bottom:28px}
+.progress i{display:block;height:100%;width:0;background:var(--teal-500);border-radius:6px;transition:width .5s ease}
+.step{display:none;animation:fade .45s ease}
+.step.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.step h3{font-size:1.5rem;margin-bottom:6px}
+.step .hint{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1.5px solid var(--line);background:var(--cream);border-radius:14px;padding:16px;font:500 .95rem var(--sans);text-align:left;cursor:pointer;transition:all .2s;display:flex;gap:12px;align-items:center;color:var(--ink)}
+.opt:hover{border-color:var(--teal-500);background:#fff}
+.opt.sel{border-color:var(--teal-700);background:var(--teal-50)}
+.opt .e{font-size:1.3rem}
+.opt.urgent .e{color:var(--warm)}
+.back{background:none;border:0;color:var(--muted);font:500 .9rem var(--sans);cursor:pointer;margin-top:22px}
+.result .tag{display:inline-block;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--teal-50);color:var(--teal-700);margin-bottom:14px}
+.result .tag.urg{background:var(--warm-50);color:#B3523A}
+.result h3{margin-bottom:10px}
+.result p{color:var(--muted);font-size:.97rem;margin-bottom:18px}
+.checklist{list-style:none;display:grid;gap:8px;margin-bottom:24px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--cream);cursor:pointer;font-size:.95rem;transition:background .2s}
+.checklist input{accent-color:var(--teal-700);width:18px;height:18px;margin-top:3px;flex-shrink:0}
+.checklist label:has(input:checked){background:var(--teal-50);color:var(--teal-700)}
+.checklist label:has(input:checked) span{text-decoration:line-through;text-decoration-color:var(--teal-200)}
+.counter{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.disclaimer{font-size:.78rem;color:var(--muted);margin-top:16px}
+
+/* TIMELINE */
+.timeline{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.timeline::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:var(--line)}
+.timeline .bar{position:absolute;top:27px;left:6%;height:2px;background:var(--teal-500);width:0;transition:width 2s ease}
+.timeline.in .bar{width:88%}
+.tl{position:relative;text-align:center;padding:0 8px}
+.tl .dot{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;margin:0 auto 18px;font-family:var(--serif);font-size:1.2rem;color:var(--teal-700);position:relative;z-index:1;transition:all .5s}
+.timeline.in .tl .dot{border-color:var(--teal-500);background:var(--teal-50)}
+.tl h4{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin-bottom:6px}
+.tl p{font-size:.9rem;color:var(--muted)}
+
+/* SOBRE */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.about-img{aspect-ratio:1;border-radius:28px;background:linear-gradient(140deg,var(--sand),var(--teal-50));display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+.about p{color:var(--muted);margin-top:16px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.88rem;font-weight:500}
+
+/* AVALIAÇÕES */
+.reviews{background:linear-gradient(180deg,var(--cream),var(--teal-50))}
+.rev-grid{display:grid;grid-template-columns:340px 1fr;gap:28px;margin-top:48px;align-items:stretch}
+.rev-summary{background:var(--teal-900);color:#fff;border-radius:28px;padding:34px 30px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+.rev-summary::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05);right:-90px;bottom:-110px}
+.g-badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:#CFE6E1}
+.g-badge svg{width:18px;height:18px}
+.big-score{display:flex;align-items:baseline;gap:10px}
+.big-score strong{font-family:var(--serif);font-weight:500;font-size:4.2rem;line-height:1}
+.big-score span{color:#A9C9C3;font-size:.95rem}
+.stars{color:#F4B740;letter-spacing:3px;font-size:1.05rem}
+.bars{display:grid;gap:8px;font-size:.82rem;color:#A9C9C3}
+.bars div{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:center}
+.bars i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bars i b{display:block;height:100%;background:#F4B740;border-radius:6px}
+.rev-sub{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#A9C9C3;margin-bottom:10px}
+.rev-tags{display:flex;gap:8px;flex-wrap:wrap}
+.rev-tags span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:.82rem;color:#E4F1EE}
+.rev-summary .btn{margin-top:auto;background:#fff;color:var(--teal-900);justify-content:center;position:relative;z-index:1}
+.rev-stage{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px 48px 32px;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0}
+.rev-quote-ic{font-family:var(--serif);font-size:5rem;line-height:.6;color:var(--teal-200);height:36px}
+.rev-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:210px;transition:opacity .35s ease,transform .35s ease}
+.rev-body.out{opacity:0;transform:translateY(8px)}
+.rev-body blockquote{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.45;color:var(--ink);margin:10px 0 26px}
+.rev-who{display:flex;align-items:center;gap:14px}
+.rev-who b{display:block;font-size:1rem}
+.rev-who small{color:var(--muted);font-size:.85rem}
+.avatar{display:block;position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--teal-500);flex-shrink:0}
+.avatar::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:#fff}
+.avatar img{position:relative;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.rev-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.rev-people{display:flex;gap:10px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.rev-people::-webkit-scrollbar{display:none}
+.rev-people button{flex-shrink:0;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;position:relative;transition:transform .2s}
+.rev-people button .avatar{width:42px;height:42px;opacity:.5;transition:opacity .3s,box-shadow .3s}
+.rev-people button .avatar img{filter:grayscale(.7);transition:filter .3s}
+.rev-people button:hover .avatar{opacity:.85}
+.rev-people button:hover .avatar img,.rev-people button.on .avatar img{filter:none}
+.rev-people button.on .avatar{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--teal-500)}
+.rev-arrows{display:flex;gap:8px;flex-shrink:0}
+.rev-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--teal-700);font-size:1.1rem;cursor:pointer;transition:all .2s}
+.rev-arrows button:hover{background:var(--teal-700);color:#fff;border-color:var(--teal-700)}
+.rev-timer{height:3px;background:var(--teal-50);border-radius:3px;margin-top:18px;overflow:hidden}
+.rev-timer i{display:block;height:100%;width:0;background:var(--teal-500)}
+.rev-timer i.run{animation:timer 8s linear forwards}
+@keyframes timer{to{width:100%}}
+.rev-count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:960px){.rev-grid{grid-template-columns:1fr}.rev-summary{display:grid;grid-template-columns:1fr 1fr;align-items:start}.rev-summary .btn{grid-column:1/-1}}
+@media (max-width:600px){.rev-summary{display:flex}.rev-count{display:none}.rev-people{flex:1;min-width:0}.rev-people button .avatar{width:38px;height:38px}.rev-who .avatar{width:46px;height:46px}.rev-stage{padding:30px 22px 24px}.rev-arrows button{width:40px;height:40px}.rev-body{min-height:260px}}
+/* FAQ */
+.faq .wrap{max-width:860px}
+.search{position:relative;margin:32px 0 20px}
+.search input{width:100%;padding:18px 22px 18px 52px;border-radius:999px;border:1.5px solid var(--line);font:400 1rem var(--sans);background:#fff;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--teal-500)}
+.search svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;stroke:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+summary{padding:20px 24px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--teal-500);transition:transform .3s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:var(--muted)}
+.no-res{display:none;text-align:center;color:var(--muted);padding:20px}
+
+/* ONDE */
+.where .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.map{position:relative;aspect-ratio:1;background:var(--teal-50);border-radius:28px;overflow:hidden}
+.map svg{width:100%;height:100%}
+.pin{cursor:pointer}
+.pin circle.pulse{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}
+.cities{display:grid;gap:12px;margin-top:28px}
+.city{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:14px;background:#fff;border:1px solid var(--line);transition:all .25s}
+.city.hl{border-color:var(--teal-500);background:var(--teal-50)}
+.city b{font-family:var(--serif);font-weight:500;font-size:1.1rem}
+.city span{font-size:.85rem;color:var(--muted)}
+
+/* CTA + FOOTER */
+.cta{padding:0 0 96px}
+.cta-box{background:linear-gradient(130deg,var(--teal-700),var(--teal-500));border-radius:32px;padding:64px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-box::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.08);right:-100px;top:-140px}
+.cta-box h2{max-width:560px}
+.cta-box p{color:#D8EEEA;margin-top:12px}
+.cta-box .btn{position:relative;z-index:1;background:#fff;color:var(--teal-700)}
+footer{background:var(--teal-900);color:#A9C9C3;padding:56px 0 32px;font-size:.9rem}
+footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h5{color:#fff;font-size:.95rem;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:24px;font-size:.8rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.wa-float{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#1FAF5A;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35);z-index:60;transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;fill:#fff}
+
+@media (max-width:960px){
+  .hero .wrap,.guide .wrap,.about .wrap,.where .wrap{grid-template-columns:1fr}
+  .hero-visual{max-width:380px;margin:0 auto}
+  .cards{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:span 2}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:40px}
+  .timeline::before,.timeline .bar{display:none}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .nav ul,.nav .btn-nav{display:none}
+  .menu-toggle{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
+}
+@media (max-width:600px){
+  section{padding:72px 0}
+  .cards{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .opts{grid-template-columns:1fr}
+  .wizard{padding:26px 20px}
+  .fc1{left:-8px}.fc2{right:-8px}
+  .cta-box{padding:40px 28px}
+  .rev{flex-basis:85%}
+  .topbar .hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.portrait,.about-img{position:relative;overflow:hidden}
+.portrait img,.about-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:inherit}
+.portrait:has(img)::after{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="jgm" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="var(--bbg,#0B3B3A)"/><g transform="translate(50 50) scale(.86) translate(-50 -50)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.8"><path d="M18.2 34 L18.2 58.5 A7.5 7.5 0 0 1 10.7 66" stroke="var(--bfg,#FAF8F4)"/><path d="M58.72 39.33 A16.6 16.6 0 1 0 62.6 50 L50 50" stroke="var(--bfg2,#BFE0DA)"/><path d="M73.3 66 L73.3 34 L81.3 56 L89.3 34 L89.3 66" stroke="var(--bfg,#FAF8F4)"/></g></symbol></svg>
+
+<div class="topbar"><div class="wrap">
+  <span>Atendimento em todo o Brasil · Brasília · Natal · João Pessoa</span>
+  <span class="hide-sm">Seg a sex, 8h às 18h · <a href="tel:+5584987590000">(84) 98759-0000</a></span>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a href="index.html" class="logo" aria-label="João Gabriel Maia, página inicial">
+    <svg class="logo-mark" aria-hidden="true"><use href="#jgm"/></svg>
+    <div class="logo-txt"><strong>João Gabriel Maia</strong><span>ADVOCACIA EM DIREITO DA SAÚDE</span></div>
+  </a>
+  <ul>
+    <li><a href="#situacoes">Como ajudo</a></li>
+    <li><a href="#guia">Recebi uma negativa</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#duvidas">Dúvidas</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#guia" class="btn btn-primary btn-nav">Fale comigo</a>
+  <button class="menu-toggle" aria-label="Abrir menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Direito Médico e da Saúde</span>
+      <h1>Seu tratamento <em>não pode esperar.</em> Sua defesa também não.</h1>
+      <p class="lead">Orientação jurídica para quem teve cirurgia, home care ou medicamento negado pelo plano de saúde, e defesa técnica para profissionais da saúde.</p>
+      <div class="hero-ctas">
+        <a href="#guia" class="btn btn-primary">Recebi uma negativa →</a>
+        <a href="#situacoes" class="btn btn-ghost">Entenda como posso ajudar</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>5,0 ★</strong>205 avaliações no Google</div>
+        <div><strong>3 capitais</strong>presença estratégica</div>
+        <div><strong>100% online</strong>em todo o Brasil</div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="portrait"><img src="img/adv-joao-maia3.jpg" alt="Advogado João Gabriel Maia" loading="lazy"></div>
+      <div class="float-card fc1"><div class="ic">🩺</div><div><b>Atendimento humanizado</b>Você fala direto com o advogado</div></div>
+      <div class="float-card fc2"><div class="ic">⚡</div><div><b>Casos urgentes</b>Análise prioritária</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SITUAÇÕES -->
+<section id="situacoes" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Como posso ajudar</span>
+      <h2>Situações que acompanho todos os dias</h2>
+      <p class="lead" style="margin-top:14px">Escolha a que mais se parece com a sua para ver os primeiros passos.</p>
+    </div>
+    <div class="cards">
+      <button class="card reveal" data-go="negativa">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+        <h3>Negativa de plano de saúde</h3>
+        <p>Exames, internações, tratamentos e procedimentos recusados pela operadora.</p>
+        <span class="more">Ver primeiros passos →</span>
+      </button>
+      <button class="card reveal" data-go="homecare">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M9.5 15.5h5"/></svg></div>
+        <h3>Home care</h3>
+        <p>Internação domiciliar negada, reduzida ou suspensa pelo plano.</p>
+        <span class="more">Ver primeiros passos →</span>
+      </button>
+      <button class="card reveal" data-go="cirurgia">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg></div>
+        <h3>Cirurgias reparadoras</h3>
+        <p>Pós-bariátrica, reconstrução mamária e outras cirurgias com indicação médica.</p>
+        <span class="more">Ver primeiros passos →</span>
+      </button>
+      <button class="card reveal" data-go="medicamento">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"/><path d="M10 8.5l4 7"/></svg></div>
+        <h3>Medicamentos de alto custo</h3>
+        <p>Remédios oncológicos, imunobiológicos e terapias fora do rol da ANS.</p>
+        <span class="more">Ver primeiros passos →</span>
+      </button>
+      <a class="card wide reveal" href="medicos.html" style="text-decoration:none">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Para médicos e profissionais da saúde</h3>
+        <p>Defesa em processos ético-disciplinares nos conselhos de classe (CRM, COREN, CRO e outros), sindicâncias e orientação preventiva para a sua prática.</p>
+        <span class="more">Conhecer a área de Responsabilidade Médica →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GUIA INTERATIVO -->
+<section id="guia" class="guide">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Recebi uma negativa. E agora?</span>
+      <h2>Em 3 perguntas, você sabe por onde começar</h2>
+      <p class="lead" style="margin-top:14px">Uma orientação inicial e a lista de documentos que ajudam a analisar o seu caso. No final, você pode me enviar tudo pelo WhatsApp.</p>
+      <p class="disclaimer" style="margin-top:24px">Este guia é informativo e não substitui a análise individual do seu caso.</p>
+    </div>
+    <div class="wizard reveal" id="wizard">
+      <div class="progress"><i id="prog"></i></div>
+
+      <div class="step active" data-step="1">
+        <h3>O que aconteceu?</h3>
+        <p class="hint">Escolha a opção mais próxima da sua situação.</p>
+        <div class="opts">
+          <button class="opt" data-k="tipo" data-v="negativa"><span class="e">📄</span>O plano negou um procedimento ou exame</button>
+          <button class="opt" data-k="tipo" data-v="homecare"><span class="e">🏠</span>Home care negado ou suspenso</button>
+          <button class="opt" data-k="tipo" data-v="cirurgia"><span class="e">🩹</span>Cirurgia reparadora negada</button>
+          <button class="opt" data-k="tipo" data-v="medicamento"><span class="e">💊</span>Medicamento negado</button>
+          <button class="opt" data-k="tipo" data-v="profissional"><span class="e">⚖️</span>Sou profissional e respondo a um processo</button>
+          <button class="opt" data-k="tipo" data-v="outro"><span class="e">💬</span>Outra situação</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h3>Qual é a urgência?</h3>
+        <p class="hint">Isso ajuda a priorizar o atendimento.</p>
+        <div class="opts">
+          <button class="opt urgent" data-k="urg" data-v="alta"><span class="e">●</span>Urgente: há risco à saúde ou à vida</button>
+          <button class="opt" data-k="urg" data-v="media"><span class="e">◐</span>Preciso resolver nas próximas semanas</button>
+          <button class="opt" data-k="urg" data-v="baixa"><span class="e">○</span>Quero entender meus direitos primeiro</button>
+        </div>
+        <button class="back" data-back>← Voltar</button>
+      </div>
+
+      <div class="step" data-step="3">
+        <h3>Você tem a negativa por escrito?</h3>
+        <p class="hint">A operadora é obrigada a informar o motivo da recusa quando o beneficiário pede.</p>
+        <div class="opts">
+          <button class="opt" data-k="doc" data-v="sim"><span class="e">✔</span>Sim, tenho por escrito</button>
+          <button class="opt" data-k="doc" data-v="nao"><span class="e">✕</span>Não, foi só verbal ou por telefone</button>
+          <button class="opt" data-k="doc" data-v="nsei"><span class="e">?</span>Não sei / não se aplica</button>
+        </div>
+        <button class="back" data-back>← Voltar</button>
+      </div>
+
+      <div class="step result" data-step="4" id="result"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LINHA DO TEMPO -->
+<section>
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato à solução</h2>
+      <p class="lead" style="margin:14px auto 0">Um caminho claro, com você informado em cada etapa.</p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="bar"></div>
+      <div class="tl"><div class="dot">1</div><h4>Conversa inicial</h4><p>Você conta o que aconteceu e envia os documentos pelo WhatsApp.</p></div>
+      <div class="tl"><div class="dot">2</div><h4>Análise do caso</h4><p>Estudo o contrato, o laudo e a negativa para definir a estratégia.</p></div>
+      <div class="tl"><div class="dot">3</div><h4>Medidas cabíveis</h4><p>Notificação, reclamação na ANS ou ação judicial, inclusive com pedido de urgência.</p></div>
+      <div class="tl"><div class="dot">4</div><h4>Acompanhamento</h4><p>Você recebe atualizações até o desfecho do caso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about" style="background:#fff">
+  <div class="wrap">
+    <div class="about-img reveal"><img src="img/adv-joao-maia4.jpg" alt="Advogado João Gabriel Maia" loading="lazy"></div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre</span>
+      <h2>João Gabriel Maia</h2>
+      <p>Advogado com atuação especializada em Direito da Saúde, unindo sólida formação técnica e cursos de especialização para oferecer uma defesa estratégica tanto a pacientes quanto a profissionais da área.</p>
+      <p>Sua experiência abrange demandas complexas, como negativas de cobertura por planos de saúde, fornecimento de medicações de alto custo, cirurgias e home care, além da condução e defesa em processos ético-disciplinares perante conselhos de classe.</p>
+      <p>Uma prática pautada pela ética, pelo rigor técnico e por um atendimento humanizado e personalizado.</p>
+      <div class="pills">
+        <span class="pill">OAB/RN [confirmar nº]</span>
+        <span class="pill">Especialização em Direito Médico</span>
+        <span class="pill">Brasília · Natal · João Pessoa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="reviews" id="avaliacoes">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <span class="eyebrow">Avaliações</span>
+      <h2>Quem já passou por isso conta como foi</h2>
+      <p class="lead" style="margin-top:12px">Trechos de avaliações públicas deixadas por clientes no Google.</p>
+    </div>
+    <div class="rev-grid">
+      <aside class="rev-summary reveal">
+        <div>
+          <span class="g-badge"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Avaliações no Google</span>
+          <div class="big-score" style="margin-top:14px"><strong>5,0</strong><span>de 5</span></div>
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <p style="color:#A9C9C3;font-size:.9rem;margin-top:4px">205 avaliações</p>
+        </div>
+        <div>
+          <p class="rev-sub">O que os clientes mais citam</p>
+          <div class="rev-tags"><span>Clareza nas explicações</span><span>Domínio técnico</span><span>Comprometimento com o caso</span><span>Respeito aos prazos</span></div>
+        </div>
+        <a class="btn" target="_blank" rel="noopener" href="https://share.google/2jNGhq40U5U1jBLNb">Ver todas no Google ↗</a>
+      </aside>
+      <div class="rev-stage reveal" id="revStage" aria-live="polite">
+        <div class="rev-quote-ic" aria-hidden="true">“</div>
+        <div class="rev-body" id="revBody"></div>
+        <div class="rev-nav">
+          <div class="rev-people" id="revPeople" role="tablist" aria-label="Escolher avaliação"></div>
+          <div class="rev-arrows"><button id="revPrev" aria-label="Avaliação anterior">←</button><button id="revNext" aria-label="Próxima avaliação">→</button></div>
+        </div>
+        <div class="rev-timer"><i id="revTimer"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="duvidas" class="faq">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas que recebo com frequência</h2>
+    </div>
+    <div class="search reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Busque por: home care, cirurgia, ANS, reembolso…" aria-label="Buscar dúvidas">
+    </div>
+    <div id="faqs">
+      <details class="reveal"><summary>O plano de saúde pode negar um procedimento que não está no rol da ANS?</summary><p>Não automaticamente. O rol da ANS é uma referência básica, e a legislação admite a cobertura de tratamentos fora dele em determinadas condições, como prescrição médica fundamentada e comprovação de eficácia. Cada caso precisa ser analisado.</p></details>
+      <details class="reveal"><summary>Cirurgia reparadora pós-bariátrica é considerada estética?</summary><p>Quando há indicação médica, como excesso de pele que causa problemas de saúde, a cirurgia tem caráter reparador e funcional, e não meramente estético. Esse entendimento é frequente nos tribunais.</p></details>
+      <details class="reveal"><summary>O plano pode suspender o home care de uma hora para outra?</summary><p>A suspensão ou redução do home care sem respaldo médico pode ser questionada. O relatório do médico assistente é o documento central nesses casos.</p></details>
+      <details class="reveal"><summary>Em casos urgentes, quanto tempo leva para ter uma resposta da Justiça?</summary><p>Existem pedidos de urgência (liminares) pensados justamente para situações em que a demora traz risco à saúde. O prazo depende de cada caso e de cada juízo, mas a medida existe para ser rápida.</p></details>
+      <details class="reveal"><summary>Preciso morar em Brasília, Natal ou João Pessoa para ser atendido?</summary><p>Não. O atendimento é feito em todo o Brasil, com reuniões online e envio de documentos digitais.</p></details>
+      <details class="reveal"><summary>Sou médico e recebi uma notificação do CRM. O que faço?</summary><p>Não responda sem orientação. A defesa prévia é uma fase importante do processo ético-profissional, e o que for dito ali pode influenciar todo o caso.</p></details>
+      <details class="reveal"><summary>O plano negou o reembolso de um medicamento. Posso pedir de volta?</summary><p>Dependendo do contrato e da indicação médica, pode ser possível buscar o reembolso. Guarde notas fiscais, receitas e a negativa por escrito.</p></details>
+      <p class="no-res" id="nores">Não encontrei essa dúvida aqui. <a href="#contato">Pergunte diretamente pelo WhatsApp →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ONDE -->
+<section id="contato" class="where" style="background:#fff">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Onde estou</span>
+      <h2>Presença em três capitais. Atendimento em todo o Brasil.</h2>
+      <div class="cities">
+        <div class="city" data-city="df"><b>Brasília · DF</b><span>Presencial e online</span></div>
+        <div class="city" data-city="rn"><b>Natal · RN</b><span>Presencial e online</span></div>
+        <div class="city" data-city="pb"><b>João Pessoa · PB</b><span>Presencial e online</span></div>
+      </div>
+    </div>
+    <div class="map reveal">
+      <svg viewBox="0 0 400 400" aria-label="Mapa do Brasil com as cidades de atuação">
+        <path d="M150 52 L205 40 L262 66 L300 70 L352 112 L366 150 L340 196 L322 248 L286 282 L262 318 L232 352 L206 358 L196 334 L168 318 L150 290 L120 278 L92 250 L64 236 L46 200 L58 160 L84 128 L110 106 L122 76 Z" fill="#fff" stroke="#BFE0DA" stroke-width="2" stroke-linejoin="round"/>
+        <g class="pin" data-city="df"><circle class="pulse" cx="238" cy="222" r="7" fill="#2A8C86"/><circle cx="238" cy="222" r="7" fill="#0F5E5C"/></g>
+        <g class="pin" data-city="rn"><circle class="pulse" cx="350" cy="140" r="7" fill="#2A8C86"/><circle cx="350" cy="140" r="7" fill="#0F5E5C"/></g>
+        <g class="pin" data-city="pb"><circle class="pulse" cx="356" cy="156" r="7" fill="#2A8C86"/><circle cx="356" cy="156" r="7" fill="#0F5E5C"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" style="background:#fff">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>Vamos conversar sobre o seu caso?</h2>
+        <p>Seg a sex, das 8h às 18h. Mensagens fora do horário são respondidas no próximo dia útil.</p>
+      </div>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5584987590000?text=Ol%C3%A1%2C%20Dr.%20Jo%C3%A3o.%20Gostaria%20de%20conversar%20sobre%20o%20meu%20caso.">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px"><svg class="logo-mark" aria-hidden="true" style="--bbg:#FAF8F4;--bfg:#0B3B3A;--bfg2:#2A8C86"><use href="#jgm"/></svg><div class="logo-txt"><strong style="color:#fff">João Gabriel Maia</strong><span style="color:#A9C9C3">ADVOCACIA EM DIREITO DA SAÚDE</span></div></div>
+        <p>Direito Médico e da Saúde. Atendimento humanizado em todo o território nacional.</p>
+      </div>
+      <div><h5>Áreas</h5><ul><li><a href="index.html">Início</a></li><li><a href="saude.html">Direito Médico e da Saúde</a></li><li><a href="medicos.html">Responsabilidade Médica</a></li><li><a href="passageiro.html">Direito do Passageiro</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a href="tel:+5584987590000">(84) 98759-0000</a></li><li><a href="mailto:adv.joaomaia@gmail.com">adv.joaomaia@gmail.com</a></li><li>Seg a sex, 8h às 18h</li></ul></div>
+      <div><h5>Redes</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 João Gabriel Maia · OAB/RN [confirmar nº]</span><span>Conteúdo informativo. Não constitui consulta jurídica.</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" href="https://wa.me/5584987590000?text=Ol%C3%A1%2C%20Dr.%20Jo%C3%A3o.%20Gostaria%20de%20conversar%20sobre%20o%20meu%20caso.">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/></svg>
+</a>
+
+<script>
+const WA = '5584987590000';
+
+/* Conteúdo do guia, por situação */
+const DATA = {
+  negativa:{nome:'negativa de procedimento ou exame',titulo:'Negativa de procedimento ou exame',
+    texto:'Negativas de cobertura podem ser questionadas quando há indicação médica e o contrato ou a legislação garantem o atendimento. O primeiro passo é reunir os documentos abaixo.',
+    docs:['Pedido médico com a indicação do procedimento','Relatório médico explicando a necessidade e a urgência','Negativa da operadora (por escrito ou número de protocolo)','Carteirinha e contrato do plano de saúde','Exames que comprovam o diagnóstico']},
+  homecare:{nome:'home care',titulo:'Home care negado ou suspenso',
+    texto:'Quando o médico indica internação domiciliar, a recusa, a redução ou a suspensão pelo plano pode ser questionada. O relatório médico detalhado é o documento mais importante.',
+    docs:['Relatório médico indicando o home care e a sua necessidade','Prescrição da equipe e dos equipamentos (enfermagem, fisioterapia, etc.)','Negativa ou comunicado de suspensão da operadora','Carteirinha e contrato do plano','Histórico de internação, se houver']},
+  cirurgia:{nome:'cirurgia reparadora',titulo:'Cirurgia reparadora negada',
+    texto:'Quando há indicação médica, cirurgias como a pós-bariátrica ou a reconstrução mamária têm caráter reparador, e não estético. Fotos e laudos ajudam a demonstrar isso.',
+    docs:['Relatório do cirurgião explicando o caráter reparador','Laudos de outros especialistas (dermatologista, psicólogo, etc.)','Fotos que mostrem a condição (enviadas com segurança)','Negativa da operadora','Comprovante da cirurgia bariátrica, se for o caso']},
+  medicamento:{nome:'medicamento de alto custo',titulo:'Medicamento negado',
+    texto:'A recusa de medicamentos prescritos, mesmo os de alto custo ou fora do rol da ANS, pode ser questionada em determinadas condições. A prescrição fundamentada é essencial.',
+    docs:['Receita e relatório médico justificando o medicamento','Exames que comprovam o diagnóstico','Tratamentos já tentados sem sucesso, se houver','Negativa da operadora ou do SUS','Orçamento do medicamento, se tiver']},
+  profissional:{nome:'processo ético-disciplinar',titulo:'Processo ético-disciplinar',
+    texto:'Em processos no conselho de classe, a defesa desde a primeira manifestação faz diferença. Evite responder ao conselho antes de ter orientação.',
+    docs:['Notificação ou intimação recebida do conselho','Prontuário e registros do atendimento em questão','Cópia da denúncia, se tiver acesso','Prazos informados na notificação','Seu número de registro profissional']},
+  outro:{nome:'questão de Direito da Saúde',titulo:'Vamos entender o seu caso',
+    texto:'Toda situação tem as suas particularidades. Me conte o que aconteceu e já separe os documentos que tiver sobre o caso.',
+    docs:['Documentos médicos relacionados','Comunicações com o plano, hospital ou órgão','Contrato do plano, se for o caso']}
+};
+const URG = {alta:'urgente, com risco à saúde',media:'para as próximas semanas',baixa:'quero entender meus direitos'};
+const state = {};
+const wiz = document.getElementById('wizard');
+const prog = document.getElementById('prog');
+let cur = 1;
+
+function go(n){
+  cur = n;
+  wiz.querySelectorAll('.step').forEach(s=>s.classList.toggle('active', +s.dataset.step===n));
+  prog.style.width = (n/4*100)+'%';
+}
+wiz.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  state[b.dataset.k]=b.dataset.v;
+  b.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  b.classList.add('sel');
+  setTimeout(()=>{ if(cur<3) go(cur+1); else { render(); go(4);} },220);
+}));
+wiz.addEventListener('click',e=>{ if(e.target.matches('[data-back]')) go(cur-1); if(e.target.matches('[data-restart]')){Object.keys(state).forEach(k=>delete state[k]);wiz.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));go(1);} });
+
+function render(){
+  const d = DATA[state.tipo];
+  const urg = state.urg==='alta';
+  let extra = '';
+  if(state.doc==='nao') extra = '<p><b>Dica:</b> peça à operadora a negativa por escrito, com o motivo. Anote o número de protocolo, a data e o nome do atendente.</p>';
+  const docs = d.docs.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${t}</span></label></li>`).join('');
+  document.getElementById('result').innerHTML = `
+    <span class="tag ${urg?'urg':''}">${urg?'● Caso urgente: prioridade no atendimento':'Orientação inicial'}</span>
+    <h3>${d.titulo}</h3>
+    <p>${d.texto}</p>${extra}
+    <div class="counter" id="cnt">Marque o que você já tem: 0 de ${d.docs.length}</div>
+    <ul class="checklist">${docs}</ul>
+    <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener" href="#">Enviar meu caso pelo WhatsApp</a>
+    <button class="back" data-restart>↺ Recomeçar</button>
+    <p class="disclaimer">Orientação geral e informativa. A análise do seu caso depende dos documentos e das particularidades da situação.</p>`;
+  const upd = ()=>{
+    const boxes=[...document.querySelectorAll('#result input')];
+    const have=boxes.filter(b=>b.checked).map(b=>d.docs[b.dataset.i]);
+    document.getElementById('cnt').textContent=`Marque o que você já tem: ${have.length} de ${d.docs.length}`;
+    let msg=`Olá, Dr. João. Preciso de orientação sobre ${d.nome}.\nUrgência: ${URG[state.urg]}.`;
+    if(have.length) msg+=`\nJá tenho: ${have.join('; ')}.`;
+    document.getElementById('waBtn').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  };
+  document.querySelectorAll('#result input').forEach(b=>b.addEventListener('change',upd));
+  upd();
+}
+
+/* Cards de situação abrem o guia já com a opção escolhida */
+document.querySelectorAll('[data-go]').forEach(c=>c.addEventListener('click',()=>{
+  document.getElementById('guia').scrollIntoView({behavior:'smooth'});
+  const b = wiz.querySelector(`.opt[data-k="tipo"][data-v="${c.dataset.go}"]`);
+  wiz.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  go(1); setTimeout(()=>b.click(),500);
+}));
+
+
+/* Avaliações: depoimento em destaque com troca automática */
+const G='https://lh3.googleusercontent.com/';
+const REVS=[
+ {n:'Mariana M.',a:'a-/ALV-UjVyjaymL22KDaz7IxmP-72P6B7Qvk958re_REKUKXm__s-MECVo',c:'Plano de saúde',t:'Sempre auxiliou e ajudou nos problemas de plano de saúde da minha avó, deixando ela bem mais assistida e com foco principal sempre no seu bem-estar.'},
+ {n:'Francisca N.',a:'a/ACg8ocIuCbducAaWLMOMEMz60L5i1M6-Ub0Y-O7jEJwCoF2nNbUI6w',c:'Direito da Saúde',t:'Um grande profissional, paciente, dedicado e muito atencioso. Sou muito grata por Deus ter colocado em minha vida, apesar de ter sido num momento tão difícil como a questão da minha saúde.'},
+ {n:'Rafaela A.',a:'a-/ALV-UjUDDtArTPZrOl9ypGrJP37wsx2VsBLu1TWIyd981eclMSCJXa8',c:'Atendimento',t:'Atendimento humanizado, muito conhecimento técnico e total transparência durante todo o processo. Todas as minhas dúvidas são sanadas com a maior paciência!'},
+ {n:'Luan H. R.',a:'a-/ALV-UjWVsyhD_Z8xJRxIwFmq5OLsf5Qs_l_QGkRcewtXD0HT5tOhBVGccg',c:'Atendimento a distância',t:'Moro em São Paulo e precisei de um advogado especializado em direito da saúde. Todo o atendimento foi feito a distância e correu com total tranquilidade. Fui bem orientado em cada etapa.'},
+ {n:'Tarcila A.',a:'a-/ALV-UjWqsNvc__82sykccPQImM5394aLdksD6bYKoZswTO2OlgX2QyM',c:'Atendimento',t:'Não mede esforços para explicar as medidas necessárias e as etapas do processo da forma mais clara possível. Se tornou o advogado de toda minha família.'},
+ {n:'Lindalva O.',a:'a-/ALV-UjWFs4XZ0p4DyRMBvKvq66TmyurvYv25cWgugHA22NEveHCF3VHO',c:'Atendimento',t:'Profissional que trabalha com amor, além de toda a competência técnica. Agradeço pela paciência e por explicar cada detalhe do processo de forma transparente e acessível.'},
+ {n:'Gleidson V. O.',a:'a-/ALV-UjWGoT6CdVjQSGzO5K2luWJOb4a3ERBvO18E9GoAASHiPu_p8iTA',c:'Atendimento a distância',t:'Conduziu uma causa minha e dos meus irmãos na cidade de Natal, no Rio Grande do Norte, mesmo estando nós em Santos, São Paulo. Durante todo o processo, ele sempre manteve contato, compartilhando cada etapa…'},
+ {n:'Suelen M.',a:'a/ACg8ocLekSq8TZTzFaLQVBAXDDPIK9ogIQZd83o_YnJnzvFCqDUADA',c:'Atendimento',t:'Profissional extremamente competente e atencioso. Acompanha de perto cada etapa do processo, sempre dando retorno e transmitindo segurança ao cliente.'}
+];
+const av=(r,big)=>`<span class="avatar" data-i="${r.n[0]}"><img src="${G}${r.a}=s${big?128:96}-c" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
+const body=document.getElementById('revBody'), people=document.getElementById('revPeople'), timer=document.getElementById('revTimer'), stage=document.getElementById('revStage');
+people.innerHTML=REVS.map((r,i)=>`<button role="tab" aria-label="Avaliação de ${r.n}" data-i="${i}">${av(r)}</button>`).join('');
+let ri=0, rt=null, paused=false;
+function showRev(i,instant){
+  ri=(i+REVS.length)%REVS.length; const r=REVS[ri];
+  const paint=()=>{ body.innerHTML=`<blockquote>${r.t}</blockquote><div class="rev-who">${av(r,1)}<div><b>${r.n}</b><small><span class="stars" style="font-size:.8rem;letter-spacing:1px">★★★★★</span> · ${r.c} · Google</small></div><span class="rev-count" style="margin-left:auto">${String(ri+1).padStart(2,'0')} / ${String(REVS.length).padStart(2,'0')}</span></div>`; body.classList.remove('out'); };
+  if(instant) paint(); else { body.classList.add('out'); setTimeout(paint,300); }
+  people.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===ri); b.setAttribute('aria-selected',k===ri);});
+  const on=people.children[ri]; people.scrollTo({left:on.offsetLeft-people.clientWidth/2+on.clientWidth/2,behavior:'smooth'});
+  restart();
+}
+function restart(){ clearTimeout(rt); timer.classList.remove('run'); void timer.offsetWidth; if(paused) return; timer.classList.add('run'); rt=setTimeout(()=>showRev(ri+1),8000); }
+people.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showRev(+b.dataset.i);});
+document.getElementById('revPrev').onclick=()=>showRev(ri-1);
+document.getElementById('revNext').onclick=()=>showRev(ri+1);
+stage.addEventListener('mouseenter',()=>{paused=true;restart();});
+stage.addEventListener('mouseleave',()=>{paused=false;restart();});
+let tx=0; stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) showRev(ri+(d<0?1:-1));});
+showRev(0,true);
+
+/* Busca no FAQ */
+const q=document.getElementById('q');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+q.addEventListener('input',()=>{
+  const v=norm(q.value.trim()); let n=0;
+  document.querySelectorAll('#faqs details').forEach(d=>{
+    const ok=!v||norm(d.textContent).includes(v); d.style.display=ok?'':'none'; if(ok)n++;
+    if(v&&ok) d.open=true; if(!v) d.open=false;
+  });
+  document.getElementById('nores').style.display=n?'none':'block';
+});
+
+/* Mapa: cidade destacada ao passar o mouse */
+document.querySelectorAll('[data-city]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.querySelectorAll(`.city[data-city="${el.dataset.city}"]`).forEach(c=>c.classList.add('hl')));
+  el.addEventListener('mouseleave',()=>document.querySelectorAll('.city').forEach(c=>c.classList.remove('hl')));
+});
+
+/* Animações ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal,#timeline').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>10));
+</script>
+</body>
+</html>
